@@ -175,13 +175,14 @@
     {
       "slug": "dl-segmentation",
       "name": "CI Deep Learning Segmentation",
-      "tag": "v0.4.10",
+      "tag": "v0.4.11",
       "stage": "objects",
       "icon": "cells",
       "summary": "Detect nuclei, cells or spots using pretrained and custom models.",
       "menu": "Extensions → CI Deep Learning Segmentation → Prediction or Training",
       "steps": [
         "Open an image and select area annotations or TMA cores. In Prediction, choose the engine, model, input channels and downsample. In a workflow, use saved area annotation planes or process all Z and T planes of the full image.",
+        "When expanding nuclei into cells, set the distance in micrometers and use Maximum cell size (× nucleus) under Advanced settings to change the relative cap. The default is 3× the linear dimensions of the nucleus.",
         "Use Model Manager to organize project, personal and shared models and save channel and model settings as presets. Use Compare models to review A/B overlays on the same field.",
         "Keep training and validation rectangles separate. Use the chevron in the Training header to keep the toolbar, counters, run status and Stop visible while making more room in the viewer."
       ],
