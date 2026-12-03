@@ -33,7 +33,7 @@ Use **CI Confluence** to measure cell coverage and review curves by well and tim
 
 ### Official OMERO and Ice
 
-Install **QuPath OMERO extension** from the official QuPath catalog and select **Install optional dependencies** for OMERO.java and Ice. The verified combination is OMERO extension **0.2.6** with **OMERO.java 5.6.17 and Ice 3.6**. Sign in through **Extensions → OMERO → Browse server…**. Install **CI HCS** and **CI OMERO** to browse remote plates. Use **CI OMERO 0.1.2** with **CI Workflow 0.1.11** or later to send plots, tables or console logs from CI Analysis to a plate or dataset. [Official OMERO documentation](https://qupath.readthedocs.io/en/stable/docs/advanced/omero.html) · [OMERO.java download](https://github.com/ome/openmicroscopy/releases/download/v5.6.17/OMERO.java-5.6.17-ice36.zip)
+Install **QuPath OMERO extension** from the official QuPath catalog and select **Install optional dependencies** for OMERO.java and Ice. The verified combination is OMERO extension **0.2.6** with **OMERO.java 5.6.17 and Ice 3.6**. Sign in through **Extensions → OMERO → Browse server…**. Install **CI HCS** and **CI OMERO** to browse remote plates. Use **CI OMERO 0.1.3** with **CI Workflow 0.1.11** or later to send plots, tables or console logs from CI Analysis to a plate or dataset. [Official OMERO documentation](https://qupath.readthedocs.io/en/stable/docs/advanced/omero.html) · [OMERO.java download](https://github.com/ome/openmicroscopy/releases/download/v5.6.17/OMERO.java-5.6.17-ice36.zip)
 
 ### Complete Windows installation
 

@@ -186,8 +186,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.1.2",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero/releases/download/v0.1.2/qupath-ci-omero-0.1.2.jar",
+          "name": "v0.1.3",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero/releases/download/v0.1.3/qupath-ci-omero-0.1.3.jar",
           "version_range": {
             "min": "v0.7.0"
           }
