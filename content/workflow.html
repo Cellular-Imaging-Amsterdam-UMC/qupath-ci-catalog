@@ -26,6 +26,16 @@
   <h2>Steps supplied by other extensions</h2>
   {{WORKFLOW_EXTENSION_TABLE}}
 </section>
+<section class="panel prose" id="interactive-tools">
+  <h2>Interactive workspaces</h2>
+  <ul>
+    <li><a href="extensions.html#tools">Compare images</a> in CI Tools for side-by-side inspection of aligned project images.</li>
+    <li><a href="training.html">Training and Model Manager</a> for preparing labels, validating a classifier and saving model presets before workflow application.</li>
+    <li><a href="extensions.html#hcs-ome-zarr">Plates and Plate Overview</a> for opening wells, checking field previews and choosing images for a project.</li>
+    <li><a href="extensions.html#analysis">CI Analysis workspace</a> for testing a Python script on a current image or measurement file and inspecting its results.</li>
+    <li><a href="extensions.html#mcp-server">Local MCP</a> for connecting a local AI client to the tools already loaded in QuPath.</li>
+  </ul>
+</section>
 <section class="panel prose" id="examples">
   <h2>Example workflows</h2>
   <details open><summary>Segment cells and compare marker intensity</summary><p>Connect Project images to Image Quality Check and CI DL Segmentation. Write the needed channel measurements in segmentation or connect Measure Objects. Connect Measurements to CI Analysis to classify or summarize each cell's marker intensity, then route Results to Save Results. Confirm both the measurement name and the threshold before applying it across the project.</p></details>

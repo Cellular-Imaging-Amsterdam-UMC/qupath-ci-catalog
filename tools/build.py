@@ -188,8 +188,9 @@ def file_content(name):
         ("pixel-training-expanded.png", "Pixel Classifier with the training editor visible."),
         ("pixel-training-compact.png", "Pixel Classifier in compact view with Live Prediction in the header.")))
     if name == "install":
+        catalog_screen = figure("extension-manager.png", "The CI catalog in QuPath’s Extension Manager. Use the green install button beside an extension.")
         content = content.replace('<section class="panel prose" id="python">',
-                                  figure("extension-manager.png", "The CI extensions in QuPath’s Extension Manager.") +
+                                  f'<div class="catalog-screen">{catalog_screen}</div>' +
                                   '<section class="panel prose" id="python">')
     if name == "workflow":
         content = content.replace('<section class="panel prose" id="extension-steps">', screenshots(

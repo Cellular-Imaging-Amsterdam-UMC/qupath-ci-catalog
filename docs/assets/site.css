@@ -108,6 +108,7 @@ pre,code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
 .screenshot img{width:100%;object-fit:contain;display:block}
 .screenshot figcaption{color:var(--muted);font-size:.86rem;line-height:1.45;margin:.48rem .08rem 0}
 .screenshot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.07rem 0}
+.catalog-screen{max-width:57rem;margin:1.3rem auto 1.8rem}
 details{border:1px solid var(--line);border-radius:.55rem;padding:.65rem .85rem;margin:.7rem 0;background:#141e19}
 summary{cursor:pointer;color:#dff4e7;font-weight:610}
 details[open] summary{color:var(--green)}
