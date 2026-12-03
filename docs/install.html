@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set up the extensions and the Python, model or OMERO dependencies your analysis needs."><meta name="theme-color" content="#101513">
+  <title>Install the catalog | QuPath CI</title>
+  <link rel="icon" href="assets/icons/workflow.svg"><link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="index.html"><img class="icon" src="assets/icons/workflow.svg" width="32" height="32" alt=""><span>QuPath <b>CI</b></span></a>
+    <nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="install.html" aria-current="page">Install</a><a href="extensions.html">Extensions</a><a href="workflow.html">Workflow</a><a href="training.html">Training</a></nav>
+    <a class="repo-link" href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog">GitHub</a>
+  </div></header>
+  <main id="content" class="wrap"><header class="page-intro"><h1>Install the catalog</h1><p>Set up the extensions and the Python, model or OMERO dependencies your analysis needs.</p></header><section class="panel prose" id="catalog">
+  <h2>Install from QuPath</h2>
+  <ol class="instructions">
+    <li>Open QuPath 0.7.0. Choose <strong>Extensions → Manage extensions → Manage extension catalogs</strong>.</li>
+    <li>Paste the repository URL below and click <strong>Add</strong>. Open the QuPath CI catalog to see extensions grouped under the catalog name.</li>
+    <li>Click the green install button beside each extension you need. Start with <strong>CI Workflow</strong> if you plan to build a graph. Install the extensions that supply its steps.</li>
+    <li>Restart QuPath if prompted. Open the corresponding menu or the <strong>Plates</strong> tab. Set up Python, models or OMERO only for the capabilities you use.</li>
+  </ol>
+  <div class="copyline"><code>https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog</code><button type="button" class="copy" data-copy="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog">Copy URL</button></div><p class="copy-status" role="status" aria-live="polite"></p>
+  <p>To install a specific version manually, download its JAR from <a href="extensions.html">the extension guide</a>, then drag it onto QuPath. Remove an older manual copy of that extension before installing it through the catalog. <a href="https://qupath.readthedocs.io/en/stable/docs/intro/extensions.html">QuPath extension manager documentation</a></p>
+</section>
+<section class="panel prose" id="python">
+  <h2>Choose a Python environment</h2>
+  <p>Configure the executable for each extension that needs Python. The following Windows example creates a Python 3.12 environment for CI Analysis.</p>
+  <pre><code>py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install numpy pandas matplotlib
+.\.venv\Scripts\python.exe -m pip install reportlab==4.4.10 resvg_py==0.5.0</code></pre>
+  <p>Use the second install command for optional PDF reports. On macOS or Linux, create the environment with <code>python3.12 -m venv .venv</code> and use <code>.venv/bin/python</code>.</p>
+  <table><thead><tr><th>Extension</th><th>Configure and verify</th></tr></thead><tbody>
+    <tr><td>CI Analysis</td><td>Open <strong>Settings</strong> and select the executable. Click <strong>Test Python</strong>.</td></tr>
+    <tr><td>CI Deconvolve</td><td>Install PyTorch and <code>ci-deconvolve</code> into Python 3.12. Set <strong>Edit → Preferences → CI Deconvolve → Python executable</strong>. Run <strong>Validate Python environment</strong>.</td></tr>
+    <tr><td>CI DL Segmentation</td><td>Install the packages for the engine you will use. Choose its Python executable in <strong>Advanced settings</strong>. Install the matching CPU or CUDA build of PyTorch for PyTorch engines.</td></tr>
+    <tr><td>CI Denoise</td><td>Check the method's requirements. Noise2Noise-FMD includes its weights. FluoResFM also requires CUDA PyTorch, Transformers and separate model files.</td></tr>
+    <tr><td>CI MCP Server</td><td>The local stdio adapter uses the Python standard library. Copy the active setup command from <strong>Local MCP</strong> or <strong>AI Help</strong>.</td></tr>
+  </tbody></table>
+  <p>Use the engine-specific package commands in the extension repositories. <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation#install">Segmentation environment</a> · <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve#requirements">Deconvolution environment</a> · <a href="https://pytorch.org/get-started/locally/">PyTorch installation</a></p>
+</section>
+<section class="panel prose" id="models">
+  <h2>Prepare models and checkpoints</h2>
+  <p>Install the model families you intend to use. Check each extension's model selector before running a workflow.</p>
+  <table><thead><tr><th>Method</th><th>Files and setup</th></tr></thead><tbody>
+    <tr><td>Cellpose 3 and Cellpose-SAM</td><td>Use the pretrained model name or select a local checkpoint. Cellpose 3 can use <code>cellpose3_legacy</code> alongside Cellpose 4. Set up the compatible model first when fine-tuning.</td></tr>
+    <tr><td>StarDist and StarDist-QP</td><td>Use a compatible StarDist PyTorch folder with weights, configuration and thresholds. For StarDist-QP, install the upstream QuPath StarDist extension and select its compatible local model.</td></tr>
+    <tr><td>InstanSeg and Spotiflow</td><td>Use the InstanSeg TorchScript model that supplies the expected output. For Spotiflow, select a registered preset or a model folder with weights and configuration. Prepare the prescribed caches for offline use.</td></tr>
+    <tr><td>µSAM and CellSAM</td><td>Install the optional Python backends and select the matching checkpoints. The CellSAM source documents model access and terms.</td></tr>
+    <tr><td>FluoResFM</td><td>Download the restoration checkpoint, BiomedCLIP text weights and tokenizer. Run the CI Denoise repository's <code>tools/fetch_fluoresfm.py</code> helper, then set the directory in the model chooser or <code>QUPATH_FLUORESFM_MODELS</code>.</td></tr>
+  </tbody></table>
+  <p><a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/cisegmentation/blob/main/docs/models.md">CI Segmentation model cache</a> · <a href="https://github.com/qupath/models/tree/main/stardist">StarDist-QP models</a> · <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise#fluoresfm-setup">FluoResFM setup</a></p>
+</section>
+<section class="panel prose" id="omero">
+  <h2>Install official OMERO and Ice</h2>
+  <ol class="instructions">
+    <li>In the official <strong>QuPath catalog</strong>, install <strong>QuPath OMERO extension</strong>. Enable <strong>Install optional dependencies</strong> for OMERO.java and Ice when prompted.</li>
+    <li>Install <strong>CI HCS</strong> and <strong>CI OMERO</strong>. For workflow publishing, add <strong>CI Workflow</strong> and <strong>CI Analysis</strong>.</li>
+    <li>Sign in via <strong>Extensions → OMERO → Browse server…</strong> and select an available raw-pixel transport such as <strong>Ice</strong>. Open a plate from <strong>Plates → Open OMERO plate…</strong>.</li>
+    <li>For OME-Zarr publishing, provide a destination dataset and a directory shared with the BIOMERO importer. Keep the directory available until the importer has processed the submission.</li>
+  </ol>
+  <p>The verified combination is the official OMERO extension 0.2.6 and OMERO.java 5.6.17 with Ice 3.6. <a href="https://qupath.readthedocs.io/en/stable/docs/advanced/omero.html">Official OMERO documentation</a> · <a href="https://github.com/ome/openmicroscopy/releases/download/v5.6.17/OMERO.java-5.6.17-ice36.zip">Pinned OMERO.java archive</a></p>
+</section>
+<section class="panel prose" id="standalone">
+  <h2>Use the preconfigured Windows bundle</h2>
+  <p>Organization members with repository access can download QuPath Standalone Full. It bundles QuPath, the shared Python environment, CI extensions, the official OMERO extension, Ice and prepared model caches. Download all ZIP parts, open the first part with 7-Zip, then run <code>RunQuPath7.0.cmd</code>. Optional CellSAM checkpoints are a separate download.</p>
+  <p><a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full/releases/tag/v0.7.0-standalone.2">Standalone Full Windows release</a></p>
+</section>
+</main>
+  <footer class="foot"><div class="wrap foot-inner">
+    <div><strong>QuPath CI catalog</strong><p>Cellular Imaging Amsterdam UMC</p></div>
+    <div><a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog">Source and maintenance</a><a href="catalog.json">Catalog JSON</a>
+    <a href="https://qupath.github.io/">QuPath project</a></div>
+  </div></footer>
+</body>
+</html>

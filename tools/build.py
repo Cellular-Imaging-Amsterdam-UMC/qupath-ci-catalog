@@ -1,0 +1,247 @@
+"""Generate the QuPath catalog and buildless GitHub Pages from this checkout."""
+
+import argparse
+import html
+import json
+import re
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+DATA = json.loads((ROOT / "data/extensions.json").read_text(encoding="utf-8"))
+ORGANIZATION = f"https://github.com/{DATA['organization']}"
+REPOSITORY = f"{ORGANIZATION}/qupath-ci-catalog"
+EXTENSIONS = DATA["extensions"]
+PAGES = [("index.html", "Overview"), ("install.html", "Install"), ("extensions.html", "Extensions"),
+         ("workflow.html", "Workflow"), ("training.html", "Training")]
+e = html.escape
+
+SCREENS = {
+    "workflow": ("workflow.png", "The CI Workflow graph with typed connection ports and the step palette."),
+    "hcs-ome-zarr": ("plate-map.png", "The HCS Plate editor showing the plate map and well-selection tools."),
+    "tools": ("calibration.png", "CI Tools calibration settings for a workflow."),
+    "denoise": ("denoise.png", "CI Denoise settings showing the method and output controls."),
+    "deconvolve": ("deconvolve.png", "CI Deconvolve step settings with signal-to-noise and processing options."),
+    "spectral-unmixing": ("unmixing.png", "CI Spectral Unmixing settings for selecting a correction method."),
+    "dl-segmentation": ("segmentation.png", "CI DL Segmentation with engine tabs and model settings."),
+    "pixel-classifier": ("pixel-classifier.png", "Applying a saved pixel classifier inside CI Workflow."),
+    "object-classifier": ("object-classifier.png", "Applying a saved object classifier inside CI Workflow."),
+    "analysis": ("analysis-workspace.png", "The CI Analysis workspace with a Python script and a results table."),
+    "omero": ("omero-results.png", "Send Results to OMERO settings for attachments, OME-Zarr and ROIs."),
+}
+
+
+def icon(name, size=28):
+    if not (DOCS / f"assets/icons/{name}.svg").is_file():
+        raise ValueError(f"Missing icon {name}")
+    return f'<img class="icon" src="assets/icons/{name}.svg" width="{size}" height="{size}" alt="">'
+
+
+def figure(file, caption):
+    if not (DOCS / "assets/screens" / file).is_file():
+        return ""
+    url = f"assets/screens/{file}"
+    return (f'<figure class="screenshot"><a href="{url}" aria-label="Open screenshot. {e(caption)}">'
+            f'<img src="{url}" alt="{e(caption)}" loading="lazy" decoding="async"></a>'
+            f'<figcaption>{e(caption)}</figcaption></figure>')
+
+
+def screenshots(*items):
+    return '<div class="screenshot-grid">' + "".join(figure(*item) for item in items) + "</div>"
+
+
+def catalog_copy():
+    return (f'<div class="copyline"><code>{REPOSITORY}</code><button type="button" class="copy" '
+            f'data-copy="{REPOSITORY}">Copy URL</button></div><p class="copy-status" role="status" aria-live="polite"></p>')
+
+
+def repo(item):
+    return f"{ORGANIZATION}/qupath-ci-{item['slug']}"
+
+
+def release(item):
+    return f"{repo(item)}/releases/tag/{item['tag']}"
+
+
+def catalog_json():
+    catalog = {"name": DATA["name"], "description": DATA["description"], "extensions": []}
+    for item in EXTENSIONS:
+        slug, tag = item["slug"], item["tag"]
+        if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+            raise ValueError(f"Use a stable release tag for {slug}")
+        catalog["extensions"].append({
+            "name": item["name"], "description": item["summary"], "author": DATA["author"],
+            "homepage": repo(item), "starred": slug == "workflow",
+            "releases": [{"name": tag,
+                          "main_url": f"{repo(item)}/releases/download/{tag}/qupath-ci-{slug}-{tag[1:]}.jar",
+                          "version_range": {"min": DATA["min"]}}],
+        })
+    return json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"
+
+
+def shell(filename, title, lead, content):
+    navigation = "".join(f'<a href="{path}"' + (' aria-current="page"' if filename == path else '')
+                         + f'>{label}</a>' for path, label in PAGES)
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{e(lead)}"><meta name="theme-color" content="#101513">
+  <title>{e(title)} | QuPath CI</title>
+  <link rel="icon" href="assets/icons/workflow.svg"><link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="index.html">{icon('workflow',32)}<span>QuPath <b>CI</b></span></a>
+    <nav aria-label="Main navigation">{navigation}</nav>
+    <a class="repo-link" href="{REPOSITORY}">GitHub</a>
+  </div></header>
+  <main id="content" class="wrap">{content}</main>
+  <footer class="foot"><div class="wrap foot-inner">
+    <div><strong>QuPath CI catalog</strong><p>Cellular Imaging Amsterdam UMC</p></div>
+    <div><a href="{REPOSITORY}">Source and maintenance</a><a href="catalog.json">Catalog JSON</a>
+    <a href="https://qupath.github.io/">QuPath project</a></div>
+  </div></footer>
+</body>
+</html>
+'''
+
+
+def intro(title, lead):
+    return f'<header class="page-intro"><h1>{e(title)}</h1><p>{e(lead)}</p></header>'
+
+
+def home():
+    nodes = [('image', 'Project images', 'Choose fields'), ('waves', 'CI Denoise', 'Prepare images'),
+             ('cells', 'CI DL Segmentation', 'Detect cells'), ('ruler', 'Measure Objects', 'Measure'),
+             ('analysis', 'CI Analysis', 'Analyze'), ('report', 'Save Results', 'Export')]
+    graph = "".join(f'<li>{icon(glyph,34)}<div><strong>{e(title)}</strong><small>{e(label)}</small></div></li>'
+                    for glyph, title, label in nodes)
+    cards = "".join(f'<li><a href="extensions.html#{key}"><strong>{e(title)}</strong><span>{e(tip)}</span></a></li>'
+                    for key, title, tip in DATA["stages"])
+    return f'''<section class="hero"><div class="hero-copy">
+      <p class="platform">Extension catalog for QuPath 0.7</p>
+      <h1>QuPath CI<br><span>Extensions</span></h1>
+      <p class="lead">Install microscopy extensions, learn their controls and connect them into repeatable workflows.</p>
+      <div class="primary-actions"><a class="primary" href="install.html">Install the catalog</a>
+      <a class="secondary" href="extensions.html">Browse extensions</a></div>
+      {catalog_copy()}
+    </div><aside class="graph-panel" aria-labelledby="graph-caption">
+      <div class="graph-top"><h2 id="graph-caption">Example workflow</h2><button class="play" type="button" data-play hidden>Trace steps</button></div>
+      <ol class="demo-flow">{graph}</ol><p>Trace a path from project images to a saved analysis.</p>
+    </aside></section>
+    <section class="homepage-section"><div class="section-heading"><h2>Find the right extension</h2><p>Follow the order of a typical analysis.</p></div><ul class="stage-grid">{cards}</ul></section>
+    <section class="homepage-section feature"><div><h2>From the viewer to a workflow</h2><p>Use the actual QuPath workspaces to inspect a plate, set a model or train a classifier. Wire the configured steps together in CI Workflow.</p>
+      <div class="primary-actions"><a class="secondary" href="workflow.html">Workflow steps</a><a class="secondary" href="training.html">Training workspaces</a></div></div>{figure(*SCREENS['workflow'])}</section>'''
+
+
+def bullet_list(values, ordered=False):
+    tag = "ol" if ordered else "ul"
+    return f'<{tag}>' + "".join(f'<li>{e(value)}</li>' for value in values) + f'</{tag}>'
+
+
+def extension_card(item):
+    slug = item["slug"]
+    preview = figure(*SCREENS[slug]) if slug in SCREENS else ""
+    extras = " · ".join(f'<a href="{e(url)}">{e(label)}</a>' for label, url in item["links"])
+    actions = f'<a href="{release(item)}">Release {item["tag"]}</a> · <a href="{repo(item)}">Source repository</a>'
+    if extras:
+        actions += f' · {extras}'
+    return f'''<article class="extension panel" id="{slug}" data-extension>
+      <div class="ext-head">{icon(item['icon'],40)}<div><h3>{e(item['name'])}</h3><p>{e(item['summary'])}</p></div></div>
+      <div class="ext-content"><div class="prose"><p class="menu-path">{e(item['menu'])}</p>
+        <h4>How to use it</h4>{bullet_list(item['steps'], True)}
+        <details><summary>Requirements and setup</summary>{bullet_list(item['needs'])}</details>
+        {('<p class="step-note"><strong>Workflow</strong> · '+e(', '.join(item['workflow']))+'</p>') if item['workflow'] else ''}
+        <p class="ext-links">{actions}</p></div>{preview}</div>
+    </article>'''
+
+
+def extensions():
+    sections = []
+    for key, title, tip in DATA["stages"]:
+        cards = "".join(extension_card(item) for item in EXTENSIONS if item["stage"] == key)
+        sections.append(f'<section class="guide-section" id="{key}" data-stage><div class="section-heading"><h2>{e(title)}</h2><p>{e(tip)}</p></div>{cards}</section>')
+    jumps = "".join(f'<a href="#{key}">{e(title)}</a>' for key, title, _ in DATA['stages'])
+    return f'''<div class="guide-tools"><nav class="jump" aria-label="Extension groups">{jumps}</nav>
+      <label class="search" hidden>Filter extensions<input type="search" placeholder="Name, tool or model" autocomplete="off"></label>
+      <p class="filter-empty" hidden role="status">No extensions match that search.</p></div>{''.join(sections)}'''
+
+
+def workflow_table():
+    rows = (f'<tr><td><a href="extensions.html#{item["slug"]}">{e(item["name"])}</a></td><td>{e(", ".join(item["workflow"]))}</td></tr>'
+            for item in EXTENSIONS if item["workflow"])
+    return f'<table><thead><tr><th>Installable extension</th><th>Workflow steps</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+
+
+def file_content(name):
+    content = (ROOT / f"content/{name}.html").read_text(encoding="utf-8")
+    content = content.replace("{{COPY_CATALOG}}", catalog_copy())
+    content = content.replace("{{WORKFLOW_EXTENSION_TABLE}}", workflow_table())
+    content = content.replace("{{TRAINING_PAIR}}", screenshots(
+        ("dl-training-expanded.png", "Deep Learning Segmentation Training with its full controls."),
+        ("dl-training-compact.png", "The Deep Learning Segmentation toolbar after collapsing the training editor.")))
+    content = content.replace("{{PIXEL_TRAINING_PAIR}}", screenshots(
+        ("pixel-training-expanded.png", "Pixel Classifier with the training editor visible."),
+        ("pixel-training-compact.png", "Pixel Classifier in compact view with Live Prediction in the header.")))
+    if name == "install":
+        content = content.replace('<section class="panel prose" id="python">',
+                                  figure("extension-manager.png", "The CI extensions in QuPath’s Extension Manager.") +
+                                  '<section class="panel prose" id="python">')
+    if name == "workflow":
+        content = content.replace('<section class="panel prose" id="extension-steps">', screenshots(
+            ("image-quality.png", "Image Quality Check settings from the CI Workflow workspace."),
+            ("image-preparation.png", "Image Preparation offers channel, projection and crop controls."),
+            ("analysis.png", "CI Analysis step settings show the routed inputs and Python script."),
+            ("save-results.png", "Save Results selects which analysis artifacts to write."),
+            ("export.png", "Export can write images, label masks and measurements.")) +
+            '<section class="panel prose" id="extension-steps">')
+    if "{{" in content:
+        raise ValueError(f"Unresolved placeholder in {name}")
+    return content
+
+
+def output_files():
+    yield ROOT / "catalog.json", catalog_json()
+    yield DOCS / "catalog.json", catalog_json()
+    yield DOCS / "index.html", shell("index.html", "QuPath CI Extensions", DATA["description"], home())
+    descriptions = {
+        "install": ("Install the catalog", "Set up the extensions and the Python, model or OMERO dependencies your analysis needs."),
+        "extensions": ("Extension guide", "Find the right CI extension and learn its controls, inputs and workflow connections."),
+        "workflow": ("Workflow steps", "Build a graph with extension steps and the tools already included with CI Workflow."),
+        "training": ("Training workspaces", "Prepare labels, validate saved models and make room for annotation with compact training views."),
+    }
+    for name, (title, lead) in descriptions.items():
+        filename = f"{name}.html"
+        body = extensions() if name == "extensions" else file_content(name)
+        yield DOCS / filename, shell(filename, title, lead, intro(title, lead) + body)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Report generated files that are missing or out of date.")
+    args = parser.parse_args()
+    slugs = [item["slug"] for item in EXTENSIONS]
+    if len(set(slugs)) != len(slugs):
+        raise SystemExit("Duplicate extension in the catalog")
+    stage_ids = {row[0] for row in DATA["stages"]}
+    if any(item["stage"] not in stage_ids for item in EXTENSIONS):
+        raise SystemExit("Extension has an unknown workflow stage")
+    stale = []
+    for path, content in output_files():
+        content = "\n".join(line.rstrip() for line in content.splitlines()) + "\n"
+        if args.check:
+            if not path.is_file() or path.read_text(encoding="utf-8") != content:
+                stale.append(str(path.relative_to(ROOT)))
+        else:
+            path.write_text(content, encoding="utf-8", newline="\n")
+    if stale:
+        raise SystemExit("Run python tools/build.py to regenerate " + ", ".join(stale))
+    print(f"{'Checked' if args.check else 'Built'} {len(EXTENSIONS)} extensions and {len(PAGES)} Pages documents")
+
+
+if __name__ == "__main__":
+    main()

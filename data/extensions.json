@@ -1,0 +1,314 @@
+{
+  "name": "QuPath CI catalog",
+  "description": "Installable CI extensions for microscopy and image analysis in QuPath.",
+  "author": "Cellular Imaging Amsterdam UMC",
+  "min": "v0.7.0",
+  "organization": "Cellular-Imaging-Amsterdam-UMC",
+  "stages": [
+    [
+      "plan",
+      "Plan and automate",
+      "Assemble the workflow and choose its inputs."
+    ],
+    [
+      "inspect",
+      "Open and inspect",
+      "Browse plates, compare images and establish calibration."
+    ],
+    [
+      "prepare",
+      "Prepare images",
+      "Reduce noise, deconvolve and correct channel overlap."
+    ],
+    [
+      "objects",
+      "Segment and classify",
+      "Create and classify the regions or cells used downstream."
+    ],
+    [
+      "results",
+      "Analyze and deliver",
+      "Turn measurements into figures and send results to their destination."
+    ],
+    [
+      "connect",
+      "Connect local AI",
+      "Use QuPath’s installed tools through the shared local server."
+    ]
+  ],
+  "extensions": [
+    {
+      "slug": "workflow",
+      "name": "CI Workflow",
+      "tag": "v0.1.8",
+      "stage": "plan",
+      "icon": "workflow",
+      "summary": "Build a repeatable image analysis workflow from connected QuPath steps.",
+      "menu": "Extensions → CI Workflow → Open Workflow…",
+      "steps": [
+        "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
+        "Open Settings on each step. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
+        "Open Results on CI Analysis or HCS Plate Quality to inspect the output. Saved workflows and run output live in the project's ci-workflows folder."
+      ],
+      "needs": [
+        "Install the extensions that supply the steps you use. Built-in steps are included with CI Workflow.",
+        "CI Workflow applies saved classifiers and models. Train them in their own workspaces."
+      ],
+      "workflow": [],
+      "links": [
+        [
+          "Open the workflow guide",
+          "workflow.html"
+        ]
+      ]
+    },
+    {
+      "slug": "hcs-ome-zarr",
+      "name": "CI HCS",
+      "tag": "v0.1.11",
+      "stage": "inspect",
+      "icon": "plate",
+      "summary": "Browse high-content screening plates, select wells and check plate quality.",
+      "menu": "Plates tab · Extensions → CI HCS",
+      "steps": [
+        "Open a local OME-Zarr or PICO experiment.db in Plates. Choose Plate Map or Plate Overview, then preview a well and field. Use Add to project when you want a project entry.",
+        "For the HCS Plate source step, select wells on the plate map or import a CSV matrix or list. Use E for empty, CTL for control and C1, C2 and so on for compounds.",
+        "Run HCS Plate Quality on the entire plate. Connect object input for cell metrics. Results shows heatmaps, gradients and damaged fields that were skipped. A valid empty mask contributes zero cells."
+      ],
+      "needs": [
+        "Use OME-Zarr 0.4 with Zarr v2 or the original Pico index and its companion image files. Use CI OMERO and an active connection for OMERO plates.",
+        "The local label import can combine cell, nucleus and cytoplasm masks into QuPath cells when their grids align."
+      ],
+      "workflow": [
+        "HCS Plate",
+        "HCS Plate Quality"
+      ],
+      "links": []
+    },
+    {
+      "slug": "tools",
+      "name": "CI Tools",
+      "tag": "v0.4.1",
+      "stage": "inspect",
+      "icon": "ruler",
+      "summary": "Compare images and set image calibration.",
+      "menu": "Extensions → CI Tools → Compare images… or Calibration…",
+      "steps": [
+        "Select two to four images in Project and choose Compare images… to review the same area across images. Drag the split handles, zoom or pan, and adjust brightness and contrast for matching channels.",
+        "In Calibration, set the X and Y pixel sizes in µm and optionally Z spacing and frame interval. Save the image after applying the calibration."
+      ],
+      "needs": [
+        "Image comparison assumes aligned images and uses their upper-left pixel coordinates. It does not register images."
+      ],
+      "workflow": [
+        "Calibration"
+      ],
+      "links": []
+    },
+    {
+      "slug": "denoise",
+      "name": "CI Denoise",
+      "tag": "v0.4.1",
+      "stage": "prepare",
+      "icon": "waves",
+      "summary": "Reduce noise with Noise2Noise-FMD or restore selected data with FluoResFM.",
+      "menu": "Extensions → CI Denoise → Run Denoising",
+      "steps": [
+        "Choose the full image, areas or an annotation class. Select channels and set denoising strength. Start with 100% and compare the result with the original.",
+        "Choose OME-Zarr or OME-TIFF for stand-alone output. Enable max-Z projection if the downstream analysis needs a projection."
+      ],
+      "needs": [
+        "Noise2Noise-FMD includes its weights and can run on CPU. Select Auto, CPU or CUDA in Advanced settings as appropriate.",
+        "FluoResFM requires CUDA PyTorch, Transformers and its checkpoint, BiomedCLIP text weights and tokenizer. Use the repository’s fetch helper and select the weights directory."
+      ],
+      "workflow": [
+        "CI Denoise"
+      ],
+      "links": []
+    },
+    {
+      "slug": "deconvolve",
+      "name": "CI Deconvolve",
+      "tag": "v0.4.5",
+      "stage": "prepare",
+      "icon": "lens",
+      "summary": "Deconvolve fluorescence images using the CI Deconvolve Python backend.",
+      "menu": "Extensions → CI Deconvolve → Run deconvolution…",
+      "steps": [
+        "Set the Python executable under Edit → Preferences → CI Deconvolve. Run Validate Python environment before processing.",
+        "Select the whole image, selected annotations or an annotation class. Confirm channels and acquisition metadata, then choose the signal-to-noise mode and output format.",
+        "Open the derived image in QuPath and compare the result with the source at the same display range."
+      ],
+      "needs": [
+        "Use Python 3.12 with PyTorch and ci-deconvolve. Choose the CPU or CUDA build that matches the workstation."
+      ],
+      "workflow": [
+        "CI Deconvolve"
+      ],
+      "links": []
+    },
+    {
+      "slug": "spectral-unmixing",
+      "name": "CI Spectral Unmixing",
+      "tag": "v0.1.1",
+      "stage": "prepare",
+      "icon": "channels",
+      "summary": "Correct channel bleed-through in multichannel fluorescence data.",
+      "menu": "Extensions → CI Spectral Unmixing → Run Unmixing",
+      "steps": [
+        "Select at least two channels. Enter a manual matrix, estimate a bounded linear correction or choose PICASSO-style unmixing.",
+        "Fit inside a selected annotation when the calibration region should determine the coefficients. Review the derived image and its JSON report.",
+        "Use single-label controls when validating an estimated correction and inspect the same regions before and after the operation."
+      ],
+      "needs": [
+        "Requires multichannel fluorescence input. The Java extension uses the Bio-Formats writer for stand-alone image output."
+      ],
+      "workflow": [
+        "CI Spectral Unmixing"
+      ],
+      "links": []
+    },
+    {
+      "slug": "dl-segmentation",
+      "name": "CI Deep Learning Segmentation",
+      "tag": "v0.4.7",
+      "stage": "objects",
+      "icon": "cells",
+      "summary": "Detect nuclei, cells or spots using pretrained and custom models.",
+      "menu": "Extensions → CI Deep Learning Segmentation → Prediction or Training",
+      "steps": [
+        "Open an image and select area annotations or TMA cores. In Prediction, choose the engine, model, input channels and downsample. Click Run prediction and review the new objects under the source regions.",
+        "Use Model Manager to organize project, personal and shared models and save channel and model settings as presets. Use Compare models to review A/B overlays on the same field.",
+        "Keep training and validation rectangles separate. Use the chevron in the Training header to keep the toolbar, counters, run status and Stop visible while making more room in the viewer."
+      ],
+      "needs": [
+        "Python engines require the selected backend and local checkpoints. Set the executable in Advanced settings. StarDist-QP requires the official QuPath StarDist extension and a compatible local model.",
+        "Choose CPU or CUDA as supported by the selected backend. CellSAM checkpoints are an optional separate download."
+      ],
+      "workflow": [
+        "CI DL Segmentation"
+      ],
+      "links": [
+        [
+          "Read the training guide",
+          "training.html#dl"
+        ]
+      ]
+    },
+    {
+      "slug": "pixel-classifier",
+      "name": "CI Pixel Classifier",
+      "tag": "v0.3.3",
+      "stage": "objects",
+      "icon": "pixels",
+      "summary": "Train, preview and apply a native QuPath pixel classifier.",
+      "menu": "Extensions → CI Pixel Classifier → Train classifier",
+      "steps": [
+        "Draw unlocked training annotations for at least two classes. Use Choose project images if the model should train across images. Confirm the named channels, resolution and feature scales.",
+        "Click Train, inspect the Live Prediction overlay, then save a project classifier or use Export JSON. Hold out images with Validate and keep examples of each class on at least two images for that validation.",
+        "Use the title-area arrow to collapse the controls while annotating. Live Prediction moves to the header. Use Expand to return to the full workspace."
+      ],
+      "needs": [
+        "Uses QuPath’s native classifier engine. Keep the saved classifier and the channel names it expects with the project."
+      ],
+      "workflow": [
+        "CI Pixel Classifier"
+      ],
+      "links": [
+        [
+          "Read the training guide",
+          "training.html#pixel"
+        ]
+      ]
+    },
+    {
+      "slug": "object-classifier",
+      "name": "CI Object Classifier",
+      "tag": "v0.1.0",
+      "stage": "objects",
+      "icon": "objects",
+      "summary": "Classify existing QuPath objects from their measurements.",
+      "menu": "Extensions → CI Object Classifier",
+      "steps": [
+        "Create or train a native QuPath object classifier. Use Apply Object Classifier… to choose a project classifier or JSON file and select the project images.",
+        "Check the object type and required measurement names. Decide whether to reset existing classes before applying the classifier and how missing measurements should be handled."
+      ],
+      "needs": [
+        "Requires detections or annotations and the measurements expected by the classifier. Use Measure Objects before applying it when those measurements are missing."
+      ],
+      "workflow": [
+        "CI Object Classifier"
+      ],
+      "links": [
+        [
+          "Read the training guide",
+          "training.html#object"
+        ]
+      ]
+    },
+    {
+      "slug": "analysis",
+      "name": "CI Analysis",
+      "tag": "v0.5.4",
+      "stage": "results",
+      "icon": "analysis",
+      "summary": "Run Python on QuPath measurements and inspect figures, tables and images.",
+      "menu": "Extensions → CI Analysis → Open Analysis…",
+      "steps": [
+        "In Settings select a Python executable and click Test Python. Choose Current Image or a measurement file. Use Input Preview to confirm the exact measurement column names.",
+        "Choose Start from Example or import a Python script, then click Run. Review Text, Tables, Plots and Images. Use Save or Copy SVG for vector plots when available.",
+        "Connect Results to Save Results in CI Workflow to save CSV tables, PNG or SVG plots, logs and images, with an optional PDF. A workflow runs one script on the combined rows from its routed images."
+      ],
+      "needs": [
+        "Install NumPy, pandas and Matplotlib for the included examples. Add ReportLab and resvg_py for combined PDF reports."
+      ],
+      "workflow": [
+        "CI Analysis",
+        "Save Results",
+        "Export"
+      ],
+      "links": []
+    },
+    {
+      "slug": "omero",
+      "name": "CI OMERO",
+      "tag": "v0.1.0",
+      "stage": "results",
+      "icon": "server",
+      "summary": "Open remote plates and send workflow outputs back to OMERO.",
+      "menu": "Extensions → OMERO → Browse server… · Plates → Open OMERO plate…",
+      "steps": [
+        "Sign in through the official OMERO extension. Select an OMERO plate in Plates, open a field and add it to the project when needed.",
+        "In CI Workflow connect the Results port to Send Results to OMERO for PNG, SVG, CSV and .log attachments. Use Images or Objects for OME-Zarr with labels or optional ROI publishing.",
+        "For native labelled OME-Zarr registration, choose a destination dataset and the matching BIOMERO shared folder. Review omero-results.json for submitted jobs and confirmed uploads."
+      ],
+      "needs": [
+        "Install the official OMERO extension with its OMERO.java Ice dependencies. Use CI HCS for plate browsing and CI Workflow plus CI Analysis for publishing.",
+        "Use an account with permission for the chosen OMERO destination. A single local image needs an explicit matching OMERO image to publish its ROIs."
+      ],
+      "workflow": [
+        "Send Results to OMERO"
+      ],
+      "links": []
+    },
+    {
+      "slug": "mcp-server",
+      "name": "CI MCP Server",
+      "tag": "v0.1.1",
+      "stage": "connect",
+      "icon": "link",
+      "summary": "Connect a local AI client to QuPath tools and workflows.",
+      "menu": "Extensions → CI MCP Server → Local MCP…",
+      "steps": [
+        "With a QuPath project open, start the shared Local MCP server. Open AI Help in CI Workflow or CI Analysis and copy the displayed setup command to your client.",
+        "Use workflow_context and the installed step skills to confirm available steps, ports, workflow IDs and image IDs before editing or running a workflow.",
+        "Start multi-image workflows from QuPath after reviewing the selection."
+      ],
+      "needs": [
+        "The adapter uses the Python standard library and a local loopback connection. Reuse the current Local MCP setup after a project switch when appropriate."
+      ],
+      "workflow": [],
+      "links": []
+    }
+  ]
+}

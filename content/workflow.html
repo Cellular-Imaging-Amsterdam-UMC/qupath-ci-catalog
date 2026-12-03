@@ -1,0 +1,34 @@
+<section class="panel prose" id="graph">
+  <h2>Connect a workflow</h2>
+  <ol class="instructions">
+    <li>Open a QuPath project and choose <strong>Extensions → CI Workflow → Open Workflow…</strong>.</li>
+    <li>Choose <strong>Project images</strong> or <strong>HCS Plate</strong>. Open the source settings to choose images or wells.</li>
+    <li>Add processing steps and wire outputs to inputs of the same type. Open <strong>Settings</strong> at each step and click <strong>Save step</strong>. Use <strong>Auto Arrange</strong> to keep the graph readable.</li>
+    <li>Save the workflow, run a small selection and check the resulting objects, measurements and figures. Use QuPath to run a multi-image selection.</li>
+  </ol>
+  <div class="port-links" aria-label="Workflow connection types"><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span><span class="port result-port">Results</span></div>
+  <p>Preview and train a model in its extension workspace. The workflow applies the saved model or classifier. A missing extension leaves existing step connections visible so the graph can be repaired after installation.</p>
+</section>
+<section class="panel prose" id="built-in">
+  <h2>Steps included with CI Workflow</h2>
+  <p>These steps appear in CI Workflow and require no additional CI extension.</p>
+  <table><thead><tr><th>Step</th><th>What it does</th></tr></thead><tbody>
+    <tr><td>Project images</td><td>Select project entries. Optional saved flags clear detections or annotations at the start of each run.</td></tr>
+    <tr><td>Image Quality Check</td><td>Check calibration, exact channel names and optional sampled saturation. Choose whether to continue, skip the image or stop the run.</td></tr>
+    <tr><td>Image Preparation</td><td>Reorder named channels, create a Z projection or crop to annotation bounds. Writes a derived OME-Zarr.</td></tr>
+    <tr><td>Measure Objects</td><td>Add native shape and channel intensity measurements. Cell measurements can cover cell, nucleus and cytoplasm when present.</td></tr>
+    <tr><td>Spatial Measurements</td><td>Measure distance to an annotation boundary or to a nearby detection on the same Z/T plane.</td></tr>
+    <tr><td>Filter and Label Objects</td><td>Filter by class, measurement, area or location. Label or remove the matching objects.</td></tr>
+    <tr><td>QuPath Script</td><td>Run a Groovy script for each routed image as an intermediate step. Review its <code>script.log</code>.</td></tr>
+  </tbody></table>
+</section>
+<section class="panel prose" id="extension-steps">
+  <h2>Steps supplied by other extensions</h2>
+  {{WORKFLOW_EXTENSION_TABLE}}
+</section>
+<section class="panel prose" id="examples">
+  <h2>Example workflows</h2>
+  <details open><summary>Segment cells and compare marker intensity</summary><p>Connect Project images to Image Quality Check and CI DL Segmentation. Write the needed channel measurements in segmentation or connect Measure Objects. Connect Measurements to CI Analysis to classify or summarize each cell's marker intensity, then route Results to Save Results. Confirm both the measurement name and the threshold before applying it across the project.</p></details>
+  <details><summary>Check plate quality with imported cell labels</summary><p>Start from HCS Plate, select wells and enable Import QuPath cells for supported local label masks. Connect the Images and Annotations &amp; detections outputs to HCS Plate Quality. Open Results to compare well heatmaps, cell counts and gradients, and review the list of skipped damaged fields.</p></details>
+  <details><summary>Send a workflow result to OMERO</summary><p>Run image processing from HCS Plate or Project images. Connect Results from CI Analysis to Send Results to OMERO for plots, CSV and logs. Connect Images or Objects for labelled OME-Zarr or optional ROIs. Check the destination plate, dataset or image before running.</p></details>
+</section>

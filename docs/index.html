@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Installable CI extensions for microscopy and image analysis in QuPath."><meta name="theme-color" content="#101513">
+  <title>QuPath CI Extensions | QuPath CI</title>
+  <link rel="icon" href="assets/icons/workflow.svg"><link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="index.html"><img class="icon" src="assets/icons/workflow.svg" width="32" height="32" alt=""><span>QuPath <b>CI</b></span></a>
+    <nav aria-label="Main navigation"><a href="index.html" aria-current="page">Overview</a><a href="install.html">Install</a><a href="extensions.html">Extensions</a><a href="workflow.html">Workflow</a><a href="training.html">Training</a></nav>
+    <a class="repo-link" href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog">GitHub</a>
+  </div></header>
+  <main id="content" class="wrap"><section class="hero"><div class="hero-copy">
+      <p class="platform">Extension catalog for QuPath 0.7</p>
+      <h1>QuPath CI<br><span>Extensions</span></h1>
+      <p class="lead">Install microscopy extensions, learn their controls and connect them into repeatable workflows.</p>
+      <div class="primary-actions"><a class="primary" href="install.html">Install the catalog</a>
+      <a class="secondary" href="extensions.html">Browse extensions</a></div>
+      <div class="copyline"><code>https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog</code><button type="button" class="copy" data-copy="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog">Copy URL</button></div><p class="copy-status" role="status" aria-live="polite"></p>
+    </div><aside class="graph-panel" aria-labelledby="graph-caption">
+      <div class="graph-top"><h2 id="graph-caption">Example workflow</h2><button class="play" type="button" data-play hidden>Trace steps</button></div>
+      <ol class="demo-flow"><li><img class="icon" src="assets/icons/image.svg" width="34" height="34" alt=""><div><strong>Project images</strong><small>Choose fields</small></div></li><li><img class="icon" src="assets/icons/waves.svg" width="34" height="34" alt=""><div><strong>CI Denoise</strong><small>Prepare images</small></div></li><li><img class="icon" src="assets/icons/cells.svg" width="34" height="34" alt=""><div><strong>CI DL Segmentation</strong><small>Detect cells</small></div></li><li><img class="icon" src="assets/icons/ruler.svg" width="34" height="34" alt=""><div><strong>Measure Objects</strong><small>Measure</small></div></li><li><img class="icon" src="assets/icons/analysis.svg" width="34" height="34" alt=""><div><strong>CI Analysis</strong><small>Analyze</small></div></li><li><img class="icon" src="assets/icons/report.svg" width="34" height="34" alt=""><div><strong>Save Results</strong><small>Export</small></div></li></ol><p>Trace a path from project images to a saved analysis.</p>
+    </aside></section>
+    <section class="homepage-section"><div class="section-heading"><h2>Find the right extension</h2><p>Follow the order of a typical analysis.</p></div><ul class="stage-grid"><li><a href="extensions.html#plan"><strong>Plan and automate</strong><span>Assemble the workflow and choose its inputs.</span></a></li><li><a href="extensions.html#inspect"><strong>Open and inspect</strong><span>Browse plates, compare images and establish calibration.</span></a></li><li><a href="extensions.html#prepare"><strong>Prepare images</strong><span>Reduce noise, deconvolve and correct channel overlap.</span></a></li><li><a href="extensions.html#objects"><strong>Segment and classify</strong><span>Create and classify the regions or cells used downstream.</span></a></li><li><a href="extensions.html#results"><strong>Analyze and deliver</strong><span>Turn measurements into figures and send results to their destination.</span></a></li><li><a href="extensions.html#connect"><strong>Connect local AI</strong><span>Use QuPath’s installed tools through the shared local server.</span></a></li></ul></section>
+    <section class="homepage-section feature"><div><h2>From the viewer to a workflow</h2><p>Use the actual QuPath workspaces to inspect a plate, set a model or train a classifier. Wire the configured steps together in CI Workflow.</p>
+      <div class="primary-actions"><a class="secondary" href="workflow.html">Workflow steps</a><a class="secondary" href="training.html">Training workspaces</a></div></div><figure class="screenshot"><a href="assets/screens/workflow.png" aria-label="Open screenshot. The CI Workflow graph with typed connection ports and the step palette."><img src="assets/screens/workflow.png" alt="The CI Workflow graph with typed connection ports and the step palette." loading="lazy" decoding="async"></a><figcaption>The CI Workflow graph with typed connection ports and the step palette.</figcaption></figure></section></main>
+  <footer class="foot"><div class="wrap foot-inner">
+    <div><strong>QuPath CI catalog</strong><p>Cellular Imaging Amsterdam UMC</p></div>
+    <div><a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog">Source and maintenance</a><a href="catalog.json">Catalog JSON</a>
+    <a href="https://qupath.github.io/">QuPath project</a></div>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,198 @@
+{
+  "name": "QuPath CI catalog",
+  "description": "Installable CI extensions for microscopy and image analysis in QuPath.",
+  "extensions": [
+    {
+      "name": "CI Workflow",
+      "description": "Build a repeatable image analysis workflow from connected QuPath steps.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow",
+      "starred": true,
+      "releases": [
+        {
+          "name": "v0.1.8",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.8/qupath-ci-workflow-0.1.8.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI HCS",
+      "description": "Browse high-content screening plates, select wells and check plate quality.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-hcs-ome-zarr",
+      "starred": false,
+      "releases": [
+        {
+          "name": "v0.1.11",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-hcs-ome-zarr/releases/download/v0.1.11/qupath-ci-hcs-ome-zarr-0.1.11.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI Tools",
+      "description": "Compare images and set image calibration.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-tools",
+      "starred": false,
+      "releases": [
+        {
+          "name": "v0.4.1",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-tools/releases/download/v0.4.1/qupath-ci-tools-0.4.1.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI Denoise",
+      "description": "Reduce noise with Noise2Noise-FMD or restore selected data with FluoResFM.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise",
+      "starred": false,
+      "releases": [
+        {
+          "name": "v0.4.1",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise/releases/download/v0.4.1/qupath-ci-denoise-0.4.1.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI Deconvolve",
+      "description": "Deconvolve fluorescence images using the CI Deconvolve Python backend.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve",
+      "starred": false,
+      "releases": [
+        {
+          "name": "v0.4.5",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve/releases/download/v0.4.5/qupath-ci-deconvolve-0.4.5.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI Spectral Unmixing",
+      "description": "Correct channel bleed-through in multichannel fluorescence data.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-spectral-unmixing",
+      "starred": false,
+      "releases": [
+        {
+          "name": "v0.1.1",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-spectral-unmixing/releases/download/v0.1.1/qupath-ci-spectral-unmixing-0.1.1.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI Deep Learning Segmentation",
+      "description": "Detect nuclei, cells or spots using pretrained and custom models.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation",
+      "starred": false,
+      "releases": [
+        {
+          "name": "v0.4.7",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation/releases/download/v0.4.7/qupath-ci-dl-segmentation-0.4.7.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI Pixel Classifier",
+      "description": "Train, preview and apply a native QuPath pixel classifier.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-pixel-classifier",
+      "starred": false,
+      "releases": [
+        {
+          "name": "v0.3.3",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-pixel-classifier/releases/download/v0.3.3/qupath-ci-pixel-classifier-0.3.3.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI Object Classifier",
+      "description": "Classify existing QuPath objects from their measurements.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-object-classifier",
+      "starred": false,
+      "releases": [
+        {
+          "name": "v0.1.0",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-object-classifier/releases/download/v0.1.0/qupath-ci-object-classifier-0.1.0.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI Analysis",
+      "description": "Run Python on QuPath measurements and inspect figures, tables and images.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis",
+      "starred": false,
+      "releases": [
+        {
+          "name": "v0.5.4",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/download/v0.5.4/qupath-ci-analysis-0.5.4.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI OMERO",
+      "description": "Open remote plates and send workflow outputs back to OMERO.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero",
+      "starred": false,
+      "releases": [
+        {
+          "name": "v0.1.0",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero/releases/download/v0.1.0/qupath-ci-omero-0.1.0.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI MCP Server",
+      "description": "Connect a local AI client to QuPath tools and workflows.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-mcp-server",
+      "starred": false,
+      "releases": [
+        {
+          "name": "v0.1.1",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-mcp-server/releases/download/v0.1.1/qupath-ci-mcp-server-0.1.1.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    }
+  ]
+}

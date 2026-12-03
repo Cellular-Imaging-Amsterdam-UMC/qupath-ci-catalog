@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare labels, validate saved models and make room for annotation with compact training views."><meta name="theme-color" content="#101513">
+  <title>Training workspaces | QuPath CI</title>
+  <link rel="icon" href="assets/icons/workflow.svg"><link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="index.html"><img class="icon" src="assets/icons/workflow.svg" width="32" height="32" alt=""><span>QuPath <b>CI</b></span></a>
+    <nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="install.html">Install</a><a href="extensions.html">Extensions</a><a href="workflow.html">Workflow</a><a href="training.html" aria-current="page">Training</a></nav>
+    <a class="repo-link" href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog">GitHub</a>
+  </div></header>
+  <main id="content" class="wrap"><header class="page-intro"><h1>Training workspaces</h1><p>Prepare labels, validate saved models and make room for annotation with compact training views.</p></header><section class="panel prose" id="dl">
+  <h2>Deep Learning Segmentation</h2>
+  <p>Open <strong>Extensions → CI Deep Learning Segmentation → Training</strong>. Choose the engine and confirm its Python executable in <strong>Advanced settings</strong>.</p>
+  <ol class="instructions">
+    <li>Open an image in a QuPath project. Add separate <strong>Training</strong> and <strong>Validation</strong> rectangles. The default new rectangle is 256 × 256 image pixels. Use the Move tool to position them while they are unlocked.</li>
+    <li>Use the padlock to lock the rectangles before drawing labels. Mark one area per cell or nucleus for instance segmentation. For Spotiflow, label points or use areas whose centroids mark the intended spots.</li>
+    <li>Check the selected images and channel names. Both splits are required. Name the model, select a compatible base model when fine-tuning and click <strong>Start training</strong>.</li>
+    <li>Check training and validation loss. Use <strong>Fit all epochs</strong> to see the full loss history. Find the trained model in the project's <code>models/</code> folder and test it on a separate image with Prediction.</li>
+  </ol>
+  <details open><summary>Collapse Training while you annotate</summary><p>Click the chevron in the Training header. The workspace collapses while the toolbar, selected-image and rectangle counts, status and Stop remain visible. Use the chevron again to restore the full panel.</p><div class="screenshot-grid"><figure class="screenshot"><a href="assets/screens/dl-training-expanded.png" aria-label="Open screenshot. Deep Learning Segmentation Training with its full controls."><img src="assets/screens/dl-training-expanded.png" alt="Deep Learning Segmentation Training with its full controls." loading="lazy" decoding="async"></a><figcaption>Deep Learning Segmentation Training with its full controls.</figcaption></figure><figure class="screenshot"><a href="assets/screens/dl-training-compact.png" aria-label="Open screenshot. The Deep Learning Segmentation toolbar after collapsing the training editor."><img src="assets/screens/dl-training-compact.png" alt="The Deep Learning Segmentation toolbar after collapsing the training editor." loading="lazy" decoding="async"></a><figcaption>The Deep Learning Segmentation toolbar after collapsing the training editor.</figcaption></figure></div></details>
+  <details><summary>Engine-specific options</summary><ul>
+    <li>Cellpose-SAM fine-tunes compatible pretrained weights. Use the model tab to check crop size and input channels.</li>
+    <li>StarDist trains a single-channel model. The StarDist-QP training tab also exports <code>model.onnx</code> for QuPath prediction.</li>
+    <li>InstanSeg training supports a single instance target and one to three channels. Use the generated <code>instanseg.pt</code> for prediction.</li>
+    <li>Spotiflow writes a model folder with weights, configuration and thresholds. CellSAM appears in Prediction.</li>
+  </ul></details>
+  <p><a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation#training">Complete engine training instructions</a></p>
+</section>
+<section class="panel prose" id="pixel">
+  <h2>Pixel Classifier</h2>
+  <ol class="instructions">
+    <li>Open <strong>Extensions → CI Pixel Classifier → Train classifier</strong>. Draw unlocked annotations assigned to at least two classes. Use <strong>Choose project images</strong> to include other images.</li>
+    <li>Confirm resolution, channel names and features. Click <strong>Train</strong>, then use <strong>Live Prediction</strong> to inspect the result over the real image.</li>
+    <li>Use <strong>Validate</strong> to hold out images. This validation needs examples of each class on at least two images.</li>
+    <li>Save the native classifier to your project or <strong>Export JSON</strong> for reuse. To edit a saved model, load it and choose <strong>Edit</strong>.</li>
+  </ol>
+  <details open><summary>Keep Live Prediction visible while the controls are collapsed</summary><p>Click the title-area arrow. The panel retains its width and button position and moves <strong>Live Prediction</strong> into the header. Click <strong>Expand</strong> to return to the full controls.</p><div class="screenshot-grid"><figure class="screenshot"><a href="assets/screens/pixel-training-expanded.png" aria-label="Open screenshot. Pixel Classifier with the training editor visible."><img src="assets/screens/pixel-training-expanded.png" alt="Pixel Classifier with the training editor visible." loading="lazy" decoding="async"></a><figcaption>Pixel Classifier with the training editor visible.</figcaption></figure><figure class="screenshot"><a href="assets/screens/pixel-training-compact.png" aria-label="Open screenshot. Pixel Classifier in compact view with Live Prediction in the header."><img src="assets/screens/pixel-training-compact.png" alt="Pixel Classifier in compact view with Live Prediction in the header." loading="lazy" decoding="async"></a><figcaption>Pixel Classifier in compact view with Live Prediction in the header.</figcaption></figure></div></details>
+</section>
+<section class="panel prose" id="object">
+  <h2>Object Classifier</h2>
+  <p>Generate detections or annotations first and calculate the measurements the classifier needs. Use the extension menu to open QuPath's native train, single-measurement or composite classifier editors. Save the classifier and test it on a separate image before applying it to many project entries.</p>
+  <details><summary>Apply a trained classifier in a workflow</summary><p>Connect objects from segmentation or Measure Objects to the CI Object Classifier step. Choose the saved classifier and the handling of missing measurements or existing classes. Inspect the resulting class overlay on a few images before the full run.</p></details>
+</section>
+</main>
+  <footer class="foot"><div class="wrap foot-inner">
+    <div><strong>QuPath CI catalog</strong><p>Cellular Imaging Amsterdam UMC</p></div>
+    <div><a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog">Source and maintenance</a><a href="catalog.json">Catalog JSON</a>
+    <a href="https://qupath.github.io/">QuPath project</a></div>
+  </div></footer>
+</body>
+</html>
