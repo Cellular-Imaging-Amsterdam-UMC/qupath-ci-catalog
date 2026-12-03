@@ -17,6 +17,10 @@ https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog
 
 Install the extra software and model files only for the extensions and methods you intend to use. The [installation guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/install.html) gives the per-tool setup and screenshots.
 
+### Incucyte time series
+
+Install **CI HCS 0.1.15** or later. Open the archive folder from **Plates → Open Incucyte**. Add **CI Workflow 0.1.10** or later to use the original time points and plate map in a graph. [Incucyte installation guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/install.html#incucyte)
+
 ### Python and models
 
 - **CI Analysis** uses a Python executable selected in **Settings**. Install NumPy, pandas and Matplotlib for the included examples. Install `reportlab==4.4.10` and `resvg_py==0.5.0` for optional combined PDF output. Use **Test Python** before running scripts. [CI Analysis setup](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis#install)

@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.8",
+      "tag": "v0.1.10",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Build a repeatable image analysis workflow from connected QuPath steps.",
@@ -65,14 +65,17 @@
     {
       "slug": "hcs-ome-zarr",
       "name": "CI HCS",
-      "tag": "v0.1.11",
+      "tag": "v0.1.15",
       "stage": "inspect",
       "icon": "plate",
       "summary": "Browse high-content screening plates, select wells and check plate quality.",
       "menu": "Plates tab · Extensions → CI HCS",
       "steps": [
-        "Open a local OME-Zarr or PICO experiment.db in Plates. Choose Plate Map or Plate Overview, then preview a well and field. Use Add to project when you want a project entry.",
-        "For the HCS Plate source step, select wells on the plate map or import a CSV matrix or list. Use E for empty, CTL for control and C1, C2 and so on for compounds.",
+        "Open an Incucyte archive, OME-Zarr or PICO experiment.db in Plates. Use Plate map and Plate overview to inspect wells and fields. Add a field to the project when you want to edit it.",
+        "Incucyte fields retain their original time points and plate-map conditions. Use the time selector in Fields and Plate overview. HCS Plate Quality exports timepoints.csv with per-frame metrics.",
+        "Use the mouse wheel to zoom around the pointer in Plate overview. Dark OMERO previews get automatic contrast in Fields and Plate overview.",
+        "In HCS Plate, add replicate plates of the same size, then use one plate map or CSV template. Missing or unreadable sources are recorded in hcs-input.json. Every readable field keeps its replicate number.",
+        "Enable Import segmentation labels as QuPath objects to add native cells or detections from available OME-Zarr masks.",
         "Run HCS Plate Quality on the entire plate. Connect object input for cell metrics. Results shows heatmaps, gradients and damaged fields that were skipped. A valid empty mask contributes zero cells."
       ],
       "needs": [
@@ -150,14 +153,14 @@
     {
       "slug": "spectral-unmixing",
       "name": "CI Spectral Unmixing",
-      "tag": "v0.1.1",
+      "tag": "v0.1.2",
       "stage": "prepare",
       "icon": "channels",
       "summary": "Correct channel bleed-through in multichannel fluorescence data.",
       "menu": "Extensions → CI Spectral Unmixing → Run Unmixing",
       "steps": [
         "Select at least two channels. Enter a manual matrix, estimate a bounded linear correction or choose PICASSO-style unmixing.",
-        "Fit inside a selected annotation when the calibration region should determine the coefficients. Review the derived image and its JSON report.",
+        "Fit inside a selected annotation when the calibration region should determine the coefficients. The derived image contains all Z slices and time points. Review it alongside the JSON report.",
         "Use single-label controls when validating an estimated correction and inspect the same regions before and after the operation."
       ],
       "needs": [
@@ -171,19 +174,19 @@
     {
       "slug": "dl-segmentation",
       "name": "CI Deep Learning Segmentation",
-      "tag": "v0.4.8",
+      "tag": "v0.4.10",
       "stage": "objects",
       "icon": "cells",
       "summary": "Detect nuclei, cells or spots using pretrained and custom models.",
       "menu": "Extensions → CI Deep Learning Segmentation → Prediction or Training",
       "steps": [
-        "Open an image and select area annotations or TMA cores. In Prediction, choose the engine, model, input channels and downsample. Click Run prediction and review the new objects under the source regions.",
+        "Open an image and select area annotations or TMA cores. In Prediction, choose the engine, model, input channels and downsample. In a workflow, use saved area annotation planes or process all Z and T planes of the full image.",
         "Use Model Manager to organize project, personal and shared models and save channel and model settings as presets. Use Compare models to review A/B overlays on the same field.",
         "Keep training and validation rectangles separate. Use the chevron in the Training header to keep the toolbar, counters, run status and Stop visible while making more room in the viewer."
       ],
       "needs": [
         "Python engines require the selected backend and local checkpoints. Set the executable in Advanced settings. StarDist-QP requires the official QuPath StarDist extension and a compatible local model.",
-        "Choose CPU or CUDA as supported by the selected backend."
+        "Choose CPU or CUDA as supported by the selected backend. In Cellpose 3.x, the yeast_PhC_cp3, yeast_BF_cp3, bact_phase_cp3 and bact_fluor_cp3 presets use local checkpoints."
       ],
       "workflow": [
         "CI DL Segmentation"
@@ -249,7 +252,7 @@
     {
       "slug": "analysis",
       "name": "CI Analysis",
-      "tag": "v0.5.4",
+      "tag": "v0.5.5",
       "stage": "results",
       "icon": "analysis",
       "summary": "Run Python on QuPath measurements and inspect figures, tables and images.",
@@ -257,7 +260,7 @@
       "steps": [
         "In Settings select a Python executable and click Test Python. Choose Current Image or a measurement file. Use Input Preview to confirm the exact measurement column names.",
         "Choose Start from Example or import a Python script, then click Run. Review Text, Tables, Plots and Images. Use Save or Copy SVG for vector plots when available.",
-        "Connect Results to Save Results in CI Workflow to save CSV tables, PNG or SVG plots, logs and images, with an optional PDF. A workflow runs one script on the combined rows from its routed images."
+        "Connect Results to Save Results in CI Workflow to save CSV tables, PNG or SVG plots, logs and images, with an optional PDF. A workflow runs one script on the combined rows from its routed images. OME-Zarr exports can include exact time coordinates in ci-timepoints.json."
       ],
       "needs": [
         "Install NumPy, pandas and Matplotlib for the included examples. Add ReportLab and resvg_py for combined PDF reports."

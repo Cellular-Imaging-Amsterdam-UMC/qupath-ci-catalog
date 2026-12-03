@@ -25,6 +25,15 @@
   <div class="copyline"><code>https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog</code><button type="button" class="copy" data-copy="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog">Copy URL</button></div><p class="copy-status" role="status" aria-live="polite"></p>
   <p>To install a specific version manually, download its JAR from <a href="extensions.html">the extension guide</a>, then drag it onto QuPath. Remove an older manual copy of that extension before installing it through the catalog. <a href="https://qupath.readthedocs.io/en/stable/docs/intro/extensions.html">QuPath extension manager documentation</a></p>
 </section>
+<section class="panel prose" id="incucyte">
+  <h2>Install Incucyte support</h2>
+  <ol class="instructions">
+    <li>Install <a href="extensions.html#hcs-ome-zarr">CI HCS 0.1.15 or later</a> from the QuPath CI catalog. Opening an Incucyte archive uses the reader in CI HCS and requires no separate Python environment.</li>
+    <li>Restart QuPath and choose <strong>Plates → Open Incucyte</strong>. Select the archive folder that contains <code>EssenFiles/ScanData</code>. If the archive contains several plates, select the plate ID. QuPath project import also supports the archive’s <code>.icarch</code> marker.</li>
+    <li>For automated processing, install <a href="extensions.html#workflow">CI Workflow 0.1.10 or later</a> and add <strong>HCS Plate</strong>. Review the imported plate map and selected wells. Add the current CI DL Segmentation, CI Analysis or CI Spectral Unmixing release for the steps you use.</li>
+  </ol>
+  <p>Keep the original archive directory structure together. The field previews and plate overview let you select an acquisition time. The <a href="workflow.html">workflow guide</a> explains how to preserve exact time coordinates through processing and export.</p>
+</section>
 <div class="catalog-screen"><figure class="screenshot"><a href="assets/screens/extension-manager.png" aria-label="Open screenshot. The CI catalog in QuPath’s Extension Manager. Use the green install button beside an extension."><img src="assets/screens/extension-manager.png" alt="The CI catalog in QuPath’s Extension Manager. Use the green install button beside an extension." loading="lazy" decoding="async"></a><figcaption>The CI catalog in QuPath’s Extension Manager. Use the green install button beside an extension.</figcaption></figure></div><section class="panel prose" id="python">
   <h2>Choose a Python environment</h2>
   <p>Configure the executable for each extension that needs Python. The following Windows example creates a Python 3.12 environment for CI Analysis.</p>
