@@ -4,7 +4,7 @@
     <li>Open QuPath 0.7.0. Choose <strong>Extensions → Manage extensions → Manage extension catalogs</strong>.</li>
     <li>Paste the repository URL below and click <strong>Add</strong>. Open the QuPath CI catalog to see extensions grouped under the catalog name.</li>
     <li>Click the green install button beside each extension you need. Start with <strong>CI Workflow</strong> if you plan to build a graph. Install the extensions that supply its steps.</li>
-    <li>Restart QuPath if prompted. Open the corresponding menu or the <strong>Plates</strong> tab. Set up Python, models or OMERO only for the capabilities you use.</li>
+    <li>Restart QuPath if prompted. Open the corresponding menu or the <strong>Plates</strong> tab. Set up Python, R, models or OMERO only for the capabilities you use.</li>
   </ol>
   {{COPY_CATALOG}}
   <p>To install a specific version manually, download its JAR from <a href="extensions.html">the extension guide</a>, then drag it onto QuPath. Remove an older manual copy of that extension before installing it through the catalog. <a href="https://qupath.readthedocs.io/en/stable/docs/intro/extensions.html">QuPath extension manager documentation</a></p>
@@ -33,6 +33,13 @@
     <tr><td>CI MCP Server</td><td>The local stdio adapter uses the Python standard library. Copy the active setup command from <strong>Local MCP</strong> or <strong>AI Help</strong>.</td></tr>
   </tbody></table>
   <p>Use the engine-specific package commands in the extension repositories. <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation#install">Segmentation environment</a> · <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve#requirements">Deconvolution environment</a> · <a href="https://pytorch.org/get-started/locally/">PyTorch installation</a></p>
+</section>
+<section class="panel prose" id="r">
+  <h2>Set up R for CI Analysis</h2>
+  <p>Install <a href="https://cran.r-project.org/">R from CRAN</a>. CI Analysis 0.5.6 was tested with R 4.6.2 on Windows. In R, install the packages used by the starter and analysis environment.</p>
+  <pre><code>install.packages(c("jsonlite", "readr", "dplyr", "ggplot2", "ragg", "svglite"),
+                 repos = "https://cran.r-project.org")</code></pre>
+  <p>Open <strong>CI Analysis → Settings</strong>, select the <code>Rscript</code> executable and click <strong>Test R</strong>. In the analysis window, select <strong>Language → R</strong> and click <strong>New</strong> or import an existing <code>.R</code> script. On Windows, the <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full#r-for-ci-analysis">Standalone Full installer</a> can set up the portable runtime and libraries.</p>
 </section>
 <section class="panel prose" id="models">
   <h2>Prepare models and checkpoints</h2>

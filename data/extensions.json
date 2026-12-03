@@ -253,18 +253,19 @@
     {
       "slug": "analysis",
       "name": "CI Analysis",
-      "tag": "v0.5.5",
+      "tag": "v0.5.6",
       "stage": "results",
       "icon": "analysis",
-      "summary": "Run Python on QuPath measurements and inspect figures, tables and images.",
+      "summary": "Run Python or R on QuPath measurements and inspect figures, tables and images.",
       "menu": "Extensions → CI Analysis → Open Analysis…",
       "steps": [
-        "In Settings select a Python executable and click Test Python. Choose Current Image or a measurement file. Use Input Preview to confirm the exact measurement column names.",
-        "Choose Start from Example or import a Python script, then click Run. Review Text, Tables, Plots and Images. Use Save or Copy SVG for vector plots when available.",
+        "In Settings select the Python or Rscript executable and click Test Python or Test R. Use Input Preview to confirm the measurement columns.",
+        "Choose Python or R under Language and click New for a starter with text, a linked table, PNG and SVG, and a QuPath overlay for live objects. Import .py or .R files to select the matching runtime automatically.",
+        "Project Scripts remembers the saved script per project and keeps it selected when you change images. Plots opens first when the run produces both a plot and an overlay.",
         "Connect Results to Save Results in CI Workflow to save CSV tables, PNG or SVG plots, logs and images, with an optional PDF. A workflow runs one script on the combined rows from its routed images. OME-Zarr exports can include exact time coordinates in ci-timepoints.json."
       ],
       "needs": [
-        "Install NumPy, pandas and Matplotlib for the included examples. Add ReportLab and resvg_py for combined PDF reports."
+        "For Python, install NumPy, pandas and Matplotlib. For R, install jsonlite, readr, dplyr, ggplot2, ragg and svglite. Add ReportLab and resvg_py to Python for combined PDF reports."
       ],
       "workflow": [
         "CI Analysis",
