@@ -21,6 +21,8 @@ Install the extra software and model files only for the extensions and methods y
 
 Install **CI HCS 0.1.16** or later. Choose the `.icarch` file from **Plates → Open Incucyte**. Add **CI Workflow 0.1.10** or later to use the original time points and plate map in a graph. [Incucyte installation guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/install.html#incucyte)
 
+Use **CI Confluence** to measure cell coverage and review curves by well and time point. For a graph, use **CI Workflow 0.1.11** or later. Use **CI Analysis 0.5.7** or later to consume the field and well tables from Results. [Confluence workflow guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/workflow.html#confluence)
+
 ### Python, R and models
 
 - **CI Analysis** uses Python for `.py` or Rscript for `.R` files. In **Settings**, use **Test Python** or **Test R**. Python examples need NumPy, pandas and Matplotlib. Optional combined PDFs also need `reportlab==4.4.10` and `resvg_py==0.5.0` in Python. [CI Analysis setup](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis#install) · [R installation guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/install.html#r)
@@ -31,7 +33,7 @@ Install **CI HCS 0.1.16** or later. Choose the `.icarch` file from **Plates → 
 
 ### Official OMERO and Ice
 
-Install **QuPath OMERO extension** from the official QuPath catalog and select **Install optional dependencies** for OMERO.java and Ice. The verified combination is OMERO extension **0.2.6** with **OMERO.java 5.6.17 and Ice 3.6**. Sign in through **Extensions → OMERO → Browse server…**. Install **CI HCS** and **CI OMERO** to browse remote plates. Install **CI Workflow** and **CI Analysis** for workflow publishing. OME-Zarr publishing also uses a BIOMERO shared folder and importer. [Official OMERO documentation](https://qupath.readthedocs.io/en/stable/docs/advanced/omero.html) · [OMERO.java download](https://github.com/ome/openmicroscopy/releases/download/v5.6.17/OMERO.java-5.6.17-ice36.zip)
+Install **QuPath OMERO extension** from the official QuPath catalog and select **Install optional dependencies** for OMERO.java and Ice. The verified combination is OMERO extension **0.2.6** with **OMERO.java 5.6.17 and Ice 3.6**. Sign in through **Extensions → OMERO → Browse server…**. Install **CI HCS** and **CI OMERO** to browse remote plates. Use **CI OMERO 0.1.2** with **CI Workflow 0.1.11** or later to send plots, tables or console logs from CI Analysis to a plate or dataset. [Official OMERO documentation](https://qupath.readthedocs.io/en/stable/docs/advanced/omero.html) · [OMERO.java download](https://github.com/ome/openmicroscopy/releases/download/v5.6.17/OMERO.java-5.6.17-ice36.zip)
 
 ### Complete Windows installation
 
@@ -45,7 +47,7 @@ The public Standalone Full repository documents setup from original sources and 
 | Open and inspect | [CI HCS](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-hcs-ome-zarr) · [CI Tools](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-tools) |
 | Prepare images | [CI Denoise](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise) · [CI Deconvolve](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve) · [CI Spectral Unmixing](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-spectral-unmixing) |
 | Segment and classify | [CI DL Segmentation](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation) · [CI Pixel Classifier](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-pixel-classifier) · [CI Object Classifier](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-object-classifier) |
-| Analyze and deliver | [CI Analysis](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis) · [CI OMERO](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero) |
+| Analyze and deliver | [CI Confluence](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence) · [CI Analysis](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis) · [CI OMERO](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero) |
 | Connect local AI | [CI MCP Server](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-mcp-server) |
 
 [Workflow step reference](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/workflow.html) covers built-in steps such as Measure Objects and QuPath Script. [Training guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/training.html) shows the native training workspaces and compact controls.

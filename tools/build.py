@@ -28,7 +28,7 @@ SCREENS = {
     "pixel-classifier": ("pixel-classifier.png", "Applying a saved pixel classifier inside CI Workflow."),
     "object-classifier": ("object-classifier.png", "Applying a saved object classifier inside CI Workflow."),
     "analysis": ("analysis-workspace.png", "The CI Analysis workspace with a Python script and a results table."),
-    "omero": ("omero-results.png", "Send Results to OMERO settings for attachments, OME-Zarr and ROIs."),
+    "omero": ("omero-results.png", "Send to OMERO settings for analysis plots, CSV tables and console logs."),
 }
 
 

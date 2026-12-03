@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.10",
+      "tag": "v0.1.11",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Build a repeatable image analysis workflow from connected QuPath steps.",
@@ -48,7 +48,7 @@
       "steps": [
         "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
         "Open Settings on each step. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
-        "Open Results on CI Analysis or HCS Plate Quality to inspect the output. Saved workflows and run output live in the project's ci-workflows folder."
+        "Open Results on CI Analysis, CI Confluence or HCS Plate Quality to inspect the output. Saved workflows and run output live in the project's ci-workflows folder."
       ],
       "needs": [
         "Install the extensions that supply the steps you use. Built-in steps are included with CI Workflow.",
@@ -253,7 +253,7 @@
     {
       "slug": "analysis",
       "name": "CI Analysis",
-      "tag": "v0.5.6",
+      "tag": "v0.5.7",
       "stage": "results",
       "icon": "analysis",
       "summary": "Run Python or R on QuPath measurements and inspect figures, tables and images.",
@@ -262,7 +262,7 @@
         "In Settings select the Python or Rscript executable and click Test Python or Test R. Use Input Preview to confirm the measurement columns.",
         "Choose Python or R under Language and click New for a starter with text, a linked table, PNG and SVG, and a QuPath overlay for live objects. Import .py or .R files to select the matching runtime automatically.",
         "Project Scripts remembers the saved script per project and keeps it selected when you change images. Plots opens first when the run produces both a plot and an overlay.",
-        "Connect Results to Save Results in CI Workflow to save CSV tables, PNG or SVG plots, logs and images, with an optional PDF. A workflow runs one script on the combined rows from its routed images. OME-Zarr exports can include exact time coordinates in ci-timepoints.json."
+        "With CI Workflow 0.1.11 or later, connect Confluence Results to CI Analysis to read the field and well tables. Route Analysis Results to Save Results to export tables, plots, logs and images, with an optional PDF."
       ],
       "needs": [
         "For Python, install NumPy, pandas and Matplotlib. For R, install jsonlite, readr, dplyr, ggplot2, ragg and svglite. Add ReportLab and resvg_py to Python for combined PDF reports."
@@ -275,38 +275,65 @@
       "links": []
     },
     {
+      "slug": "confluence",
+      "name": "CI Confluence",
+      "tag": "v0.1.0",
+      "stage": "results",
+      "icon": "analysis",
+      "summary": "Measure cell-covered area in 2D fields and in HCS time series.",
+      "menu": "Extensions → CI Confluence → Measure confluence…",
+      "steps": [
+        "Select saved project images and preview representative frames. Choose Local texture on a phase-contrast channel, a saved foreground pixel classifier or existing cell masks.",
+        "Review well curves, plate coverage, representative overlays and skipped frames. Well percentages are weighted by eligible field area, and time points and replicates are kept separate.",
+        "In CI Workflow connect Images to Confluence. Connect Annotations & detections when using object masks from an earlier step. Connect Results to Save Results or CI Analysis."
+      ],
+      "needs": [
+        "Use CI HCS for Incucyte or other plate inputs, CI Workflow 0.1.11 or later for the workflow step, and CI Analysis 0.5.7 or later to read its Results tables."
+      ],
+      "workflow": [
+        "Confluence"
+      ],
+      "links": [
+        [
+          "Measure confluence in a workflow",
+          "workflow.html#confluence"
+        ]
+      ]
+    },
+    {
       "slug": "omero",
       "name": "CI OMERO",
-      "tag": "v0.1.0",
+      "tag": "v0.1.2",
       "stage": "results",
       "icon": "server",
       "summary": "Open remote plates and send workflow outputs back to OMERO.",
       "menu": "Extensions → OMERO → Browse server… · Plates → Open OMERO plate…",
       "steps": [
-        "Sign in through the official OMERO extension. Select an OMERO plate in Plates, open a field and add it to the project when needed.",
-        "In CI Workflow connect the Results port to Send Results to OMERO for PNG, SVG, CSV and .log attachments. Use Images or Objects for OME-Zarr with labels or optional ROI publishing.",
-        "For native labelled OME-Zarr registration, choose a destination dataset and the matching BIOMERO shared folder. Review omero-results.json for submitted jobs and confirmed uploads."
+        "Open OMERO plate… in Plates to browse screens and plates. Connect to OMERO, filter by group, owner, name or ID, then open a plate and add fields to the project when needed.",
+        "The Fields panel and Plate overview share a cache of server-rendered thumbnails. Full OMERO images use Ice for raw pixels.",
+        "Connect Results from CI Analysis to Send to OMERO and choose PNG/SVG plots, CSV tables or console logs to attach to an OMERO plate or dataset.",
+        "Review omero-results.json in the step's output folder for confirmed attachment IDs."
       ],
       "needs": [
         "Install the official OMERO extension with its OMERO.java Ice dependencies. Use CI HCS for plate browsing and CI Workflow plus CI Analysis for publishing.",
-        "Use an account with permission for the chosen OMERO destination. A single local image needs an explicit matching OMERO image to publish its ROIs."
+        "Use an account with permission for the chosen OMERO destination. Send to OMERO requires CI Workflow 0.1.11 or later and accepts the Results port."
       ],
       "workflow": [
-        "Send Results to OMERO"
+        "Send to OMERO"
       ],
       "links": []
     },
     {
       "slug": "mcp-server",
       "name": "CI MCP Server",
-      "tag": "v0.1.1",
+      "tag": "v0.1.2",
       "stage": "connect",
       "icon": "link",
       "summary": "Connect a local AI client to QuPath tools and workflows.",
       "menu": "Extensions → CI MCP Server → Local MCP…",
       "steps": [
         "With a QuPath project open, start the shared Local MCP server. Open AI Help in CI Workflow or CI Analysis and copy the displayed setup command to your client.",
-        "Use workflow_context and the installed step skills to confirm available steps, ports, workflow IDs and image IDs before editing or running a workflow.",
+        "Use workflow_context and the installed step skills to confirm available steps, ports, workflow IDs and image IDs before editing or running a workflow. The skill list includes CI HCS and CI Confluence when installed.",
         "Start multi-image workflows from QuPath after reviewing the selection."
       ],
       "needs": [
