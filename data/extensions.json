@@ -171,7 +171,7 @@
     {
       "slug": "dl-segmentation",
       "name": "CI Deep Learning Segmentation",
-      "tag": "v0.4.7",
+      "tag": "v0.4.8",
       "stage": "objects",
       "icon": "cells",
       "summary": "Detect nuclei, cells or spots using pretrained and custom models.",
@@ -183,7 +183,7 @@
       ],
       "needs": [
         "Python engines require the selected backend and local checkpoints. Set the executable in Advanced settings. StarDist-QP requires the official QuPath StarDist extension and a compatible local model.",
-        "Choose CPU or CUDA as supported by the selected backend. CellSAM checkpoints are an optional separate download."
+        "Choose CPU or CUDA as supported by the selected backend."
       ],
       "workflow": [
         "CI DL Segmentation"

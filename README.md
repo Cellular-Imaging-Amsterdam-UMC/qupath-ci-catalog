@@ -1,6 +1,7 @@
 # QuPath CI catalog
 
 Install and learn the microscopy extensions from Cellular Imaging Amsterdam UMC. The catalog targets **QuPath 0.7.0** and points directly to released JARs.
+Use the extension tools directly in QuPath. Install CI Workflow when you want to automate several steps.
 
 [English documentation and screenshots](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/) · [Catalog JSON](catalog.json)
 
@@ -19,7 +20,7 @@ Install the extra software and model files only for the extensions and methods y
 ### Python and models
 
 - **CI Analysis** uses a Python executable selected in **Settings**. Install NumPy, pandas and Matplotlib for the included examples. Install `reportlab==4.4.10` and `resvg_py==0.5.0` for optional combined PDF output. Use **Test Python** before running scripts. [CI Analysis setup](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis#install)
-- **CI DL Segmentation** uses a Python environment for each Python backend. Use **Advanced settings** to select the executable. Install the packages for the chosen engine and a compatible PyTorch build. Select local weights or register them in **Model Manager**. StarDist-QP also needs the official StarDist extension and a compatible QuPath model. Optional CellSAM has separate checkpoints. [Segmentation setup](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation#install) · [Offline model caches](https://github.com/Cellular-Imaging-Amsterdam-UMC/cisegmentation/blob/main/docs/models.md)
+- **CI DL Segmentation** uses a Python environment for each Python backend. Use **Advanced settings** to select the executable. Install the packages for the chosen engine and a compatible PyTorch build. Select local weights or register them in **Model Manager**. StarDist-QP also needs the official StarDist extension and a compatible QuPath model. [Segmentation setup](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation#install) · [Offline model caches](https://github.com/Cellular-Imaging-Amsterdam-UMC/cisegmentation/blob/main/docs/models.md)
 - **CI Deconvolve** requires Python 3.12, PyTorch and `ci-deconvolve`. Set **Edit → Preferences → CI Deconvolve → Python executable**, then validate the environment from the extension menu. [Deconvolution setup](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve#requirements)
 - **CI Denoise** includes Noise2Noise-FMD weights. FluoResFM requires CUDA, Transformers and separate restoration and text-model files. Use `tools/fetch_fluoresfm.py` from that extension and point the model chooser at the resulting directory. [FluoResFM setup](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise#fluoresfm-setup)
 - **CI MCP Server** uses Python's standard library for the local client adapter. The current setup command is available in **Local MCP** or **AI Help**. [MCP setup](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-mcp-server)
@@ -28,9 +29,9 @@ Install the extra software and model files only for the extensions and methods y
 
 Install **QuPath OMERO extension** from the official QuPath catalog and select **Install optional dependencies** for OMERO.java and Ice. The verified combination is OMERO extension **0.2.6** with **OMERO.java 5.6.17 and Ice 3.6**. Sign in through **Extensions → OMERO → Browse server…**. Install **CI HCS** and **CI OMERO** to browse remote plates. Install **CI Workflow** and **CI Analysis** for workflow publishing. OME-Zarr publishing also uses a BIOMERO shared folder and importer. [Official OMERO documentation](https://qupath.readthedocs.io/en/stable/docs/advanced/omero.html) · [OMERO.java download](https://github.com/ome/openmicroscopy/releases/download/v5.6.17/OMERO.java-5.6.17-ice36.zip)
 
-### Preconfigured Windows bundle
+### Complete Windows installation
 
-Users with access to the private Standalone Full repository can use its Windows bundle with the prepared Python environment, OMERO and Ice, and the bundled model cache. [Standalone Full release](https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full/releases/tag/v0.7.0-standalone.2)
+The public Standalone Full repository documents setup from original sources and includes a copyable prompt for Codex or Claude Code. [Standalone Full repository](https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full) · [AI installation prompt](https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full/blob/main/INSTALL_WITH_AI.md)
 
 ## Extension repositories
 
@@ -55,3 +56,7 @@ python tools/build.py --check
 ```
 
 Commit the source changes, generated `catalog.json` and generated Pages files. GitHub Pages serves `docs/` from `main`.
+
+## License
+
+The catalog and documentation use [MIT](LICENSE). Each extension and model retains its published license. [QuPath project](https://qupath.github.io/) · [QuPath GPL license](https://github.com/qupath/qupath/blob/main/LICENSE)

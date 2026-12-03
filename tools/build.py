@@ -103,7 +103,7 @@ def shell(filename, title, lead, content):
   <footer class="foot"><div class="wrap foot-inner">
     <div><strong>QuPath CI catalog</strong><p>Cellular Imaging Amsterdam UMC</p></div>
     <div><a href="{REPOSITORY}">Source and maintenance</a><a href="catalog.json">Catalog JSON</a>
-    <a href="https://qupath.github.io/">QuPath project</a></div>
+    <a href="{REPOSITORY}/blob/main/LICENSE">MIT license</a><a href="https://qupath.github.io/">QuPath project</a></div>
   </div></footer>
 </body>
 </html>
@@ -125,7 +125,7 @@ def home():
     return f'''<section class="hero"><div class="hero-copy">
       <p class="platform">Extension catalog for QuPath 0.7</p>
       <h1>QuPath CI<br><span>Extensions</span></h1>
-      <p class="lead">Install microscopy extensions, learn their controls and connect them into repeatable workflows.</p>
+      <p class="lead">Use the CI extensions directly in <a href="https://qupath.github.io/">QuPath</a>. Add CI Workflow when you want to automate several steps.</p>
       <div class="primary-actions"><a class="primary" href="install.html">Install the catalog</a>
       <a class="secondary" href="extensions.html">Browse extensions</a></div>
       {catalog_copy()}
@@ -134,8 +134,9 @@ def home():
       <ol class="demo-flow">{graph}</ol><p>Trace a path from project images to a saved analysis.</p>
     </aside></section>
     <section class="homepage-section"><div class="section-heading"><h2>Find the right extension</h2><p>Follow the order of a typical analysis.</p></div><ul class="stage-grid">{cards}</ul></section>
-    <section class="homepage-section feature"><div><h2>From the viewer to a workflow</h2><p>Use the actual QuPath workspaces to inspect a plate, set a model or train a classifier. Wire the configured steps together in CI Workflow.</p>
-      <div class="primary-actions"><a class="secondary" href="workflow.html">Workflow steps</a><a class="secondary" href="training.html">Training workspaces</a></div></div>{figure(*SCREENS['workflow'])}</section>'''
+    <section class="homepage-section feature"><div><h2>From the viewer to a workflow</h2><p>Inspect a plate, set a model or train a classifier in its own workspace. When you need to repeat a sequence of steps, open CI Workflow to connect them.</p>
+      <div class="primary-actions"><a class="secondary" href="workflow.html">Workflow steps</a><a class="secondary" href="training.html">Training workspaces</a></div></div>{figure(*SCREENS['workflow'])}</section>
+    <section class="panel prose" id="license"><h2>Open-source licenses</h2><p>The catalog and documentation use the <a href="{REPOSITORY}/blob/main/LICENSE">MIT license</a>. Each extension and model retains its published license. <a href="https://qupath.github.io/">QuPath</a> is available under the <a href="https://github.com/qupath/qupath/blob/main/LICENSE">GNU GPL</a>.</p></section>'''
 
 
 def bullet_list(values, ordered=False):

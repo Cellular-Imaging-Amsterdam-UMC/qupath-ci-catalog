@@ -106,8 +106,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.4.7",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation/releases/download/v0.4.7/qupath-ci-dl-segmentation-0.4.7.jar",
+          "name": "v0.4.8",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation/releases/download/v0.4.8/qupath-ci-dl-segmentation-0.4.8.jar",
           "version_range": {
             "min": "v0.7.0"
           }

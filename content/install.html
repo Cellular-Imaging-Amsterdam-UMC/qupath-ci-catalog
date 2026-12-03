@@ -32,7 +32,7 @@
     <tr><td>Cellpose 3 and Cellpose-SAM</td><td>Use the pretrained model name or select a local checkpoint. Cellpose 3 can use <code>cellpose3_legacy</code> alongside Cellpose 4. Set up the compatible model first when fine-tuning.</td></tr>
     <tr><td>StarDist and StarDist-QP</td><td>Use a compatible StarDist PyTorch folder with weights, configuration and thresholds. For StarDist-QP, install the upstream QuPath StarDist extension and select its compatible local model.</td></tr>
     <tr><td>InstanSeg and Spotiflow</td><td>Use the InstanSeg TorchScript model that supplies the expected output. For Spotiflow, select a registered preset or a model folder with weights and configuration. Prepare the prescribed caches for offline use.</td></tr>
-    <tr><td>µSAM and CellSAM</td><td>Install the optional Python backends and select the matching checkpoints. The CellSAM source documents model access and terms.</td></tr>
+    <tr><td>µSAM</td><td>Install the optional Python backend and select a compatible checkpoint. The ViT-Tiny model also uses MobileSAM.</td></tr>
     <tr><td>FluoResFM</td><td>Download the restoration checkpoint, BiomedCLIP text weights and tokenizer. Run the CI Denoise repository's <code>tools/fetch_fluoresfm.py</code> helper, then set the directory in the model chooser or <code>QUPATH_FLUORESFM_MODELS</code>.</td></tr>
   </tbody></table>
   <p><a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/cisegmentation/blob/main/docs/models.md">CI Segmentation model cache</a> · <a href="https://github.com/qupath/models/tree/main/stardist">StarDist-QP models</a> · <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise#fluoresfm-setup">FluoResFM setup</a></p>
@@ -48,7 +48,7 @@
   <p>The verified combination is the official OMERO extension 0.2.6 and OMERO.java 5.6.17 with Ice 3.6. <a href="https://qupath.readthedocs.io/en/stable/docs/advanced/omero.html">Official OMERO documentation</a> · <a href="https://github.com/ome/openmicroscopy/releases/download/v5.6.17/OMERO.java-5.6.17-ice36.zip">Pinned OMERO.java archive</a></p>
 </section>
 <section class="panel prose" id="standalone">
-  <h2>Use the preconfigured Windows bundle</h2>
-  <p>Organization members with repository access can download QuPath Standalone Full. It bundles QuPath, the shared Python environment, CI extensions, the official OMERO extension, Ice and prepared model caches. Download all ZIP parts, open the first part with 7-Zip, then run <code>RunQuPath7.0.cmd</code>. Optional CellSAM checkpoints are a separate download.</p>
-  <p><a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full/releases/tag/v0.7.0-standalone.2">Standalone Full Windows release</a></p>
+  <h2>Install the complete Windows suite</h2>
+  <p>The public QuPath Standalone Full repository provides a manual checklist and a prompt for Codex or Claude Code. The setup downloads QuPath, Python packages, OMERO and Ice, and the models you select from their original sources.</p>
+  <p><a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full">Standalone Full repository</a> · <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full/blob/main/INSTALL_WITH_AI.md">Copy the AI installation prompt</a></p>
 </section>
