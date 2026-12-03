@@ -19,7 +19,7 @@ Install the extra software and model files only for the extensions and methods y
 
 ### Incucyte time series
 
-Install **CI HCS 0.1.15** or later. Open the archive folder from **Plates → Open Incucyte**. Add **CI Workflow 0.1.10** or later to use the original time points and plate map in a graph. [Incucyte installation guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/install.html#incucyte)
+Install **CI HCS 0.1.16** or later. Choose the `.icarch` file from **Plates → Open Incucyte**. Add **CI Workflow 0.1.10** or later to use the original time points and plate map in a graph. [Incucyte installation guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/install.html#incucyte)
 
 ### Python and models
 

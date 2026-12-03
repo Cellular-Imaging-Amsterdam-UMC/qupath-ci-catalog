@@ -65,7 +65,7 @@
     {
       "slug": "hcs-ome-zarr",
       "name": "CI HCS",
-      "tag": "v0.1.15",
+      "tag": "v0.1.16",
       "stage": "inspect",
       "icon": "plate",
       "summary": "Browse high-content screening plates, select wells and check plate quality.",
@@ -73,6 +73,7 @@
       "steps": [
         "Open an Incucyte archive, OME-Zarr or PICO experiment.db in Plates. Use Plate map and Plate overview to inspect wells and fields. Add a field to the project when you want to edit it.",
         "Incucyte fields retain their original time points and plate-map conditions. Use the time selector in Fields and Plate overview. HCS Plate Quality exports timepoints.csv with per-frame metrics.",
+        "Open Incucyte by selecting an .icarch file. Click a field in the tree to preview it. Use Calibration to review XY, Z and time calibration for the plate.",
         "Use the mouse wheel to zoom around the pointer in Plate overview. Dark OMERO previews get automatic contrast in Fields and Plate overview.",
         "In HCS Plate, add replicate plates of the same size, then use one plate map or CSV template. Missing or unreadable sources are recorded in hcs-input.json. Every readable field keeps its replicate number.",
         "Enable Import segmentation labels as QuPath objects to add native cells or detections from available OME-Zarr masks.",

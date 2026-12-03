@@ -26,8 +26,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.1.15",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-hcs-ome-zarr/releases/download/v0.1.15/qupath-ci-hcs-ome-zarr-0.1.15.jar",
+          "name": "v0.1.16",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-hcs-ome-zarr/releases/download/v0.1.16/qupath-ci-hcs-ome-zarr-0.1.16.jar",
           "version_range": {
             "min": "v0.7.0"
           }
