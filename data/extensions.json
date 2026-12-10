@@ -187,8 +187,9 @@
         "Keep training and validation rectangles separate. Use the chevron in the Training header to keep the toolbar, counters, run status and Stop visible while making more room in the viewer."
       ],
       "needs": [
+        "Development builds load Spotiflow from extracted local model folders and use models/spotiflow in Standalone Full.",
         "Python engines require the selected backend and local checkpoints. Set the executable in Advanced settings. StarDist-QP requires the official QuPath StarDist extension and a compatible local model.",
-        "Choose CPU or CUDA as supported by the selected backend. In Cellpose 3.x, the yeast_PhC_cp3, yeast_BF_cp3, bact_phase_cp3 and bact_fluor_cp3 presets use local checkpoints."
+        "Choose CPU or CUDA as supported by the selected backend. Development builds show descriptive pretrained model names in Presets and Model Manager, including Cellpose 3 generalist and specialist checkpoints, SAM v2 and DINO."
       ],
       "workflow": [
         "CI DL Segmentation"
@@ -211,7 +212,8 @@
       "steps": [
         "Draw unlocked training annotations for at least two classes. Use Choose project images if the model should train across images. Confirm the named channels, resolution and feature scales.",
         "Click Train, inspect the Live Prediction overlay, then save a project classifier or use Export JSON. Hold out images with Validate and keep examples of each class on at least two images for that validation.",
-        "Use the title-area arrow to collapse the controls while annotating. Live Prediction moves to the header. Use Expand to return to the full workspace."
+        "Use the title-area arrow to collapse the controls while annotating. Live Prediction moves to the header. Use Expand to return to the full workspace.",
+        "The upcoming workflow update exposes both object types, the native object creation options and optional shape and intensity measurements."
       ],
       "needs": [
         "Uses QuPath’s native classifier engine. Keep the saved classifier and the channel names it expects with the project."
@@ -257,16 +259,17 @@
       "tag": "v0.5.7",
       "stage": "results",
       "icon": "analysis",
-      "summary": "Run Python or R on QuPath measurements and inspect figures, tables and images.",
+      "summary": "Run Python, R or native QuPath Groovy on QuPath measurements and inspect figures, tables and images.",
       "menu": "Extensions → CI Analysis → Open Analysis…",
       "steps": [
-        "In Settings select the Python or Rscript executable and click Test Python or Test R. Use Input Preview to confirm the measurement columns.",
-        "Choose Python or R under Language and click New for a starter with text, a linked table, PNG and SVG, and a QuPath overlay for live objects. Import .py or .R files to select the matching runtime automatically.",
+        "In Settings, check the detected Standalone Full runtime or select an executable. Use Test Python or Test R to check the runtime and Input Preview to confirm the measurement columns.",
+        "Choose Python, R or QuPath Groovy under Language. New and Start from Example use the selected language. The measurement summaries produce text, a linked table, PNG and SVG plots, and a QuPath overlay for live objects. Import .py, .R or .groovy files to select the matching runtime automatically.",
         "Project Scripts remembers the saved script per project and keeps it selected when you change images. Plots opens first when the run produces both a plot and an overlay.",
         "With CI Workflow 0.1.11 or later, connect Confluence Results to CI Analysis to read the field and well tables. Route Analysis Results to Save Results to export tables, plots, logs and images, with an optional PDF."
       ],
       "needs": [
-        "For Python, install NumPy, pandas and Matplotlib. For R, install jsonlite, readr, dplyr, ggplot2, ragg and svglite. Add ReportLab and resvg_py to Python for combined PDF reports."
+        "Development builds offer a separate Interactive Analysis window and workflow step for PNG and SVG plots. Step settings show the last workflow results and preview plot edits.",
+        "For Python, install NumPy, pandas and Matplotlib. For R, install jsonlite, readr, dplyr, ggplot2, ragg and svglite. QuPath Groovy uses QuPath’s built-in script engine. Add ReportLab and resvg_py to Python for combined PDF reports."
       ],
       "workflow": [
         "CI Analysis",

@@ -148,7 +148,7 @@
     },
     {
       "name": "CI Analysis",
-      "description": "Run Python or R on QuPath measurements and inspect figures, tables and images.",
+      "description": "Run Python, R or native QuPath Groovy on QuPath measurements and inspect figures, tables and images.",
       "author": "Cellular Imaging Amsterdam UMC",
       "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis",
       "starred": false,
