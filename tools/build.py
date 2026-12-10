@@ -13,6 +13,14 @@ DATA = json.loads((ROOT / "data/extensions.json").read_text(encoding="utf-8"))
 ORGANIZATION = f"https://github.com/{DATA['organization']}"
 REPOSITORY = f"{ORGANIZATION}/qupath-ci-catalog"
 EXTENSIONS = DATA["extensions"]
+EXTENSION_BY_SLUG = {item["slug"]: item for item in EXTENSIONS}
+WORKFLOW_STEPS = json.loads((ROOT / "data/workflow-steps.json").read_text(encoding="utf-8"))
+PORTS = {
+    "IMAGES": ("image-port", "Images"),
+    "OBJECTS": ("object-port", "Annotations & detections"),
+    "MEASUREMENTS": ("measure-port", "Measurements"),
+    "RESULTS": ("result-port", "Results"),
+}
 PAGES = [("index.html", "Overview"), ("install.html", "Install"), ("extensions.html", "Extensions"),
          ("workflow.html", "Workflow"), ("training.html", "Training")]
 e = html.escape
@@ -127,7 +135,7 @@ def home():
       <h1>QuPath CI<br><span>Extensions</span></h1>
       <p class="lead">Use the CI extensions directly in <a href="https://qupath.github.io/">QuPath</a>. Add CI Workflow when you want to automate several steps.</p>
       <div class="primary-actions"><a class="primary" href="install.html">Install the catalog</a>
-      <a class="secondary" href="extensions.html">Browse extensions</a></div>
+      <a class="secondary" href="extensions.html">Browse all {len(EXTENSIONS)} extensions</a></div>
       {catalog_copy()}
     </div><aside class="graph-panel" aria-labelledby="graph-caption">
       <div class="graph-top"><h2 id="graph-caption">Example workflow</h2><button class="play" type="button" data-play hidden>Trace steps</button></div>
@@ -135,13 +143,17 @@ def home():
     </aside></section>
     <section class="homepage-section"><div class="section-heading"><h2>Find the right extension</h2><p>Follow the order of a typical analysis.</p></div><ul class="stage-grid">{cards}</ul></section>
     <section class="homepage-section feature"><div><h2>From the viewer to a workflow</h2><p>Inspect a plate, set a model or train a classifier in its own workspace. When you need to repeat a sequence of steps, open CI Workflow to connect them.</p>
-      <div class="primary-actions"><a class="secondary" href="workflow.html">Workflow steps</a><a class="secondary" href="training.html">Training workspaces</a></div></div>{figure(*SCREENS['workflow'])}</section>
+      <div class="primary-actions"><a class="secondary" href="workflow.html#step-reference">Browse all {len(WORKFLOW_STEPS)} workflow steps</a><a class="secondary" href="training.html">Training workspaces</a></div></div>{figure(*SCREENS['workflow'])}</section>
     <section class="panel prose" id="license"><h2>Open-source licenses</h2><p>The catalog and documentation use the <a href="{REPOSITORY}/blob/main/LICENSE">MIT license</a>. Each extension and model retains its published license. <a href="https://qupath.github.io/">QuPath</a> is available under the <a href="https://github.com/qupath/qupath/blob/main/LICENSE">GNU GPL</a>.</p></section>'''
 
 
 def bullet_list(values, ordered=False):
     tag = "ol" if ordered else "ul"
     return f'<{tag}>' + "".join(f'<li>{e(value)}</li>' for value in values) + f'</{tag}>'
+
+
+def step_anchor(step):
+    return "step-" + step["kind"].lower().replace("_", "-")
 
 
 def extension_card(item):
@@ -151,12 +163,17 @@ def extension_card(item):
     actions = f'<a href="{release(item)}">Release {item["tag"]}</a> · <a href="{repo(item)}">Source repository</a>'
     if extras:
         actions += f' · {extras}'
-    return f'''<article class="extension panel" id="{slug}" data-extension>
+    step_links = ", ".join(
+        f'<a href="workflow.html#{step_anchor(step)}">{e(step["name"])}</a>'
+        + (" (development)" if step.get("development") else "")
+        for step in WORKFLOW_STEPS if step["extension"] == slug
+    )
+    return f'''<article class="extension panel" id="{slug}" data-filter-item>
       <div class="ext-head">{icon(item['icon'],40)}<div><h3>{e(item['name'])}</h3><p>{e(item['summary'])}</p></div></div>
       <div class="ext-content"><div class="prose"><p class="menu-path">{e(item['menu'])}</p>
         <h4>How to use it</h4>{bullet_list(item['steps'], True)}
         <details><summary>Requirements and setup</summary>{bullet_list(item['needs'])}</details>
-        {('<p class="step-note"><strong>Workflow</strong> · '+e(', '.join(item['workflow']))+'</p>') if item['workflow'] else ''}
+        {('<p class="step-note"><strong>Workflow steps</strong> · ' + step_links + '</p>') if step_links else ''}
         <p class="ext-links">{actions}</p></div>{preview}</div>
     </article>'''
 
@@ -165,23 +182,58 @@ def extensions():
     sections = []
     for key, title, tip in DATA["stages"]:
         cards = "".join(extension_card(item) for item in EXTENSIONS if item["stage"] == key)
-        sections.append(f'<section class="guide-section" id="{key}" data-stage><div class="section-heading"><h2>{e(title)}</h2><p>{e(tip)}</p></div>{cards}</section>')
+        sections.append(f'<section class="guide-section" id="{key}" data-filter-section><div class="section-heading"><h2>{e(title)}</h2><p>{e(tip)}</p></div>{cards}</section>')
     jumps = "".join(f'<a href="#{key}">{e(title)}</a>' for key, title, _ in DATA['stages'])
     return f'''<div class="guide-tools"><nav class="jump" aria-label="Extension groups">{jumps}</nav>
       <label class="search" hidden>Filter extensions<input type="search" placeholder="Name, tool or model" autocomplete="off"></label>
       <p class="filter-empty" hidden role="status">No extensions match that search.</p></div>{''.join(sections)}'''
 
 
-def workflow_table():
-    rows = (f'<tr><td><a href="extensions.html#{item["slug"]}">{e(item["name"])}</a></td><td>{e(", ".join(item["workflow"]))}</td></tr>'
-            for item in EXTENSIONS if item["workflow"])
-    return f'<table><thead><tr><th>Installable extension</th><th>Workflow steps</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+def ports(values, development=()):
+    if not values:
+        return '<span class="no-ports">None</span>'
+    return "".join(
+        f'<span class="port {PORTS[value][0]}">{e(PORTS[value][1])}'
+        + (' <span class="port-development">Development</span>' if value in development else "")
+        + '</span>'
+        for value in values
+    )
+
+
+def workflow_step(step):
+    slug = step["extension"]
+    provider = "" if slug == "workflow" else (
+        f'<a href="extensions.html#{slug}">{e(EXTENSION_BY_SLUG[slug]["name"])}</a>')
+    development = '<span class="step-development">Development</span>' if step.get("development") else ""
+    return f'''<article class="panel step-card" id="{step_anchor(step)}" data-filter-item>
+      <header class="step-header">{icon(step["icon"], 34)}<div>
+        <h4>{e(step["name"])}</h4>
+        {f'<div class="step-provider">{provider}{development}</div>' if provider or development else ""}
+      </div></header>
+      <p>{e(step["description"])}</p>
+      <dl class="step-ports">
+        <div><dt>Inputs</dt><dd>{ports(step["inputs"])}</dd></div>
+        <div><dt>Outputs</dt><dd>{ports(step["outputs"], step.get("development_outputs", []))}</dd></div>
+      </dl>
+    </article>'''
+
+
+def workflow_step_groups():
+    groups = []
+    for group_id, heading in (("built-in", "Built-in CI Workflow steps"),
+                              ("extension-steps", "Steps supplied by other extensions")):
+        cards = "".join(workflow_step(step) for step in WORKFLOW_STEPS
+                        if (step["extension"] == "workflow") == (group_id == "built-in"))
+        groups.append(
+            f'<section class="step-group" id="{group_id}" data-filter-section>'
+            f'<h3>{heading}</h3><div class="step-grid">{cards}</div></section>'
+        )
+    return "".join(groups)
 
 
 def file_content(name):
     content = (ROOT / f"content/{name}.html").read_text(encoding="utf-8")
     content = content.replace("{{COPY_CATALOG}}", catalog_copy())
-    content = content.replace("{{WORKFLOW_EXTENSION_TABLE}}", workflow_table())
     content = content.replace("{{TRAINING_PAIR}}", screenshots(
         ("dl-training-expanded.png", "Deep Learning Segmentation Training with its full controls."),
         ("dl-training-compact.png", "The Deep Learning Segmentation toolbar after collapsing the training editor.")))
@@ -194,13 +246,13 @@ def file_content(name):
                                   f'<div class="catalog-screen">{catalog_screen}</div>' +
                                   '<section class="panel prose" id="python">')
     if name == "workflow":
-        content = content.replace('<section class="panel prose" id="extension-steps">', screenshots(
+        content = content.replace("{{WORKFLOW_STEP_GROUPS}}", workflow_step_groups())
+        content = content.replace("{{WORKFLOW_SCREENSHOTS}}", screenshots(
             ("image-quality.png", "Image Quality Check settings from the CI Workflow workspace."),
             ("image-preparation.png", "Image Preparation offers channel, projection and crop controls."),
             ("analysis.png", "CI Analysis step settings show the routed inputs and Python script."),
             ("save-results.png", "Save Results selects which analysis artifacts to write."),
-            ("export.png", "Export can write images, label masks and measurements.")) +
-            '<section class="panel prose" id="extension-steps">')
+            ("export.png", "Export can write images, label masks and measurements.")))
     if "{{" in content:
         raise ValueError(f"Unresolved placeholder in {name}")
     return content
@@ -212,8 +264,8 @@ def output_files():
     yield DOCS / "index.html", shell("index.html", "QuPath CI Extensions", DATA["description"], home())
     descriptions = {
         "install": ("Install the catalog", "Set up the extensions and the Python, model or OMERO dependencies your analysis needs."),
-        "extensions": ("Extension guide", "Find the right CI extension and learn its controls, inputs and workflow connections."),
-        "workflow": ("Workflow steps", "Build a graph with extension steps and the tools already included with CI Workflow."),
+        "extensions": ("Extension guide", f"Explore all {len(EXTENSIONS)} CI extensions, their requirements and workflow steps."),
+        "workflow": ("Workflow steps", f"Browse all {len(WORKFLOW_STEPS)} workflow steps and check their inputs, outputs and required extensions."),
         "training": ("Training workspaces", "Prepare labels, validate saved models and make room for annotation with compact training views."),
     }
     for name, (title, lead) in descriptions.items():
@@ -232,6 +284,16 @@ def main():
     stage_ids = {row[0] for row in DATA["stages"]}
     if any(item["stage"] not in stage_ids for item in EXTENSIONS):
         raise SystemExit("Extension has an unknown workflow stage")
+    step_kinds = [step["kind"] for step in WORKFLOW_STEPS]
+    if len(set(step_kinds)) != len(step_kinds):
+        raise SystemExit("Duplicate workflow step")
+    for step in WORKFLOW_STEPS:
+        if step["extension"] not in EXTENSION_BY_SLUG:
+            raise SystemExit(f"Unknown extension for {step['kind']}")
+        if any(port not in PORTS for port in step["inputs"] + step["outputs"]):
+            raise SystemExit(f"Unknown port for {step['kind']}")
+        if not set(step.get("development_outputs", [])).issubset(step["outputs"]):
+            raise SystemExit(f"Development port is missing from outputs for {step['kind']}")
     stale = []
     for path, content in output_files():
         content = "\n".join(line.rstrip() for line in content.splitlines()) + "\n"
@@ -242,7 +304,8 @@ def main():
             path.write_text(content, encoding="utf-8", newline="\n")
     if stale:
         raise SystemExit("Run python tools/build.py to regenerate " + ", ".join(stale))
-    print(f"{'Checked' if args.check else 'Built'} {len(EXTENSIONS)} extensions and {len(PAGES)} Pages documents")
+    print(f"{'Checked' if args.check else 'Built'} {len(EXTENSIONS)} extensions, "
+          f"{len(WORKFLOW_STEPS)} workflow steps and {len(PAGES)} Pages documents")
 
 
 if __name__ == "__main__":

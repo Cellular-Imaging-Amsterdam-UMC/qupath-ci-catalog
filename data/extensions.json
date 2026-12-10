@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.11",
+      "tag": "v0.1.12",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Build a repeatable image analysis workflow from connected QuPath steps.",
@@ -48,13 +48,13 @@
       "steps": [
         "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
         "Open Settings on each step. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
-        "Open Results on CI Analysis, CI Confluence or HCS Plate Quality to inspect the output. Saved workflows and run output live in the project's ci-workflows folder."
+        "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Saved workflows and run output live in the project's ci-workflows folder."
       ],
       "needs": [
         "Install the extensions that supply the steps you use. Built-in steps are included with CI Workflow.",
-        "CI Workflow applies saved classifiers and models. Train them in their own workspaces."
+        "CI Workflow applies saved classifiers and models. Train them in their own workspaces.",
+        "Install CI Analysis 0.5.8 or later to add the Interactive Analysis plotting step."
       ],
-      "workflow": [],
       "links": [
         [
           "Open the workflow guide",
@@ -83,10 +83,6 @@
         "Use OME-Zarr 0.4 with Zarr v2 or the original Pico index and its companion image files. Use CI OMERO and an active connection for OMERO plates.",
         "The local label import can combine cell, nucleus and cytoplasm masks into QuPath cells when their grids align."
       ],
-      "workflow": [
-        "HCS Plate",
-        "HCS Plate Quality"
-      ],
       "links": []
     },
     {
@@ -103,9 +99,6 @@
       ],
       "needs": [
         "Image comparison assumes aligned images and uses their upper-left pixel coordinates. It does not register images."
-      ],
-      "workflow": [
-        "Calibration"
       ],
       "links": []
     },
@@ -125,9 +118,6 @@
         "Noise2Noise-FMD includes its weights and can run on CPU. Select Auto, CPU or CUDA in Advanced settings as appropriate.",
         "FluoResFM requires CUDA PyTorch, Transformers and its checkpoint, BiomedCLIP text weights and tokenizer. Use the repository’s fetch helper and select the weights directory."
       ],
-      "workflow": [
-        "CI Denoise"
-      ],
       "links": []
     },
     {
@@ -146,9 +136,6 @@
       "needs": [
         "Use Python 3.12 with PyTorch and ci-deconvolve. Choose the CPU or CUDA build that matches the workstation."
       ],
-      "workflow": [
-        "CI Deconvolve"
-      ],
       "links": []
     },
     {
@@ -166,9 +153,6 @@
       ],
       "needs": [
         "Requires multichannel fluorescence input. The Java extension uses the Bio-Formats writer for stand-alone image output."
-      ],
-      "workflow": [
-        "CI Spectral Unmixing"
       ],
       "links": []
     },
@@ -191,9 +175,6 @@
         "Python engines require the selected backend and local checkpoints. Set the executable in Advanced settings. StarDist-QP requires the official QuPath StarDist extension and a compatible local model.",
         "Choose CPU or CUDA as supported by the selected backend. Development builds show descriptive pretrained model names in Presets and Model Manager, including Cellpose 3 generalist and specialist checkpoints, SAM v2 and DINO."
       ],
-      "workflow": [
-        "CI DL Segmentation"
-      ],
       "links": [
         [
           "Read the training guide",
@@ -213,13 +194,10 @@
         "Draw unlocked training annotations for at least two classes. Use Choose project images if the model should train across images. Confirm the named channels, resolution and feature scales.",
         "Click Train, inspect the Live Prediction overlay, then save a project classifier or use Export JSON. Hold out images with Validate and keep examples of each class on at least two images for that validation.",
         "Use the title-area arrow to collapse the controls while annotating. Live Prediction moves to the header. Use Expand to return to the full workspace.",
-        "The upcoming workflow update exposes both object types, the native object creation options and optional shape and intensity measurements."
+        "Development builds expose both object types, the native object creation options and optional shape and intensity measurements in CI Workflow."
       ],
       "needs": [
         "Uses QuPath’s native classifier engine. Keep the saved classifier and the channel names it expects with the project."
-      ],
-      "workflow": [
-        "CI Pixel Classifier"
       ],
       "links": [
         [
@@ -243,9 +221,6 @@
       "needs": [
         "Requires detections or annotations and the measurements expected by the classifier. Use Measure Objects before applying it when those measurements are missing."
       ],
-      "workflow": [
-        "CI Object Classifier"
-      ],
       "links": [
         [
           "Read the training guide",
@@ -256,27 +231,30 @@
     {
       "slug": "analysis",
       "name": "CI Analysis",
-      "tag": "v0.5.7",
+      "tag": "v0.5.8",
       "stage": "results",
       "icon": "analysis",
-      "summary": "Run Python, R or native QuPath Groovy on QuPath measurements and inspect figures, tables and images.",
-      "menu": "Extensions → CI Analysis → Open Analysis…",
+      "summary": "Plot measurements in Interactive Analysis or run Python, R and QuPath Groovy scripts.",
+      "menu": "Extensions → CI Analysis → Open Analysis… or Interactive Analysis…",
       "steps": [
         "In Settings, check the detected Standalone Full runtime or select an executable. Use Test Python or Test R to check the runtime and Input Preview to confirm the measurement columns.",
-        "Choose Python, R or QuPath Groovy under Language. New and Start from Example use the selected language. The measurement summaries produce text, a linked table, PNG and SVG plots, and a QuPath overlay for live objects. Import .py, .R or .groovy files to select the matching runtime automatically.",
+        "Choose Python or R under Language. New and Start from Example use the selected language. Import a .py or .R file to select its runtime automatically.",
+        "Choose Interactive Analysis to build plots and spatial measurement maps without scripting. In CI Workflow, open the step settings to see the last run and preview the current plot.",
         "Project Scripts remembers the saved script per project and keeps it selected when you change images. Plots opens first when the run produces both a plot and an overlay.",
-        "With CI Workflow 0.1.11 or later, connect Confluence Results to CI Analysis to read the field and well tables. Route Analysis Results to Save Results to export tables, plots, logs and images, with an optional PDF."
+        "With CI Workflow 0.1.11 or later, connect Confluence Results to CI Analysis to read the field and well tables. Route Analysis Results to Save Results to export tables, plots, logs and images, with an optional PDF.",
+        "Use Export project data to write images, labels and measurements directly from the project."
       ],
       "needs": [
-        "Development builds offer a separate Interactive Analysis window and workflow step for PNG and SVG plots. Step settings show the last workflow results and preview plot edits.",
-        "For Python, install NumPy, pandas and Matplotlib. For R, install jsonlite, readr, dplyr, ggplot2, ragg and svglite. QuPath Groovy uses QuPath’s built-in script engine. Add ReportLab and resvg_py to Python for combined PDF reports."
+        "Python examples use NumPy, pandas and Matplotlib. R examples use jsonlite, readr, dplyr, ggplot2, ragg and svglite.",
+        "QuPath Groovy uses the built-in script engine. Install ReportLab and resvg_py in Python for optional PDF reports.",
+        "The Interactive Analysis workflow step requires CI Workflow 0.1.12 or later."
       ],
-      "workflow": [
-        "CI Analysis",
-        "Save Results",
-        "Export"
-      ],
-      "links": []
+      "links": [
+        [
+          "Interactive Analysis workflow step",
+          "workflow.html#step-interactive-analysis"
+        ]
+      ]
     },
     {
       "slug": "confluence",
@@ -293,9 +271,6 @@
       ],
       "needs": [
         "Use CI HCS for Incucyte or other plate inputs, CI Workflow 0.1.11 or later for the workflow step, and CI Analysis 0.5.7 or later to read its Results tables."
-      ],
-      "workflow": [
-        "Confluence"
       ],
       "links": [
         [
@@ -323,9 +298,6 @@
         "Install the official OMERO extension with its OMERO.java Ice dependencies. Use CI HCS for plate browsing and CI Workflow plus CI Analysis for publishing.",
         "Use an account with permission for the chosen OMERO destination. Send to OMERO requires CI Workflow 0.1.11 or later and accepts the Results port."
       ],
-      "workflow": [
-        "Send to OMERO"
-      ],
       "links": []
     },
     {
@@ -344,7 +316,6 @@
       "needs": [
         "The adapter uses the Python standard library and a local loopback connection. Reuse the current Local MCP setup after a project switch when appropriate."
       ],
-      "workflow": [],
       "links": []
     }
   ]

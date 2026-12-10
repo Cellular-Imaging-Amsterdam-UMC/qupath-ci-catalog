@@ -50,6 +50,11 @@
   </tbody></table>
   <p>Use the engine-specific package commands in the extension repositories. <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation#install">Segmentation environment</a> · <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve#requirements">Deconvolution environment</a> · <a href="https://pytorch.org/get-started/locally/">PyTorch installation</a></p>
 </section>
+<section class="panel prose" id="interactive-analysis">
+  <h2>Interactive Analysis</h2>
+  <p>Install <a href="extensions.html#analysis">CI Analysis 0.5.8 or later</a> in the Extension Manager. Open <strong>Extensions → CI Analysis → Interactive Analysis…</strong> to plot measurements directly. Check that the selected Python environment has NumPy and Matplotlib.</p>
+  <p>For a workflow, install <a href="extensions.html#workflow">CI Workflow 0.1.12 or later</a> and add <strong>Interactive Analysis</strong>. Connect Measurements to the step and use its Settings to build plots. <a href="workflow.html#interactive-analysis">Interactive Analysis workflow guide</a></p>
+</section>
 <section class="panel prose" id="r">
   <h2>Set up R for CI Analysis</h2>
   <p>Install <a href="https://cran.r-project.org/">R from CRAN</a>. CI Analysis 0.5.6 was tested with R 4.6.2 on Windows. In R, install the packages used by the starter and analysis environment.</p>
@@ -82,7 +87,7 @@
 </section>
 <section class="panel prose" id="standalone">
   <h2>Install the complete Windows suite</h2>
-  <p>The public QuPath Standalone Full repository provides a manual checklist and a prompt for Codex or Claude Code. The setup downloads QuPath, Python packages, OMERO and Ice, and the models you select from their original sources.</p>
+  <p>The public QuPath Standalone Full repository provides a manual checklist and a prompt for Codex or Claude Code. Its Windows setup uses QuPath 0.7.1 and prepares the selected CPU or CUDA packages and local models. The bundled builds include Interactive Analysis and load Spotiflow models from extracted folders.</p>
   <p><a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full">Standalone Full repository</a> · <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full/blob/main/INSTALL_WITH_AI.md">Copy the AI installation prompt</a></p>
 </section>
 </main>

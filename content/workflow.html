@@ -1,49 +1,45 @@
+<nav class="jump workflow-jump" aria-label="Workflow guide"><a href="#step-reference">Step reference</a><a href="#examples">Example workflows</a><a href="#interactive-tools">Interactive workspaces</a></nav>
 <section class="panel prose" id="graph">
   <h2>Connect a workflow</h2>
   <ol class="instructions">
     <li>Open a QuPath project and choose <strong>Extensions → CI Workflow → Open Workflow…</strong>.</li>
     <li>Choose <strong>Project images</strong> or <strong>HCS Plate</strong>. Open the source settings to choose images or wells.</li>
     <li>Add processing steps and wire outputs to inputs of the same type. Open <strong>Settings</strong> at each step and click <strong>Save step</strong>. Use <strong>Auto Arrange</strong> to keep the graph readable.</li>
-    <li>Save the workflow, run a small selection and check the resulting objects, measurements and figures. Use QuPath to run a multi-image selection.</li>
+    <li>Save the workflow and test a small selection. For a batch, each step runs across its routed images before the next step starts. This lets analysis steps use measurements from the whole selection.</li>
   </ol>
   <div class="port-links" aria-label="Workflow connection types"><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span><span class="port result-port">Results</span></div>
   <p>Preview and train a model in its extension workspace. The workflow applies the saved model or classifier. A missing extension leaves existing step connections visible so the graph can be repaired after installation.</p>
 </section>
-<section class="panel prose" id="built-in">
-  <h2>Steps included with CI Workflow</h2>
-  <p>These steps appear in CI Workflow and require no additional CI extension.</p>
-  <table><thead><tr><th>Step</th><th>What it does</th></tr></thead><tbody>
-    <tr><td>Project images</td><td>Select project entries. Optional saved flags clear detections or annotations at the start of each run.</td></tr>
-    <tr><td>Image Quality Check</td><td>Check calibration, exact channel names and optional sampled saturation. Choose whether to continue, skip the image or stop the run.</td></tr>
-    <tr><td>Image Preparation</td><td>Reorder named channels, create a Z projection or crop to annotation bounds. Writes a derived OME-Zarr.</td></tr>
-    <tr><td>Measure Objects</td><td>Add native shape and channel intensity measurements. Cell measurements can cover cell, nucleus and cytoplasm when present.</td></tr>
-    <tr><td>Spatial Measurements</td><td>Measure distance to an annotation boundary or to a nearby detection on the same Z/T plane.</td></tr>
-    <tr><td>Filter and Label Objects</td><td>Filter by class, measurement, area or location. Label or remove the matching objects.</td></tr>
-    <tr><td>QuPath Script</td><td>Run a Groovy script for each routed image as an intermediate step. Review its <code>script.log</code>.</td></tr>
-  </tbody></table>
+<section class="workflow-reference" id="step-reference" aria-labelledby="step-reference-title">
+  <div class="section-heading"><h2 id="step-reference-title">Step reference</h2></div>
+  <p>Match the port types when connecting steps. Each step’s extension link opens its setup and usage guide.</p>
+  <p>Steps and ports marked <strong>Development</strong> require the current build of the extension that supplies them. The updated Standalone Full bundle includes the CI Deconvolve step and the Pixel Classifier Measurements output. <a href="install.html#standalone">Standalone Full setup</a></p>
+  <div class="guide-tools">
+    <nav class="jump" aria-label="Workflow step groups"><a href="#built-in">Built-in steps</a><a href="#extension-steps">Extension steps</a><a href="#examples">Examples</a></nav>
+    <label class="search" hidden>Filter workflow steps<input type="search" placeholder="Step, extension or port type" autocomplete="off"></label>
+    <p class="filter-empty" hidden role="status">No workflow steps match that search.</p>
+  </div>
+  {{WORKFLOW_STEP_GROUPS}}
 </section>
-<section class="panel prose" id="extension-steps">
-  <h2>Steps supplied by other extensions</h2>
-  {{WORKFLOW_EXTENSION_TABLE}}
-</section>
+{{WORKFLOW_SCREENSHOTS}}
 <section class="panel prose" id="interactive-tools">
   <h2>Interactive workspaces</h2>
   <ul>
     <li><a href="extensions.html#tools">Compare images</a> in CI Tools for side-by-side inspection of aligned project images.</li>
     <li><a href="training.html">Training and Model Manager</a> for preparing labels, validating a classifier and saving model presets before workflow application.</li>
     <li><a href="extensions.html#hcs-ome-zarr">Plates and Plate Overview</a> for opening wells, checking field previews and choosing images for a project.</li>
-    <li><a href="extensions.html#analysis">CI Analysis workspace</a> for testing a Python, R or QuPath Groovy script on a current image or measurement file and inspecting its results. In the workflow step, a <code>.py</code>, <code>.R</code> or <code>.groovy</code> filename selects the runtime.</li>
+    <li><a href="extensions.html#analysis">CI Analysis</a> for testing Python, R or QuPath Groovy scripts on images and measurement files. Use the separate Interactive Analysis window to build plots.</li>
     <li><a href="extensions.html#mcp-server">Local MCP</a> for connecting a local AI client to the tools already loaded in QuPath.</li>
   </ul>
 </section>
 <section class="panel prose" id="examples">
   <h2>Example workflows</h2>
   <details open><summary>Segment cells and compare marker intensity</summary><p>Connect Project images to Image Quality Check and CI DL Segmentation. Write the needed channel measurements in segmentation or connect Measure Objects. Connect Measurements to CI Analysis to classify or summarize each cell's marker intensity, then route Results to Save Results. Confirm both the measurement name and the threshold before applying it across the project.</p></details>
-<details id="pixel-classifier-objects"><summary>Create and measure objects from a pixel classifier</summary><p>In development builds of CI Workflow and CI Pixel Classifier, choose <strong>Annotations</strong> or <strong>Detections</strong> and select the parent region. Enter minimum object and hole areas and choose whether to split disconnected regions, delete existing child objects, include ignored classes, or select the results. <strong>Current viewer selection</strong> uses the saved area objects selected in an open viewer for each input image. The other region choices work headlessly.</p><p>Enable <strong>Add shape and intensity measurements</strong> to measure the new objects and connect <strong>Measurements</strong> to CI Analysis. Leave <strong>Delete existing objects</strong> off to retain previous child objects. With <strong>Full image</strong>, that option replaces objects across the image.</p></details>
+  <details id="pixel-classifier-objects"><summary>Create and measure objects from a pixel classifier</summary><p>With CI Workflow 0.1.12 and a development build of CI Pixel Classifier, choose <strong>Annotations</strong> or <strong>Detections</strong> and select the parent region. Enter minimum object and hole areas and choose whether to split disconnected regions, delete existing child objects, include ignored classes, or select the results. <strong>Current viewer selection</strong> uses the saved area objects selected in an open viewer for each input image. The other region choices work headlessly.</p><p>Enable <strong>Add shape and intensity measurements</strong> to measure the new objects and connect <strong>Measurements</strong> to CI Analysis. Leave <strong>Delete existing objects</strong> off to retain previous child objects. With <strong>Full image</strong>, that option replaces objects across the image.</p></details>
   <details id="cell-expansion"><summary>Set a cell expansion limit</summary><p>In <a href="extensions.html#dl-segmentation">CI DL Segmentation 0.4.11</a>, set the expansion distance in micrometers and open <strong>Advanced settings → Maximum cell size (× nucleus)</strong> to change the relative limit. The default 3× scales the linear dimensions of the nucleus outline. The prediction region and neighboring cells can further constrain the result. The setting applies to nucleus expansion in Cellpose 3, Cellpose-SAM, StarDist, StarDist-QP and InstanSeg in Nuclei mode. The ratio is saved with prediction presets and workflow settings.</p></details>
   <details><summary>Run replicate plates with a shared well template</summary><p>Open matching plates in a single HCS Plate step and select wells once on the plate map or in a CSV template. Check the number of plates with images in each selected well. The run keeps the replicate number on each image and lists skipped plates, wells and fields in hcs-input.json.</p></details>
   <details><summary>Process an Incucyte time series</summary><p>Open the archive in HCS Plate and review the imported plate map. A field remains one time series. Segmentation uses the supplied area annotation planes, or all Z and T planes on the full image. Group measurements by field, replicate and T. Image Preparation and CI Analysis preserve exact time coordinates in ci-timepoints.json alongside OME-Zarr images.</p></details>
-  <details id="interactive-analysis"><summary>Plot measurements and spatial measurement maps</summary><p>In development builds of CI Analysis and CI Workflow, add Interactive Analysis and run the graph to collect measurements. You can leave the step unconfigured on that first run. Then open Settings to view the last run's results and choose measurements, grouping and classifications. Add plots to the workflow list or use Generate plot to preview edited settings before saving them. For Spatial measurement maps, select a measurement, QuPath color LUT, display range, Z slice and timepoint. Connect Results to Save Results to export PNG, SVG and CSV. Save the workflow to reuse the plot list, and use Run analysis only in the same editor session to regenerate plots and exports from the last run.</p></details>
+  <details id="interactive-analysis"><summary>Plot measurements and spatial measurement maps</summary><p>Install CI Analysis 0.5.8 and CI Workflow 0.1.12 or later. Add Interactive Analysis and run the graph to collect measurements. You can leave the step unconfigured on that first run. Then open Settings to view the last run's results and choose measurements, grouping and classifications. Add plots to the workflow list or use Generate plot to preview edited settings before saving them. For Spatial measurement maps, select a measurement, QuPath color LUT, display range, Z slice and timepoint. Connect Results to Save Results to export PNG, SVG and CSV. Save the workflow to reuse the plot list, and use Run analysis only in the same editor session to regenerate plots and exports from the last run.</p></details>
   <details id="confluence"><summary>Measure confluence over time</summary><p>Install <a href="extensions.html#confluence">CI Confluence</a> and CI Workflow 0.1.11 or later. Connect Images from HCS Plate to Confluence. Choose the phase-contrast channel, a saved foreground classifier or existing cell masks. Preview representative frames and open Results to inspect well curves, plate coverage and flagged measurements. Connect Results to Save Results or to CI Analysis 0.5.7 or later to read the field and well tables.</p></details>
   <details><summary>Check plate quality with imported cell labels</summary><p>Start from HCS Plate, select wells and enable Import segmentation labels as QuPath objects for supported local masks. Connect the Images and Annotations &amp; detections outputs to HCS Plate Quality. Open Results to compare well heatmaps, cell counts and gradients, and review the list of skipped damaged fields.</p></details>
   <details><summary>Send a workflow result to OMERO</summary><p>Use CI OMERO 0.1.3 with CI Workflow 0.1.11 or later. Run image processing from HCS Plate or Project images. Connect Results from CI Analysis to Send to OMERO. Select PNG/SVG plots, CSV tables or console logs, and check the destination plate or dataset before running.</p></details>

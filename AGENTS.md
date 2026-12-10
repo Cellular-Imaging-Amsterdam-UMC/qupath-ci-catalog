@@ -1,5 +1,5 @@
 # Repository guidance
 
-Keep the QuPath Extension Manager catalog and the English documentation in sync with released CI extensions. Edit `data/extensions.json` and the guides in `content/`. `tools/build.py` produces the root catalog and `docs/`; regenerate them and run `python tools/build.py --check` before committing.
+For every new or updated QuPath CI extension, including CI Workflow, and every new or changed workflow step, update the Extension Manager catalog and the English GitHub Pages guides in the same change. Maintain extension versions and setup in `data/extensions.json`, step descriptions and ports in `data/workflow-steps.json`, and the usage, prerequisites and training guides in `content/`.
 
-Verify each catalog JAR against its upstream release and confirm its minimum compatible QuPath version. Update extension usage, prerequisites, training controls and workflow ports when they change. Publish the static `docs/` directory through GitHub Pages. Use only suitable screenshots from the actual UI with synthetic or authorized demonstration data.
+Verify each installable JAR against its upstream release and confirm its minimum compatible QuPath version. Label source-only features as development features in the guides. Run `python tools/build.py` and `python tools/build.py --check` before committing. Publish the generated `docs/` directory with the related GitHub changes and verify the live Pages. Use screenshots from the actual UI with synthetic or authorized demonstration data.

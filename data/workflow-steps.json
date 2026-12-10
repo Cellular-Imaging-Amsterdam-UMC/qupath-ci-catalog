@@ -1,0 +1,202 @@
+[
+  {
+    "kind": "INPUT",
+    "name": "Project images",
+    "extension": "workflow",
+    "icon": "image",
+    "inputs": [],
+    "outputs": ["IMAGES"],
+    "description": "Choose project images. You can clear existing annotations or detections when the run starts."
+  },
+  {
+    "kind": "HCS_PLATE",
+    "name": "HCS Plate",
+    "extension": "hcs-ome-zarr",
+    "icon": "plate",
+    "inputs": [],
+    "outputs": ["IMAGES","OBJECTS"],
+    "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. For compatible masks, import segmentation labels as QuPath objects."
+  },
+  {
+    "kind": "HCS_PLATE_QUALITY",
+    "name": "HCS Plate Quality",
+    "extension": "hcs-ome-zarr",
+    "icon": "lens",
+    "inputs": ["IMAGES","OBJECTS"],
+    "outputs": ["IMAGES"],
+    "description": "Review time points, coverage and optional cell counts by well. Open Results for heatmaps and skipped-field details."
+  },
+  {
+    "kind": "CALIBRATION",
+    "name": "Calibration",
+    "extension": "tools",
+    "icon": "ruler",
+    "inputs": ["IMAGES"],
+    "outputs": ["IMAGES"],
+    "description": "Set XY pixel size in µm and optionally Z spacing and time interval before size- or distance-based analysis."
+  },
+  {
+    "kind": "IMAGE_CHECK",
+    "name": "Image Quality Check",
+    "extension": "workflow",
+    "icon": "lens",
+    "inputs": ["IMAGES"],
+    "outputs": ["IMAGES"],
+    "description": "Check calibration, required channel names and sampled saturation. A failed check can continue, skip the image or stop the run."
+  },
+  {
+    "kind": "IMAGE_PREPARATION",
+    "name": "Image Preparation",
+    "extension": "workflow",
+    "icon": "image",
+    "inputs": ["IMAGES","OBJECTS"],
+    "outputs": ["IMAGES"],
+    "description": "Select or reorder channels, make a Z projection, or crop to annotation bounds. Writes a derived OME-Zarr image."
+  },
+  {
+    "kind": "DENOISE",
+    "name": "CI Denoise",
+    "extension": "denoise",
+    "icon": "waves",
+    "inputs": ["IMAGES"],
+    "outputs": ["IMAGES"],
+    "description": "Choose channels, a denoising model and strength. Check the result against the source before applying the settings to a batch."
+  },
+  {
+    "kind": "DECONVOLVE",
+    "name": "CI Deconvolve",
+    "extension": "deconvolve",
+    "icon": "lens",
+    "inputs": ["IMAGES"],
+    "outputs": ["IMAGES"],
+    "description": "Choose a region, channels and acquisition settings. Apply deconvolution with either a selected signal-to-noise mode or manual settings.",
+    "development": true
+  },
+  {
+    "kind": "UNMIX",
+    "name": "CI Spectral Unmixing",
+    "extension": "spectral-unmixing",
+    "icon": "channels",
+    "inputs": ["IMAGES"],
+    "outputs": ["IMAGES"],
+    "description": "Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. Use single-label controls to check the correction."
+  },
+  {
+    "kind": "PIXELS",
+    "name": "CI Pixel Classifier",
+    "extension": "pixel-classifier",
+    "icon": "pixels",
+    "inputs": ["IMAGES"],
+    "outputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "development_outputs": ["MEASUREMENTS"],
+    "description": "Apply a saved project pixel classifier and create annotations or detections. In development builds, choose the parent region and native object options and optionally add shape and intensity measurements."
+  },
+  {
+    "kind": "SEGMENTATION",
+    "name": "CI DL Segmentation",
+    "extension": "dl-segmentation",
+    "icon": "cells",
+    "inputs": ["IMAGES"],
+    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "description": "Choose an engine, local model and channels. Create nuclei, cells or spot detections and optionally record measurements for analysis."
+  },
+  {
+    "kind": "MEASURE_OBJECTS",
+    "name": "Measure Objects",
+    "extension": "workflow",
+    "icon": "ruler",
+    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "description": "Add native shape and channel intensity measurements. For cells, choose the whole cell, nucleus or cytoplasm when available."
+  },
+  {
+    "kind": "SPATIAL_MEASUREMENTS",
+    "name": "Spatial Measurements",
+    "extension": "workflow",
+    "icon": "link",
+    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "description": "Measure distances to an annotation boundary or to a nearby detection on the same Z slice and time point."
+  },
+  {
+    "kind": "FILTER_OBJECTS",
+    "name": "Filter and Label Objects",
+    "extension": "workflow",
+    "icon": "objects",
+    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "description": "Select objects by class, measurement, area or location. Label or remove the matching objects."
+  },
+  {
+    "kind": "OBJECT_CLASSIFIER",
+    "name": "CI Object Classifier",
+    "extension": "object-classifier",
+    "icon": "objects",
+    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "description": "Apply a saved native QuPath object classifier. Check which measurements it requires and decide whether to reset existing classes."
+  },
+  {
+    "kind": "GROOVY",
+    "name": "QuPath Script",
+    "extension": "workflow",
+    "icon": "workflow",
+    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "outputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "description": "Run a QuPath Groovy script for each routed image. Use script.log to inspect output and errors."
+  },
+  {
+    "kind": "CONFLUENCE",
+    "name": "CI Confluence",
+    "extension": "confluence",
+    "icon": "plate",
+    "inputs": ["IMAGES","OBJECTS"],
+    "outputs": ["IMAGES","RESULTS"],
+    "description": "Estimate cell coverage from phase-contrast texture, a foreground classifier or object masks. Inspect well curves and pass field and well tables to CI Analysis or Save Results."
+  },
+  {
+    "kind": "ANALYSIS",
+    "name": "CI Analysis",
+    "extension": "analysis",
+    "icon": "analysis",
+    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS","RESULTS"],
+    "outputs": ["RESULTS"],
+    "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Results can include text, tables, plots and images."
+  },
+  {
+    "kind": "INTERACTIVE_ANALYSIS",
+    "name": "Interactive Analysis",
+    "extension": "analysis",
+    "icon": "analysis",
+    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "outputs": ["RESULTS"],
+    "description": "Build histograms, box and violin plots, bar charts, scatter and density plots, or spatial measurement maps. Preview edits and view the last run from Settings."
+  },
+  {
+    "kind": "EXPORT",
+    "name": "Export",
+    "extension": "analysis",
+    "icon": "report",
+    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "outputs": [],
+    "description": "Export selected images as OME-Zarr, annotations or detections as label images, and measurements as CSV files."
+  },
+  {
+    "kind": "SAVE_RESULTS",
+    "name": "Save Results",
+    "extension": "analysis",
+    "icon": "report",
+    "inputs": ["RESULTS"],
+    "outputs": [],
+    "description": "Write selected text, tables, plots and images to the workflow run folder. Choose the contents of an optional PDF separately."
+  },
+  {
+    "kind": "OMERO_RESULTS",
+    "name": "Send to OMERO",
+    "extension": "omero",
+    "icon": "server",
+    "inputs": ["RESULTS"],
+    "outputs": [],
+    "description": "Attach selected CI Analysis plots, tables or console logs to an OMERO plate or dataset. Review the attachment IDs in the step report."
+  }
+]

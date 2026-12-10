@@ -1,6 +1,6 @@
 # QuPath CI catalog
 
-Install and learn the microscopy extensions from Cellular Imaging Amsterdam UMC. The catalog targets **QuPath 0.7.0** and points directly to released JARs.
+Install and learn the microscopy extensions from Cellular Imaging Amsterdam UMC. The catalog starts at **QuPath 0.7.0** and points directly to released JARs.
 Use the extension tools directly in QuPath. Install CI Workflow when you want to automate several steps.
 
 [English documentation and screenshots](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/) · [Catalog JSON](catalog.json)
@@ -23,6 +23,10 @@ Install **CI HCS 0.1.16** or later. Choose the `.icarch` file from **Plates → 
 
 Use **CI Confluence** to measure cell coverage and review curves by well and time point. For a graph, use **CI Workflow 0.1.11** or later. Use **CI Analysis 0.5.7** or later to consume the field and well tables from Results. [Confluence workflow guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/workflow.html#confluence)
 
+### Interactive Analysis
+
+Install **CI Analysis 0.5.8** or later for the Interactive Analysis window. Install **CI Workflow 0.1.12** or later to add the plotting step to a graph. [Interactive Analysis setup](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/install.html#interactive-analysis)
+
 ### Python, R and models
 
 - **CI Analysis** uses Python for `.py` or Rscript for `.R` files. In **Settings**, use **Test Python** or **Test R**. Python examples need NumPy, pandas and Matplotlib. Optional combined PDFs also need `reportlab==4.4.10` and `resvg_py==0.5.0` in Python. [CI Analysis setup](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis#install) · [R installation guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/install.html#r)
@@ -37,7 +41,7 @@ Install **QuPath OMERO extension** from the official QuPath catalog and select *
 
 ### Complete Windows installation
 
-The public Standalone Full repository documents setup from original sources and includes a copyable prompt for Codex or Claude Code. [Standalone Full repository](https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full) · [AI installation prompt](https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full/blob/main/INSTALL_WITH_AI.md)
+The public Standalone Full repository documents setup with QuPath 0.7.1 and includes a copyable prompt for Codex or Claude Code. Its bundled CI Analysis and CI Workflow builds include Interactive Analysis. [Standalone Full repository](https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full) · [AI installation prompt](https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full/blob/main/INSTALL_WITH_AI.md)
 
 ## Extension repositories
 
@@ -50,11 +54,11 @@ The public Standalone Full repository documents setup from original sources and 
 | Analyze and deliver | [CI Confluence](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence) · [CI Analysis](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis) · [CI OMERO](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero) |
 | Connect local AI | [CI MCP Server](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-mcp-server) |
 
-[Workflow step reference](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/workflow.html) covers built-in steps such as Measure Objects and QuPath Script. [Training guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/training.html) shows the native training workspaces and compact controls.
+The [workflow step reference](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/workflow.html#step-reference) lists the inputs, outputs and required extension for every step, including built-in steps and development builds. [Training guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/training.html) shows the native training workspaces and compact controls.
 
 ## Maintain the catalog and Pages
 
-Update [`data/extensions.json`](data/extensions.json) for extension versions, descriptions and step names. Edit [`content/`](content/) for the setup, workflow and training guides. Screenshots in `docs/assets/screens` are CI UI captures using demonstration settings and synthetic fixtures. The existing CI step icons come from [CI Workflow](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/blob/main/web/step-icons.json) under the MIT license.
+Update [`data/extensions.json`](data/extensions.json) for extension releases and usage. Update [`data/workflow-steps.json`](data/workflow-steps.json) when CI Workflow adds, changes or removes a step. Edit [`content/`](content/) for the setup, workflow and training guides. Screenshots in `docs/assets/screens` are CI UI captures using demonstration settings and synthetic fixtures. The existing CI step icons come from [CI Workflow](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/blob/main/web/step-icons.json) under the MIT license.
 
 ```powershell
 python tools/build.py

@@ -19,13 +19,13 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
 const search = document.querySelector('.search');
 if (search) {
   search.hidden = false;
-  const stages = [...document.querySelectorAll('[data-stage]')];
+  const stages = [...document.querySelectorAll('[data-filter-section]')];
   const input = search.querySelector('input');
   const empty = document.querySelector('.filter-empty');
   input.addEventListener('input', () => {
     const query = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     stages.forEach((stage) => {
-      const cards = [...stage.querySelectorAll('[data-extension]')];
+      const cards = [...stage.querySelectorAll('[data-filter-item]')];
       cards.forEach((card) => {
         const text = card.textContent.toLowerCase();
         card.hidden = !query.every((word) => text.includes(word));
