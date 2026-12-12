@@ -25,7 +25,7 @@
   </ol>
   <div class="port-links" aria-label="Workflow connection types"><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span><span class="port result-port">Results</span></div>
   <p>Zoom from 10% to 100% with the wheel or zoom buttons. Click <strong>Fit</strong> to see the whole workflow, drag the background to pan, or click the percentage to reset. At small scales, labels disappear and connections stay visible. Hover over a block for its name.</p>
-  <p>From input to output, the block colors are teal for sources, blue for preparation and calibration, violet for segmentation and classification, ochre for measurements, rose for scripts, cyan for analysis and terracotta for saving or export.</p>
+  <p>The two-column palette follows processing order, with each color group starting on a new row. Teal marks sources, blue marks preparation and calibration, violet marks segmentation and classification, ochre marks measurements, rose marks scripts, cyan marks analysis and terracotta marks saving or export.</p>
   <p>Preview and train a model in its extension workspace. The workflow applies the saved model or classifier. A missing extension leaves existing step connections visible so the graph can be repaired after installation.</p>
 </section>
 <section class="workflow-reference" id="step-reference" aria-labelledby="step-reference-title">
@@ -67,6 +67,16 @@
         <div><dt>Inputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span></dd></div>
         <div><dt>Outputs</dt><dd><span class="port image-port">Images</span></dd></div>
       </dl>
+    </article><article class="panel step-card" id="step-filter-objects" data-filter-item>
+      <header class="step-header"><img class="icon" src="assets/icons/objects.svg" width="34" height="34" alt=""><div>
+        <h4>Filter and Label Objects</h4>
+
+      </div></header>
+      <p>Select objects by class, measurement, area or location. Label or remove the matching objects.</p>
+      <dl class="step-ports">
+        <div><dt>Inputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span></dd></div>
+        <div><dt>Outputs</dt><dd><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span></dd></div>
+      </dl>
     </article><article class="panel step-card" id="step-measure-objects" data-filter-item>
       <header class="step-header"><img class="icon" src="assets/icons/ruler.svg" width="34" height="34" alt=""><div>
         <h4>Measurements</h4>
@@ -83,16 +93,6 @@
 
       </div></header>
       <p>Add mask geometry, intensity distributions, overlap and spot counts, neighbors and contacts, Pearson and Manders coefficients, or class distances. QuPath saves the measurements on the objects.</p>
-      <dl class="step-ports">
-        <div><dt>Inputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span></dd></div>
-        <div><dt>Outputs</dt><dd><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span></dd></div>
-      </dl>
-    </article><article class="panel step-card" id="step-filter-objects" data-filter-item>
-      <header class="step-header"><img class="icon" src="assets/icons/objects.svg" width="34" height="34" alt=""><div>
-        <h4>Filter and Label Objects</h4>
-
-      </div></header>
-      <p>Select objects by class, measurement, area or location. Label or remove the matching objects.</p>
       <dl class="step-ports">
         <div><dt>Inputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span></dd></div>
         <div><dt>Outputs</dt><dd><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span></dd></div>
@@ -117,6 +117,16 @@
         <div><dt>Inputs</dt><dd><span class="no-ports">None</span></dd></div>
         <div><dt>Outputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span></dd></div>
       </dl>
+    </article><article class="panel step-card" id="step-calibration" data-filter-item>
+      <header class="step-header"><img class="icon" src="assets/icons/ruler.svg" width="34" height="34" alt=""><div>
+        <h4>Calibration</h4>
+        <div class="step-provider"><a href="extensions.html#tools">CI Tools</a></div>
+      </div></header>
+      <p>Set XY pixel size in µm and optionally Z spacing and time interval before size- or distance-based analysis.</p>
+      <dl class="step-ports">
+        <div><dt>Inputs</dt><dd><span class="port image-port">Images</span></dd></div>
+        <div><dt>Outputs</dt><dd><span class="port image-port">Images</span></dd></div>
+      </dl>
     </article><article class="panel step-card" id="step-hcs-plate-quality" data-filter-item>
       <header class="step-header"><img class="icon" src="assets/icons/lens.svg" width="34" height="34" alt=""><div>
         <h4>HCS Plate Quality</h4>
@@ -127,12 +137,12 @@
         <div><dt>Inputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span></dd></div>
         <div><dt>Outputs</dt><dd><span class="port image-port">Images</span></dd></div>
       </dl>
-    </article><article class="panel step-card" id="step-calibration" data-filter-item>
-      <header class="step-header"><img class="icon" src="assets/icons/ruler.svg" width="34" height="34" alt=""><div>
-        <h4>Calibration</h4>
-        <div class="step-provider"><a href="extensions.html#tools">CI Tools</a></div>
+    </article><article class="panel step-card" id="step-unmix" data-filter-item>
+      <header class="step-header"><img class="icon" src="assets/icons/channels.svg" width="34" height="34" alt=""><div>
+        <h4>CI Spectral Unmixing</h4>
+        <div class="step-provider"><a href="extensions.html#spectral-unmixing">CI Spectral Unmixing</a></div>
       </div></header>
-      <p>Set XY pixel size in µm and optionally Z spacing and time interval before size- or distance-based analysis.</p>
+      <p>Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. Use single-label controls to check the correction.</p>
       <dl class="step-ports">
         <div><dt>Inputs</dt><dd><span class="port image-port">Images</span></dd></div>
         <div><dt>Outputs</dt><dd><span class="port image-port">Images</span></dd></div>
@@ -153,16 +163,6 @@
         <div class="step-provider"><a href="extensions.html#deconvolve">CI Deconvolve</a><span class="step-development">Development</span></div>
       </div></header>
       <p>Choose a region, channels and acquisition settings. Apply deconvolution with either a selected signal-to-noise mode or manual settings.</p>
-      <dl class="step-ports">
-        <div><dt>Inputs</dt><dd><span class="port image-port">Images</span></dd></div>
-        <div><dt>Outputs</dt><dd><span class="port image-port">Images</span></dd></div>
-      </dl>
-    </article><article class="panel step-card" id="step-unmix" data-filter-item>
-      <header class="step-header"><img class="icon" src="assets/icons/channels.svg" width="34" height="34" alt=""><div>
-        <h4>CI Spectral Unmixing</h4>
-        <div class="step-provider"><a href="extensions.html#spectral-unmixing">CI Spectral Unmixing</a></div>
-      </div></header>
-      <p>Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. Use single-label controls to check the correction.</p>
       <dl class="step-ports">
         <div><dt>Inputs</dt><dd><span class="port image-port">Images</span></dd></div>
         <div><dt>Outputs</dt><dd><span class="port image-port">Images</span></dd></div>
@@ -207,16 +207,6 @@
         <div><dt>Inputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span></dd></div>
         <div><dt>Outputs</dt><dd><span class="port image-port">Images</span><span class="port result-port">Results</span></dd></div>
       </dl>
-    </article><article class="panel step-card" id="step-analysis" data-filter-item>
-      <header class="step-header"><img class="icon" src="assets/icons/analysis.svg" width="34" height="34" alt=""><div>
-        <h4>CI Analysis</h4>
-        <div class="step-provider"><a href="extensions.html#analysis">CI Analysis</a></div>
-      </div></header>
-      <p>Run a Python, R or QuPath Groovy analysis across the routed inputs. Results can include text, tables, plots and images.</p>
-      <dl class="step-ports">
-        <div><dt>Inputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span><span class="port result-port">Results</span></dd></div>
-        <div><dt>Outputs</dt><dd><span class="port result-port">Results</span></dd></div>
-      </dl>
     </article><article class="panel step-card" id="step-interactive-analysis" data-filter-item>
       <header class="step-header"><img class="icon" src="assets/icons/analysis.svg" width="34" height="34" alt=""><div>
         <h4>Interactive Analysis</h4>
@@ -225,6 +215,16 @@
       <p>Build histograms, box and violin plots, bar charts, scatter and density plots, or spatial measurement maps. Preview edits and view the last run from Settings.</p>
       <dl class="step-ports">
         <div><dt>Inputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span></dd></div>
+        <div><dt>Outputs</dt><dd><span class="port result-port">Results</span></dd></div>
+      </dl>
+    </article><article class="panel step-card" id="step-analysis" data-filter-item>
+      <header class="step-header"><img class="icon" src="assets/icons/analysis.svg" width="34" height="34" alt=""><div>
+        <h4>CI Analysis</h4>
+        <div class="step-provider"><a href="extensions.html#analysis">CI Analysis</a></div>
+      </div></header>
+      <p>Run a Python, R or QuPath Groovy analysis across the routed inputs. Results can include text, tables, plots and images.</p>
+      <dl class="step-ports">
+        <div><dt>Inputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span><span class="port result-port">Results</span></dd></div>
         <div><dt>Outputs</dt><dd><span class="port result-port">Results</span></dd></div>
       </dl>
     </article><article class="panel step-card" id="step-export" data-filter-item>

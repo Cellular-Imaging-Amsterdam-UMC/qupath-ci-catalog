@@ -18,15 +18,6 @@
     "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. For compatible masks, import segmentation labels as QuPath objects."
   },
   {
-    "kind": "HCS_PLATE_QUALITY",
-    "name": "HCS Plate Quality",
-    "extension": "hcs-ome-zarr",
-    "icon": "lens",
-    "inputs": ["IMAGES","OBJECTS"],
-    "outputs": ["IMAGES"],
-    "description": "Review time points, coverage and optional cell counts by well. Open Results for heatmaps and skipped-field details."
-  },
-  {
     "kind": "CALIBRATION",
     "name": "Calibration",
     "extension": "tools",
@@ -45,6 +36,15 @@
     "description": "Check calibration, required channel names and sampled saturation. A failed check can continue, skip the image or stop the run."
   },
   {
+    "kind": "HCS_PLATE_QUALITY",
+    "name": "HCS Plate Quality",
+    "extension": "hcs-ome-zarr",
+    "icon": "lens",
+    "inputs": ["IMAGES","OBJECTS"],
+    "outputs": ["IMAGES"],
+    "description": "Review time points, coverage and optional cell counts by well. Open Results for heatmaps and skipped-field details."
+  },
+  {
     "kind": "IMAGE_PREPARATION",
     "name": "Image Preparation",
     "extension": "workflow",
@@ -52,6 +52,15 @@
     "inputs": ["IMAGES","OBJECTS"],
     "outputs": ["IMAGES"],
     "description": "Select or reorder channels, make a Z projection, or crop to annotation bounds. Writes a derived OME-Zarr image."
+  },
+  {
+    "kind": "UNMIX",
+    "name": "CI Spectral Unmixing",
+    "extension": "spectral-unmixing",
+    "icon": "channels",
+    "inputs": ["IMAGES"],
+    "outputs": ["IMAGES"],
+    "description": "Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. Use single-label controls to check the correction."
   },
   {
     "kind": "DENOISE",
@@ -73,15 +82,6 @@
     "development": true
   },
   {
-    "kind": "UNMIX",
-    "name": "CI Spectral Unmixing",
-    "extension": "spectral-unmixing",
-    "icon": "channels",
-    "inputs": ["IMAGES"],
-    "outputs": ["IMAGES"],
-    "description": "Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. Use single-label controls to check the correction."
-  },
-  {
     "kind": "PIXELS",
     "name": "CI Pixel Classifier",
     "extension": "pixel-classifier",
@@ -99,6 +99,24 @@
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Choose an engine, local model and channels. Create nuclei, cells or spot detections and optionally record measurements for analysis."
+  },
+  {
+    "kind": "OBJECT_CLASSIFIER",
+    "name": "CI Object Classifier",
+    "extension": "object-classifier",
+    "icon": "objects",
+    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "description": "Apply a saved native QuPath object classifier. Check which measurements it requires and decide whether to reset existing classes."
+  },
+  {
+    "kind": "FILTER_OBJECTS",
+    "name": "Filter and Label Objects",
+    "extension": "workflow",
+    "icon": "objects",
+    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "description": "Select objects by class, measurement, area or location. Label or remove the matching objects."
   },
   {
     "kind": "MEASURE_OBJECTS",
@@ -119,24 +137,6 @@
     "description": "Add mask geometry, intensity distributions, overlap and spot counts, neighbors and contacts, Pearson and Manders coefficients, or class distances. QuPath saves the measurements on the objects."
   },
   {
-    "kind": "FILTER_OBJECTS",
-    "name": "Filter and Label Objects",
-    "extension": "workflow",
-    "icon": "objects",
-    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
-    "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Select objects by class, measurement, area or location. Label or remove the matching objects."
-  },
-  {
-    "kind": "OBJECT_CLASSIFIER",
-    "name": "CI Object Classifier",
-    "extension": "object-classifier",
-    "icon": "objects",
-    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
-    "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Apply a saved native QuPath object classifier. Check which measurements it requires and decide whether to reset existing classes."
-  },
-  {
     "kind": "GROOVY",
     "name": "QuPath Script",
     "extension": "workflow",
@@ -155,15 +155,6 @@
     "description": "Estimate cell coverage from phase-contrast texture, a foreground classifier or object masks. Inspect well curves and pass field and well tables to CI Analysis or Save Results."
   },
   {
-    "kind": "ANALYSIS",
-    "name": "CI Analysis",
-    "extension": "analysis",
-    "icon": "analysis",
-    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS","RESULTS"],
-    "outputs": ["RESULTS"],
-    "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Results can include text, tables, plots and images."
-  },
-  {
     "kind": "INTERACTIVE_ANALYSIS",
     "name": "Interactive Analysis",
     "extension": "analysis",
@@ -171,6 +162,15 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["RESULTS"],
     "description": "Build histograms, box and violin plots, bar charts, scatter and density plots, or spatial measurement maps. Preview edits and view the last run from Settings."
+  },
+  {
+    "kind": "ANALYSIS",
+    "name": "CI Analysis",
+    "extension": "analysis",
+    "icon": "analysis",
+    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS","RESULTS"],
+    "outputs": ["RESULTS"],
+    "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Results can include text, tables, plots and images."
   },
   {
     "kind": "EXPORT",
