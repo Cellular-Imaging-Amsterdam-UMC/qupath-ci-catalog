@@ -24,6 +24,8 @@
     <li>Save the workflow and test a small selection. For a batch, each step runs across its routed images before the next step starts. This lets analysis steps use measurements from the whole selection.</li>
   </ol>
   <div class="port-links" aria-label="Workflow connection types"><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span><span class="port result-port">Results</span></div>
+  <p>Zoom from 10% to 100% with the wheel or zoom buttons. Click <strong>Fit</strong> to see the whole workflow, drag the background to pan, or click the percentage to reset. At small scales, labels disappear and connections stay visible. Hover over a block for its name.</p>
+  <p>From input to output, the block colors are teal for sources, blue for preparation and calibration, violet for segmentation and classification, ochre for measurements, rose for scripts, cyan for analysis and terracotta for saving or export.</p>
   <p>Preview and train a model in its extension workspace. The workflow applies the saved model or classifier. A missing extension leaves existing step connections visible so the graph can be repaired after installation.</p>
 </section>
 <section class="workflow-reference" id="step-reference" aria-labelledby="step-reference-title">
@@ -67,20 +69,20 @@
       </dl>
     </article><article class="panel step-card" id="step-measure-objects" data-filter-item>
       <header class="step-header"><img class="icon" src="assets/icons/ruler.svg" width="34" height="34" alt=""><div>
-        <h4>Measure Objects</h4>
+        <h4>Measurements</h4>
 
       </div></header>
-      <p>Add native shape and channel intensity measurements. For cells, choose the whole cell, nucleus or cytoplasm when available.</p>
+      <p>Add shape features, intensity features or both to existing annotations, detections and cells. Intensity uses every channel at full resolution.</p>
       <dl class="step-ports">
         <div><dt>Inputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span></dd></div>
         <div><dt>Outputs</dt><dd><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span></dd></div>
       </dl>
-    </article><article class="panel step-card" id="step-spatial-measurements" data-filter-item>
+    </article><article class="panel step-card" id="step-extra-measurements" data-filter-item>
       <header class="step-header"><img class="icon" src="assets/icons/link.svg" width="34" height="34" alt=""><div>
-        <h4>Spatial Measurements</h4>
+        <h4>Extra Measurements</h4>
 
       </div></header>
-      <p>Measure distances to an annotation boundary or to a nearby detection on the same Z slice and time point.</p>
+      <p>Add mask geometry, intensity distributions, overlap and spot counts, neighbors and contacts, Pearson and Manders coefficients, or class distances. QuPath saves the measurements on the objects.</p>
       <dl class="step-ports">
         <div><dt>Inputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span></dd></div>
         <div><dt>Outputs</dt><dd><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span></dd></div>
@@ -270,8 +272,14 @@
 </section>
 <section class="panel prose" id="examples">
   <h2>Example workflows</h2>
-  <details open><summary>Segment cells and compare marker intensity</summary><p>Connect Project images to Image Quality Check and CI DL Segmentation. Write the needed channel measurements in segmentation or connect Measure Objects. Connect Measurements to CI Analysis to classify or summarize each cell's marker intensity, then route Results to Save Results. Confirm both the measurement name and the threshold before applying it across the project.</p></details>
-  <details id="pixel-classifier-objects"><summary>Create and measure objects from a pixel classifier</summary><p>With CI Workflow 0.1.12 and a development build of CI Pixel Classifier, choose <strong>Annotations</strong> or <strong>Detections</strong> and select the parent region. Enter minimum object and hole areas and choose whether to split disconnected regions, delete existing child objects, include ignored classes, or select the results. <strong>Current viewer selection</strong> uses the saved area objects selected in an open viewer for each input image. The other region choices work headlessly.</p><p>Enable <strong>Add shape and intensity measurements</strong> to measure the new objects and connect <strong>Measurements</strong> to CI Analysis. Leave <strong>Delete existing objects</strong> off to retain previous child objects. With <strong>Full image</strong>, that option replaces objects across the image.</p></details>
+  <details open id="object-features"><summary>Measure objects and explore spatial relationships</summary>
+    <p>Connect the <strong>Objects</strong> output of segmentation or classification to <strong>Measurements</strong>. Select shape, intensity or both. The step uses all channels at full resolution and measures existing annotations, detections and cells.</p>
+    <p>Connect <strong>Extra Measurements</strong> to add columns for mask coordinates, axes, filled and convex area, intensity sums, MAD, percentiles and CV. Enable spatial features for nearest-neighbor distance, counts within the selected radius, touching neighbors and shared boundary length. These use calibrated XY pixel sizes and compare objects of the same type within each Z slice and time point. The default radius is 50 µm.</p>
+    <p>Colocalization uses Pearson correlation and directional Manders coefficients with automatic Otsu thresholds. The overlap option summarizes the largest cross-type overlap and counts assigned spots. Open the QuPath measurement table or use Interactive Analysis to inspect the <code>Extra:</code> columns. Existing Spatial Measurements steps reopen with their original distance settings.</p>
+    <p>Extra Measurements uses Python with NumPy, SciPy and scikit-image. Standalone Full supplies these packages. For another installation, set <code>QUPATH_FULL_PYTHON</code> to the Python executable or put <code>python</code> on PATH. The distance-only option runs in QuPath.</p>
+  </details>
+  <details><summary>Segment cells and compare marker intensity</summary><p>Connect Project images to Image Quality Check and CI DL Segmentation. Write the needed channel measurements in segmentation or connect Measurements. Connect Measurements to CI Analysis to classify or summarize each cell's marker intensity, then route Results to Save Results. Confirm both the measurement name and the threshold before applying it across the project.</p></details>
+  <details id="pixel-classifier-objects"><summary>Create and measure objects from a pixel classifier</summary><p>With CI Workflow 0.1.12 or later and a development build of CI Pixel Classifier, choose <strong>Annotations</strong> or <strong>Detections</strong> and select the parent region. Enter minimum object and hole areas and choose whether to split disconnected regions, delete existing child objects, include ignored classes, or select the results. <strong>Current viewer selection</strong> uses the saved area objects selected in an open viewer for each input image. The other region choices work headlessly.</p><p>Enable <strong>Add shape and intensity measurements</strong> to measure the new objects and connect <strong>Measurements</strong> to CI Analysis. Leave <strong>Delete existing objects</strong> off to retain previous child objects. With <strong>Full image</strong>, that option replaces objects across the image.</p></details>
   <details id="cell-expansion"><summary>Set a cell expansion limit</summary><p>In <a href="extensions.html#dl-segmentation">CI DL Segmentation 0.4.11</a>, set the expansion distance in micrometers and open <strong>Advanced settings → Maximum cell size (× nucleus)</strong> to change the relative limit. The default 3× scales the linear dimensions of the nucleus outline. The prediction region and neighboring cells can further constrain the result. The setting applies to nucleus expansion in Cellpose 3, Cellpose-SAM, StarDist, StarDist-QP and InstanSeg in Nuclei mode. The ratio is saved with prediction presets and workflow settings.</p></details>
   <details><summary>Run replicate plates with a shared well template</summary><p>Open matching plates in a single HCS Plate step and select wells once on the plate map or in a CSV template. Check the number of plates with images in each selected well. The run keeps the replicate number on each image and lists skipped plates, wells and fields in hcs-input.json.</p></details>
   <details><summary>Process an Incucyte time series</summary><p>Open the archive in HCS Plate and review the imported plate map. A field remains one time series. Segmentation uses the supplied area annotation planes, or all Z and T planes on the full image. Group measurements by field, replicate and T. Image Preparation and CI Analysis preserve exact time coordinates in ci-timepoints.json alongside OME-Zarr images.</p></details>

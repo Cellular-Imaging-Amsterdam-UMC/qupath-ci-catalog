@@ -26,7 +26,7 @@ PAGES = [("index.html", "Overview"), ("install.html", "Install"), ("extensions.h
 e = html.escape
 
 SCREENS = {
-    "workflow": ("workflow.png", "The CI Workflow graph with typed connection ports and the step palette."),
+    "workflow": ("workflow.png", "CI Workflow at 100% with color-coded steps, Measurements and Extra Measurements."),
     "hcs-ome-zarr": ("plate-map.png", "The HCS Plate editor showing the plate map and well-selection tools."),
     "tools": ("calibration.png", "CI Tools calibration settings for a workflow."),
     "denoise": ("denoise.png", "CI Denoise settings showing the method and output controls."),
@@ -124,7 +124,7 @@ def intro(title, lead):
 
 def home():
     nodes = [('image', 'Project images', 'Choose fields'), ('waves', 'CI Denoise', 'Prepare images'),
-             ('cells', 'CI DL Segmentation', 'Detect cells'), ('ruler', 'Measure Objects', 'Measure'),
+             ('cells', 'CI DL Segmentation', 'Detect cells'), ('ruler', 'Measurements', 'All channels'),
              ('analysis', 'CI Analysis', 'Analyze'), ('report', 'Save Results', 'Export')]
     graph = "".join(f'<li>{icon(glyph,34)}<div><strong>{e(title)}</strong><small>{e(label)}</small></div></li>'
                     for glyph, title, label in nodes)

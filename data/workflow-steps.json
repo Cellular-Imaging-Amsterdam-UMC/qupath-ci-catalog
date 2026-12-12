@@ -102,21 +102,21 @@
   },
   {
     "kind": "MEASURE_OBJECTS",
-    "name": "Measure Objects",
+    "name": "Measurements",
     "extension": "workflow",
     "icon": "ruler",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Add native shape and channel intensity measurements. For cells, choose the whole cell, nucleus or cytoplasm when available."
+    "description": "Add shape features, intensity features or both to existing annotations, detections and cells. Intensity uses every channel at full resolution."
   },
   {
-    "kind": "SPATIAL_MEASUREMENTS",
-    "name": "Spatial Measurements",
+    "kind": "EXTRA_MEASUREMENTS",
+    "name": "Extra Measurements",
     "extension": "workflow",
     "icon": "link",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Measure distances to an annotation boundary or to a nearby detection on the same Z slice and time point."
+    "description": "Add mask geometry, intensity distributions, overlap and spot counts, neighbors and contacts, Pearson and Manders coefficients, or class distances. QuPath saves the measurements on the objects."
   },
   {
     "kind": "FILTER_OBJECTS",
