@@ -3,7 +3,7 @@
 Install and learn the microscopy extensions from Cellular Imaging Amsterdam UMC. The catalog starts at **QuPath 0.7.0** and points directly to released JARs.
 Use the extension tools directly in QuPath. Install CI Workflow when you want to automate several steps.
 
-[English documentation and screenshots](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/) · [Catalog JSON](catalog.json)
+[English documentation and screenshots](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/) · [Measurement guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/measurements.html) · [Catalog JSON](catalog.json)
 
 ## Install in QuPath
 

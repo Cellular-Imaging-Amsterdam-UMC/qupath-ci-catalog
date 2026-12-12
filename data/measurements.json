@@ -1,0 +1,487 @@
+[
+  {
+    "id": "intensity",
+    "title": "Standard intensity",
+    "step": "MEASURE_OBJECTS",
+    "source": "Measurements",
+    "icon": "channels",
+    "tip": "On each measured channel, n is the pixel count in the chosen mask. Cell objects can have Nucleus, Cytoplasm and Cell values. Plain objects have one set per channel.",
+    "rows": [
+      [
+        "Mean",
+        "intensity",
+        "Add all sampled values and divide by n. Each pixel has the same weight. Background inside the mask contributes to the result."
+      ],
+      [
+        "Median",
+        "intensity",
+        "Sort the samples. Use the middle value for an odd count and average the two middle values for an even count. A median can therefore be fractional for integer images."
+      ],
+      [
+        "Min and Max",
+        "intensity",
+        "Smallest and largest sample inside the mask. A single hot pixel can set the maximum. Display brightness and contrast do not change these numbers."
+      ],
+      [
+        "Variance",
+        "intensity²",
+        "Sample variance s² = Σ(xᵢ − mean)² / (n − 1). For one pixel QuPath returns zero. An empty compartment gives a missing value."
+      ],
+      [
+        "Std.Dev.",
+        "intensity",
+        "Square root of sample variance. This describes the spread of pixels within one object and channel. Use the table rows to calculate variation between objects."
+      ]
+    ]
+  },
+  {
+    "id": "shape",
+    "title": "Standard shape",
+    "step": "MEASURE_OBJECTS",
+    "source": "Measurements",
+    "icon": "cells",
+    "tip": "QuPath uses ROI geometry. Calibrated sizes scale X and Y independently. A cell can have separate Cell and Nucleus geometry. Some features require a single polygon or ellipse.",
+    "rows": [
+      [
+        "Area",
+        "µm² or px²",
+        "Area enclosed by the ROI, subtracting holes. One calibrated pixel covers pixel width × pixel height. A curved outline can have a fractional area."
+      ],
+      [
+        "Length",
+        "µm or px",
+        "Boundary length for an area, including inner rings where present. For a line it is the length along the path."
+      ],
+      [
+        "Circularity",
+        "unitless",
+        "4π × area / length². A circle scores 1. For a polygon with holes QuPath uses its outer ring for this feature. Multipart ROIs can lack this value."
+      ],
+      [
+        "Solidity",
+        "unitless",
+        "Area divided by the area of its convex hull. Indentations and holes lower the ratio. An ellipse has solidity 1."
+      ],
+      [
+        "Max diameter",
+        "µm or px",
+        "Diameter of the minimum enclosing circle for polygonal geometry. For an ellipse, the larger scaled axis length."
+      ],
+      [
+        "Min diameter",
+        "µm or px",
+        "Smallest width between parallel supporting lines for polygonal geometry. For an ellipse, the smaller scaled axis length."
+      ],
+      [
+        "Nucleus/Cell area ratio",
+        "fraction",
+        "Nuclear area divided by whole-cell area for cells with a nucleus. QuPath constrains this ratio to at most 1."
+      ]
+    ]
+  },
+  {
+    "id": "mask",
+    "title": "Extra shape and position",
+    "step": "EXTRA_MEASUREMENTS",
+    "source": "Extra Measurements",
+    "icon": "ruler",
+    "tip": "Columns start with Extra: . Geometry comes from a full-resolution binary mask in a single Z/T plane. An unprefixed compartment means the whole object. Points have a pixel count and centroid only.",
+    "rows": [
+      [
+        "Pixel count",
+        "pixels",
+        "Number of occupied mask pixels. Multiply by X pixel width and Y pixel height for a raster area in µm². This can differ from the vector Area."
+      ],
+      [
+        "Centroid X, Y, Z",
+        "px and µm",
+        "Arithmetic mean of occupied pixel indices plus the crop origin, measured from the top left. X increases rightward and Y downward. Z is the zero-based plane index. Points use the original ROI centroid."
+      ],
+      [
+        "Min X, Y, Z and Max (exclusive) X, Y, Z",
+        "px and µm",
+        "Bounding box from the first occupied index to one past the last. Subtract Min from Max to obtain the span. For a single plane the Z span is one. Physical Z needs a Z spacing."
+      ],
+      [
+        "Convex area",
+        "px² and µm²",
+        "Count pixels in the raster convex hull, the smallest convex shape enclosing the mask. Multiply by the calibrated pixel area for µm²."
+      ],
+      [
+        "Filled area",
+        "px² and µm²",
+        "Count pixels after filling enclosed holes. Subtract Pixel count to estimate the size of the holes in pixels."
+      ],
+      [
+        "Equivalent diameter",
+        "px and µm",
+        "Diameter of a circle with this mask area, 2√(Pixel count / π). Extra linear dimensions in µm use the arithmetic mean of X and Y spacing. They are approximate for unequal spacing."
+      ],
+      [
+        "Major axis and Minor axis",
+        "px and µm",
+        "Full axis lengths of the ellipse with the same second central moments as the mask. These differ from QuPath’s bounding diameters."
+      ],
+      [
+        "Crofton perimeter",
+        "px and µm",
+        "Perimeter estimate from intersections along four grid directions. The estimate depends on mask resolution and uses the same average-spacing conversion."
+      ],
+      [
+        "Aspect ratio",
+        "unitless",
+        "Major axis divided by minor axis. Missing for a zero minor axis."
+      ],
+      [
+        "Eccentricity",
+        "0–1",
+        "Distance between the foci of the fitted ellipse divided by its major axis length. A circle gives 0. Elongated masks approach 1."
+      ],
+      [
+        "Extent",
+        "fraction",
+        "Occupied pixels divided by the pixel area of the axis-aligned bounding box."
+      ],
+      [
+        "Orientation (°)",
+        "degrees",
+        "Angle of the fitted major axis from the image row axis, between −90° and +90° using the scikit-image convention. Nearly circular masks have unstable orientations."
+      ],
+      [
+        "Euler number",
+        "integer",
+        "Number of connected components minus enclosed holes in the 2D mask. A solid region has 1 and a ring has 0."
+      ]
+    ]
+  },
+  {
+    "id": "extras",
+    "title": "Extra intensity",
+    "step": "EXTRA_MEASUREMENTS",
+    "source": "Extra Measurements",
+    "icon": "channels",
+    "tip": "Enable Integrated intensity, percentiles, MAD and CV. Each compartment and each input channel is measured independently. These statistics exclude non-finite samples.",
+    "rows": [
+      [
+        "Samples",
+        "count",
+        "Number of finite intensity values in the mask. A mask can contain more pixels than usable samples."
+      ],
+      [
+        "Sum",
+        "integrated intensity",
+        "Sum of the included pixel values, without background subtraction or pixel-area weighting. Doubling a uniform region’s size doubles this value."
+      ],
+      [
+        "MAD",
+        "intensity",
+        "Median absolute deviation from the median, median(|xᵢ − median(x)|). No normal-distribution scaling factor is applied."
+      ],
+      [
+        "P10, P25, P75, P90",
+        "intensity",
+        "10th, 25th, 75th and 90th percentiles. NumPy interpolates linearly between ordered samples at position (n − 1) × p / 100. P75 − P25 is the interquartile range."
+      ],
+      [
+        "CV",
+        "ratio",
+        "Population standard deviation (divisor n) divided by the signed mean. A zero mean gives a missing value. This differs from standard Std.Dev. / Mean and from the HCS plate CV in percent."
+      ]
+    ]
+  },
+  {
+    "id": "colocalization",
+    "title": "Colocalization",
+    "step": "EXTRA_MEASUREMENTS",
+    "source": "Extra Measurements",
+    "icon": "link",
+    "tip": "Select at least two channels. For each channel pair and compartment, only pixels finite in both channels contribute. Pay particular attention to registration, background and bleed-through.",
+    "rows": [
+      [
+        "Paired samples",
+        "count",
+        "Number of valid paired intensities inside this mask. A channel with invalid pixels can reduce both channels’ paired count."
+      ],
+      [
+        "Pearson r",
+        "−1 to +1",
+        "Correlation of paired intensities after centering each channel by its mean. Missing when fewer than two pairs remain or a channel is effectively constant. A high r alone cannot establish molecular interaction."
+      ],
+      [
+        "Manders A in B",
+        "fraction",
+        "Sum of A where B is strictly above B’s Otsu threshold divided by total A. The reverse direction uses A’s threshold and sums B. Negative values in either channel, zero source sum or a missing threshold yield no value."
+      ],
+      [
+        "Otsu threshold",
+        "calculation input",
+        "One threshold per channel and timepoint, using up to 1,048,576 regularly spaced full-resolution samples across X, Y and Z. Uses finite samples and a 4,096-bin histogram. A constant channel uses its constant value. This threshold is shared across objects."
+      ]
+    ]
+  },
+  {
+    "id": "neighbors",
+    "title": "Spatial neighbors and contact",
+    "step": "EXTRA_MEASUREMENTS",
+    "source": "Extra Measurements",
+    "icon": "objects",
+    "tip": "Requires positive X and Y calibration. Neighbors share the same Z, time and object type, regardless of class. Types are Cell, Annotation, Spot and Detection. Point detections and detections classified as Foci or Spots are treated as spots.",
+    "rows": [
+      [
+        "Object index",
+        "one-based index",
+        "Position in the measurement object list for this image. Used for neighbor and overlap links. It can change on subsequent runs. Use QuPath object IDs for durable joins."
+      ],
+      [
+        "Nearest neighbor (µm) and Nearest neighbor index",
+        "µm and index",
+        "Smallest XY distance between calibrated mask centroids of two different objects of the same type. The nearest can be outside the chosen radius. No other object means no value."
+      ],
+      [
+        "Neighbor radius (µm) and Neighbor count",
+        "µm and count",
+        "Search radius, initially 50 µm, and number of other same-type centroids at or within that radius. The object itself is excluded."
+      ],
+      [
+        "Touching neighbors",
+        "count",
+        "Number of same-type, non-overlapping area masks sharing a horizontal or vertical pixel edge. Points and corner-only contact do not count."
+      ],
+      [
+        "Shared boundary (µm)",
+        "µm",
+        "Total shared edge length over touching neighbors. Left/right contacts contribute Y spacing and up/down contacts contribute X spacing. Each participant records the contact."
+      ]
+    ]
+  },
+  {
+    "id": "relations",
+    "title": "Overlaps and spots",
+    "step": "EXTRA_MEASUREMENTS",
+    "source": "Extra Measurements",
+    "icon": "link",
+    "tip": "Relationships compare different object types in the same Z/T plane. Positive intersections are counted using masks. The largest common pixel count selects the reported partner.",
+    "rows": [
+      [
+        "Overlapping objects",
+        "count",
+        "Number of different-type objects sharing at least one mask pixel. Objects of the same type are excluded even when their classes differ."
+      ],
+      [
+        "Overlap target index",
+        "one-based index",
+        "Object index of the largest overlapping partner. A tie keeps the first encountered candidate. No overlap leaves the target blank."
+      ],
+      [
+        "Largest overlap",
+        "px² and µm²",
+        "Size of the largest intersection. Physical area uses X spacing × Y spacing. It does not sum all intersections."
+      ],
+      [
+        "Overlap fraction of source and Overlap fraction of target",
+        "fractions",
+        "Divide the same largest intersection by the source or the chosen target pixel count respectively. An overlap of 20 pixels between masks of 40 and 100 pixels gives 0.5 and 0.2."
+      ],
+      [
+        "Centroid in target",
+        "0 or 1",
+        "Tests whether the source centroid falls in the chosen target mask. Coordinates are rounded for areas and floored for points."
+      ],
+      [
+        "Overlap centroid distance (µm)",
+        "µm",
+        "Calibrated XY distance between source and chosen target centroids. Missing without calibration or a partner."
+      ],
+      [
+        "Spot count",
+        "count",
+        "Each overlapping spot is assigned to its best target separately for each other object type. A spot can count for one cell and one annotation. Distinct from the parent’s Foci: Count."
+      ]
+    ]
+  },
+  {
+    "id": "distance",
+    "title": "Distance to a class or annotation",
+    "step": "EXTRA_MEASUREMENTS",
+    "source": "Extra Measurements",
+    "icon": "ruler",
+    "tip": "Choose source objects, optional exact source and target classes, and a column name. Default output is Workflow distance with a unit suffix. Missing targets leave the value absent. Distances stay in the same Z/T plane.",
+    "rows": [
+      [
+        "Distance to annotation boundary",
+        "µm or px",
+        "Absolute distance from the source centroid to an eligible area annotation boundary. A location inside an annotation can have a positive distance to its edge."
+      ],
+      [
+        "Signed distance to annotation boundary",
+        "µm or px",
+        "QuPath’s signed boundary distance. Negative inside, positive outside and zero on the edge. For a cell, QuPath prefers the nucleus centroid when present."
+      ],
+      [
+        "Distance to nearest other detection",
+        "µm or px",
+        "Centroid-to-centroid distance to the closest eligible detection, excluding self. Cells use the nucleus when available. X and Y are scaled separately when calibrated."
+      ]
+    ]
+  },
+  {
+    "id": "ids",
+    "title": "Detection and image identifiers",
+    "step": "SEGMENTATION",
+    "source": "CI DL Segmentation",
+    "icon": "image",
+    "tip": "These labels identify a model, mask, object or condition. They are useful for grouping and traceability. Keep them separate from measured signal.",
+    "rows": [
+      [
+        "Image group",
+        "text",
+        "Set the condition in Project images → Choose images. The project entry stores it, derived workflow images inherit it, and the workflow copies it to objects. CI Analysis exposes the table column and image.image_group."
+      ],
+      [
+        "Classification and CI Workflow step",
+        "text",
+        "Classification is the assigned object class. The workflow step metadata can identify which prediction produced the object. A treatment group applies to the image and a classification applies to the object."
+      ],
+      [
+        "Object ID",
+        "identifier",
+        "QuPath’s object identifier. Keep image identity and the object ID together when joining tables. Recreating detections produces new IDs."
+      ],
+      [
+        "Detection probability",
+        "model score",
+        "StarDist-QP requests the model’s detection probability and preserves the measurement when expanding a nucleus. It is a model output and has no channel intensity unit."
+      ],
+      [
+        "Spotiflow: Probability",
+        "model score",
+        "Spotiflow’s returned probability for the predicted location. Standard spot intensity uses the circular marker around that location. Changing the marker radius changes which pixels contribute."
+      ],
+      [
+        "Foci: Count",
+        "count",
+        "Number of direct child detections classified as Foci under the prediction parent after the run. Previous detections still present can count. Compare with Extra: Spot count, which uses mask overlap."
+      ],
+      [
+        "HCS label ID",
+        "source label",
+        "Numeric source identifier for an imported HCS mask. Combine with image, label set and plane to disambiguate labels."
+      ],
+      [
+        "HCS cytoplasm label area",
+        "px² and µm²",
+        "For combined cells with a cytoplasm label layer, counts labeled cytoplasm pixels in the combined cell outside matched nuclear pixels. Calibrated area multiplies by X and Y pixel spacing."
+      ]
+    ]
+  },
+  {
+    "id": "image-qc",
+    "title": "Image and field quality",
+    "step": "IMAGE_CHECK",
+    "source": "Image Quality Check",
+    "icon": "lens",
+    "tip": "Quality statistics describe sampled pixels. They belong to the run or plate report. Per-object measurements remain in QuPath.",
+    "rows": [
+      [
+        "Saturated pixels",
+        "% per checked channel",
+        "Image Quality Check tests finite samples ≥ the ceiling. Samples come from up to 4 × 4 patches of at most 32 × 32 pixels, up to 4 Z planes and 3 timepoints. Failure occurs above the allowed percentage. Use the actual detector ceiling for lower-bit data stored in a wider type. Float data requires an explicit ceiling."
+      ],
+      [
+        "Required channels and calibration",
+        "checks",
+        "The workflow checks requested channel names and pixel calibration when enabled. The chosen policy continues with a warning, skips the image or stops. A passed sampling check does not rule out a local clipped region."
+      ],
+      [
+        "HCS mean intensity and intensity SD",
+        "intensity",
+        "HCS Plate Quality samples up to nine patches at the start, middle and end of each axis on the field’s Z plane. Each channel uses finite pixels. SD uses population variance E[x²] − E[x]². Field intensity metrics average the available timepoint values."
+      ],
+      [
+        "HCS saturated (%)",
+        "percent",
+        "Fraction of finite patch values at or above the significant-bit ceiling when available. Otherwise the integer type maximum applies. A floating-point channel without a known ceiling has no saturation figure."
+      ],
+      [
+        "HCS focus score",
+        "ratio",
+        "Variance of the four-neighbor Laplacian on patch interiors divided by intensity variance. Requires usable interior samples and nonzero variance. Compare scores only at comparable resolution and contrast."
+      ],
+      [
+        "HCS field left-right and field top-bottom",
+        "percent",
+        "100 × (mean of last border patches − mean of first border patches) / |field mean|. Positive values mean brighter on the right or bottom. Missing at zero mean."
+      ]
+    ]
+  },
+  {
+    "id": "plate",
+    "title": "Plate summaries",
+    "step": "HCS_PLATE_QUALITY",
+    "source": "HCS Plate Quality",
+    "icon": "plate",
+    "tip": "Available metrics are aggregated separately. Each well uses the median of its contributing field values. Plate summaries need at least three wells with the metric.",
+    "rows": [
+      [
+        "Cells, Other detections, Annotations",
+        "counts",
+        "Counts from the saved hierarchy. Other detections excludes cells. Field totals include the hierarchy across time. Frame counts use the selected timepoint."
+      ],
+      [
+        "Median cell area",
+        "µm² or px²",
+        "Median of cell ROI areas, scaled by pixel width and height when calibrated. The well summary uses the median of available field medians."
+      ],
+      [
+        "Row slope and Column slope",
+        "metric per index",
+        "Least-squares slope of well value against row or column number. The corresponding Row R or Column R is the Pearson correlation. A constant coordinate cannot yield a slope."
+      ],
+      [
+        "Edge minus interior",
+        "metric units",
+        "Median value of the outermost rows and columns minus the median of the interior wells. Both sets must contain data."
+      ],
+      [
+        "CV (%)",
+        "percent",
+        "100 × sample standard deviation of available well values / |mean|. Missing at zero mean. This describes between-well variation."
+      ]
+    ]
+  },
+  {
+    "id": "coverage",
+    "title": "Confluence over time",
+    "step": "CONFLUENCE",
+    "source": "CI Confluence",
+    "icon": "plate",
+    "tip": "Choose local texture, a foreground class from a pixel classifier or the union of existing cell masks. The selected Z plane, time range and region masks define the analysis.",
+    "rows": [
+      [
+        "occupied_pixels and valid_pixels",
+        "grid samples",
+        "Occupied counts foreground samples inside the valid region. Valid counts included samples after exclusions. Overlapping foreground masks count once. Grid width and height describe the resolution."
+      ],
+      [
+        "covered_area and valid_area",
+        "area_unit",
+        "Sample counts converted using the area represented by a measurement-grid pixel. Read area_unit before comparing images at different calibrations."
+      ],
+      [
+        "confluence_pct",
+        "percent",
+        "100 × covered area / valid area. At well level, sum the covered and valid areas of measured fields first. A valid zero counts. Skipped fields contribute to neither sum."
+      ],
+      [
+        "focus, status and notes",
+        "ratio and flags",
+        "Focus compares Laplacian variance with intensity variance on the measurement grid. Optional warnings flag low focus and large changes in percentage points between coverage values. Review the masks for flagged frames."
+      ],
+      [
+        "t, hours, z, measured_fields and skipped_fields",
+        "index, time and counts",
+        "Use calibrated hours when available, otherwise keep the frame index. Track the number of usable fields over time. A change in the contributing fields can change the well curve."
+      ]
+    ]
+  }
+]

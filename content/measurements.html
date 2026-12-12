@@ -1,0 +1,108 @@
+<div class="measurement-guide">
+<nav class="jump" aria-label="Measurement guide">
+  <a href="#example">Pixel explorer</a><a href="#image-types">Image types</a><a href="#reference">Find a measurement</a><a href="#sources">Workflow steps</a><a href="#compare">Compare groups</a>
+</nav>
+<section id="example" class="pixel-lab panel">
+  <div class="lab-figure">
+    <div class="micro-label">Example cell &nbsp; / &nbsp; 7 × 7 pixels</div>
+    <div class="pixel-grid" role="img" aria-label="A simulated cell with a central nucleus" id="pixel-grid"></div>
+    <div class="lab-key"><span>Nucleus</span><span>Cytoplasm</span><span>Outside</span></div>
+  </div>
+  <div class="lab-controls">
+    <h2>Which pixels count?</h2>
+    <p>Try a channel and a compartment. The highlighted pixels contribute to every value below. These are illustrative 8-bit samples.</p>
+    <div id="lab-actions" hidden>
+      <div class="switches" role="group" aria-label="Compartment"><button data-mask="cell" aria-pressed="true">Cell</button><button data-mask="nucleus" aria-pressed="false">Nucleus</button><button data-mask="cytoplasm" aria-pressed="false">Cytoplasm</button></div>
+      <div class="switches" role="group" aria-label="Example channel"><button data-band="marker" aria-pressed="true">Marker</button><button data-band="dna" aria-pressed="false">DNA</button></div>
+      <div aria-live="polite" aria-atomic="true"><div id="lab-name"></div><dl class="lab-numbers" id="lab-values"></dl><p id="lab-math"></p></div>
+    </div>
+    <noscript>For four pixel values of 2, 4, 6 and 8, the sum is 20, the mean and median are 5 and the sample variance is 20 / 3. Enable JavaScript to change the selection.</noscript>
+  </div>
+</section>
+<section class="panel prose" id="image-types">
+  <h2>Start with the image being measured</h2>
+  <p>Read the input image’s channel list first. Standard CI object measurements read samples from the image server. The channel used to find the nucleus can differ from the channels you measure. Zoom, contrast and viewer color settings leave stored sample values unchanged.</p>
+  <div class="image-types">
+    <article><span class="swatch fluorescence" aria-hidden="true"></span><h3>Fluorescence</h3>
+      <p>Each channel contributes its own values. For a nuclear marker, try <code>Nucleus: DAPI: Mean</code>. For a cytoplasmic marker, try <code>Cytoplasm: GFP: Median</code>. Replace DAPI and GFP with the actual channel names.</p>
+      <p>Use matching exposure, gain and processing across images. Background and saturated pixels affect the values. The standard mean applies no automatic background subtraction.</p></article>
+    <article><span class="swatch he" aria-hidden="true"></span><h3>Brightfield H&amp;E</h3>
+      <p>An RGB slide yields Red, Green and Blue measurements. <code>Cell: Blue: Mean</code> measures the blue channel. Hematoxylin and eosin each contribute to several RGB channels.</p>
+      <p>For a hematoxylin measurement, verify the background and stain vectors, explicitly separate the stains, then measure the resulting channel or use a saved stain-specific measurement.</p></article>
+    <article><span class="swatch dab" aria-hidden="true"></span><h3>Brightfield H-DAB</h3>
+      <p>Raw RGB values describe transmitted light. Darker deposits can lower raw brightness. A DAB optical-density measurement requires an explicit stain separation using suitable vectors and a white reference.</p>
+      <p>For a positivity threshold, check that the column describes DAB and the intended compartment. A brown display color or a class called Positive does not create that column.</p></article>
+    <article><span class="swatch other" aria-hidden="true"></span><h3>Other and Brightfield Other</h3>
+      <p>Other uses the available samples, such as a single gray channel, RGB or a processed multichannel image. Brightfield Other allows a stain model for compatible RGB input. Standard CI measurements still use the server channels.</p>
+      <p>Units follow the source. A float image may contain normalized values, negative corrected signals or a projection. Check its processing history before choosing thresholds.</p></article>
+  </div>
+  <p class="guide-callout"><strong>Same pixels, same standard measurement.</strong> In the CI DL test on QuPath 0.7.1, a uniform RGB patch gave Red 136, Green 60 and Blue 161 for H&amp;E, H-DAB, Brightfield Other and Other. Changing the image type alone never turned a raw value into a stain measurement. <a href="https://qupath.readthedocs.io/en/stable/docs/tutorials/separating_stains.html">QuPath’s guide to separating stains</a> explains how to set up stain vectors.</p>
+</section>
+<section class="panel prose" id="masks">
+  <h2>Read a column from left to right</h2>
+  <div class="column-example"><span>Extra</span><b>:</b><span>Cytoplasm</span><b>:</b><span>GFP</span><b>:</b><span>P90</span></div>
+  <p>Here <strong>Extra</strong> identifies the workflow step, <strong>Cytoplasm</strong> selects a compartment, <strong>GFP</strong> names the channel and <strong>P90</strong> is the 90th percentile. A plain detection or annotation usually has no compartment prefix.</p>
+  <ul>
+    <li><strong>Standard.</strong> QuPath’s ImageJ masks sample the whole cell and the nucleus separately. Cytoplasm is the cell mask with nuclear pixels removed. An expanded nucleus remains part of its cell. Standard shape values use vector outlines.</li>
+    <li><strong>Extra.</strong> The workflow rasterizes the full-resolution object on its Z/T plane. It intersects the nucleus with the object and subtracts that intersection for cytoplasm. Whole-object columns omit the Cell prefix. Fractional boundaries, different sampling resolutions or a nucleus extending outside its cell can change the pixel count.</li>
+    <li><strong>Calibration.</strong> With 0.4 × 0.6 µm pixels, 100 occupied pixels cover 24 µm². XY distances scale each direction separately. Extra ellipse lengths and Crofton perimeter use average XY spacing. Check calibration before comparing images at different magnifications.</li>
+  </ul>
+</section>
+<section id="reference">
+  <div class="micro-label">Column reference</div><h2>Find a measurement</h2>
+  <p>Search a column name, unit or concept. The link on each section takes you to the step that produces it.</p>
+  <div class="measure-filter" id="measure-filter" hidden>
+    <label>Search<input id="measure-query" type="search" placeholder="Try DAB, median, overlap or µm" autocomplete="off"></label>
+    <label>Category<select id="measure-category"><option value="">All categories</option>{{MEASUREMENT_OPTIONS}}</select></label>
+    <button id="clear-measures">Reset</button>
+    <output id="measure-count" aria-live="polite"></output>
+  </div>
+  <p id="no-measures" hidden>No matches. Try a shorter name or reset the category.</p>
+  <p id="image-hint" hidden>Looking for a stain-specific column? <a href="#image-types">Check what the image type changes.</a></p>
+  {{MEASUREMENT_CARDS}}
+</section>
+<section class="panel prose" id="sources">
+  <h2>Where a measurement comes from</h2>
+  <p>Follow the image and the objects as they move through the workflow. A measurements connection makes existing values available. It does not by itself recalculate them on a new image.</p>
+  <table><thead><tr><th>Tool or workflow step</th><th>What happens to your numbers</th></tr></thead><tbody>
+    <tr><td><a href="workflow.html#step-input">Project images</a> · <a href="workflow.html#step-hcs-plate">HCS Plate</a></td><td>Choose images and optional image groups, or import wells, fields and masks. Check whether a workflow is configured to delete prior detections or annotations. HCS label IDs and optional cytoplasm area come from the source masks.</td></tr>
+    <tr><td><a href="extensions.html#tools">CI Tools</a> · <a href="workflow.html#step-calibration">Calibration</a></td><td>Compare is a visual aid. Calibration sets physical X and Y sizes and optionally Z and time. After correcting calibration, run measurements again to update stored numbers.</td></tr>
+    <tr><td><a href="workflow.html#step-image-check">Image Quality Check</a> · <a href="workflow.html#step-hcs-plate-quality">HCS Plate Quality</a></td><td>The image check can skip a failing image or stop the run. The plate step reports field, well and gradient statistics. Inspect the <a href="#image-qc">sampling methods</a> before comparing saturation percentages.</td></tr>
+    <tr><td><a href="workflow.html#step-image-preparation">Image Preparation</a></td><td>Channel selection changes the available columns. Cropping changes the coordinate origin. A Z projection combines planes by maximum, mean, minimum, sum, median or standard deviation. Measurements on the projection describe those combined pixels.</td></tr>
+    <tr><td><a href="workflow.html#step-denoise">CI Denoise</a> · <a href="workflow.html#step-deconvolve">CI Deconvolve</a> · <a href="workflow.html#step-unmix">CI Spectral Unmixing</a></td><td>Denoising and optical deconvolution change pixel values. CI Deconvolve restores an image using optical blur models. Brightfield stain separation is a separate operation. Spectral Unmixing corrects bleed-through using manual coefficients, correlation or mutual information. Note any clipping of negative values. Check which output image reaches the measurement step.</td></tr>
+    <tr><td><a href="workflow.html#step-segmentation">CI DL Segmentation</a></td><td>Shape and intensity are on by default for new objects. Intensity uses the prediction downsample. <a href="workflow.html#cell-expansion">Cell expansion</a> changes the cell mask and cytoplasm. The nucleus remains available. Spotiflow adds probability and a parent count. See <a href="#automatic">automatic measurement selection</a>.</td></tr>
+    <tr><td><a href="workflow.html#step-pixels">CI Pixel Classifier</a></td><td>Training can use transformed channels, including deconvolved stains when available. <strong>Development feature.</strong> Create objects can add shape and intensity to new annotations or detections. Those intensity values sample input channels at the classifier’s prediction resolution, clamped to downsample ≥ 1. With the catalog release, connect Measurements to sample at full resolution.</td></tr>
+    <tr><td><a href="workflow.html#step-object-classifier">CI Object Classifier</a> · <a href="workflow.html#step-filter-objects">Filter and Label Objects</a></td><td>A saved classifier consumes the features it expects and assigns classes. The filter tests an exact measurement name or ROI area in px² or µm². Bounds are inclusive. Missing or non-finite values cannot pass a numeric limit. Filtering or relabeling changes group membership.</td></tr>
+    <tr><td><a href="workflow.html#step-measure-objects">Measurements</a></td><td>Native QuPath shape and/or intensity for all annotations and detections with nonempty ROIs, including cells, on all channels at downsample 1. Rerunning can replace same-named measurements. Consider the size of whole-slide annotations before measuring them.</td></tr>
+    <tr><td><a href="workflow.html#step-extra-measurements">Extra Measurements</a></td><td>Shape and intensity start enabled. Add relationships, spatial neighbors, colocalization or distance as needed. Area and point masks are supported for the extra mask features. Object and class selectors under Distance affect only that calculation. The default distance name uses no Extra prefix.</td></tr>
+    <tr><td><a href="workflow.html#step-groovy">QuPath Script</a></td><td>Per-image Groovy can add custom measurements. Document the mask, scale, unit and formula with the script. Reserve a distinct column name so a later standard step cannot overwrite it.</td></tr>
+    <tr><td><a href="workflow.html#step-confluence">CI Confluence</a></td><td>Coverage is a fraction of valid area measured over time. Field and well tables travel through Results. In CI Analysis, look for the connected step’s <code>_confluence_fields</code> and <code>_confluence_wells</code> tables.</td></tr>
+    <tr><td><a href="workflow.html#step-analysis">CI Analysis</a> · <a href="workflow.html#step-interactive-analysis">Interactive Analysis</a></td><td>Uses the QuPath measurement table, including object measurements, metadata and applicable dynamic columns such as counts. Scripts can calculate their own summaries. Check the script or classifier for any additional columns. A blank numeric field can mean a missing measurement.</td></tr>
+    <tr><td><a href="workflow.html#step-export">Export</a> · <a href="workflow.html#step-save-results">Save Results</a> · <a href="workflow.html#step-omero-results">Send to OMERO</a></td><td>Export writes chosen project images, labels and measurement CSVs. Save Results keeps selected analysis outputs such as tables and plots, with independent PDF choices. Send to OMERO transfers chosen results. None of these steps recomputes object intensities.</td></tr>
+    <tr><td><a href="extensions.html#mcp-server">CI MCP Server</a></td><td>Provides access to the underlying tools. The selected extension, workflow settings and script determine the measurements.</td></tr>
+  </tbody></table>
+</section>
+<section class="panel prose" id="automatic">
+  <h2>Automatic intensity measurements</h2>
+  <p>In CI DL Segmentation 0.4.13, open <strong>Advanced settings → Intensity measurement method</strong>. Automatic selects Python for batches of at least 1,024 cells on full-resolution 8-bit images. The separate cell expansion switch uses image dimensions. Shape measurements always use QuPath.</p>
+  <p>Python batches pixels by tile, keeping each object intact across seams and measuring overlaps independently. The 8-bit calculation uses a histogram with all 256 levels. You can also request Python for smaller batches, plain detections and unsigned 16-bit images. NumPy uses the same sample variance convention as QuPath.</p>
+  <p>QuPath handles annotations, downsampled measurements, other pixel types, objects wider or taller than 512 pixels, duplicate channel names and legacy naming. If the automatic Python exchange fails, the log records the fallback to QuPath. Choose QuPath to keep native processing throughout.</p>
+  <p class="guide-callout"><strong>Validation on two images.</strong> Native QuPath and Python agreed on all 3,342,726 stored fields for 62,036 cells, including missing values and cells spanning tile edges. This check covered two-channel fluorescence and RGB 8-bit images at full resolution. Validate a representative field when changing acquisition or analysis settings.</p>
+</section>
+<section class="panel prose" id="compare">
+  <h2>Compare conditions without changing the question</h2>
+  <ol>
+    <li>Assign an <strong>Image group</strong> such as Control or Treatment. Keep the image, well or biological replicate ID. Use the same input processing, calibration, mask definition and resolution across conditions.</li>
+    <li>Choose detections or annotations in Interactive Analysis. Select groups and classifications separately. For a marker comparison, choose one compartment and channel. Use the same display range and bin edges across groups.</li>
+    <li>Histograms count rows per interval. A box plot summarizes the median, quartiles and whiskers. A violin shows the distribution. A bar chart can show count, mean or median. A 2D scatter plot places each pair of measurements on X and Y. A 2D density plot counts rows in hexagonal bins.</li>
+    <li><strong>Spatial measurement maps</strong> color each ROI by a chosen value on the selected plane. The lookup table, range, opacity and exclusion of out-of-range values affect the map. A map of intensity differs from a map of object density.</li>
+    <li>Check the plot table before exporting. A pooled mean gives each object equal weight. For equal weight per image, summarize within each image first, then compare image summaries. For 100 cells averaging 10 and 10 cells averaging 40, the pooled mean is 12.73 and the mean of the two image means is 25.</li>
+  </ol>
+</section>
+<section class="panel prose" id="implementation">
+  <h2>Check the implementation</h2>
+  <p>These definitions cover the built-in CI measurements. Project scripts, imported tables, other QuPath commands and saved classifiers can supply additional columns.</p>
+  <p><a href="https://github.com/qupath/qupath/blob/v0.7.1/qupath-core-processing/src/main/java/qupath/lib/analysis/features/ObjectMeasurements.java">QuPath ObjectMeasurements</a> · <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation/tree/v0.4.13/src/main">CI DL Segmentation</a> · <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/blob/v0.1.15/src/main/resources/qupath/ext/ciworkflow/extra_measurements.py">Extra measurement formulas</a> · <a href="https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.regionprops">Mask geometry</a> · <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-hcs-ome-zarr">Plate quality</a> · <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence">Confluence</a></p>
+  <p><a href="#reference">Back to the reference ↑</a></p>
+</section>
+</div>

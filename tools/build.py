@@ -22,7 +22,7 @@ PORTS = {
     "RESULTS": ("result-port", "Results"),
 }
 PAGES = [("index.html", "Overview"), ("install.html", "Install"), ("extensions.html", "Extensions"),
-         ("workflow.html", "Workflow"), ("training.html", "Training")]
+         ("workflow.html", "Workflow"), ("measurements.html", "Measurements"), ("training.html", "Training")]
 e = html.escape
 
 SCREENS = {
@@ -89,6 +89,8 @@ def catalog_json():
 
 
 def shell(filename, title, lead, content):
+    measurement_assets = ('<link rel="stylesheet" href="assets/measurements.css">'
+                          '<script src="assets/measurements.js" defer></script>') if filename == "measurements.html" else ""
     navigation = "".join(f'<a href="{path}"' + (' aria-current="page"' if filename == path else '')
                          + f'>{label}</a>' for path, label in PAGES)
     return f'''<!doctype html>
@@ -98,7 +100,7 @@ def shell(filename, title, lead, content):
   <meta name="description" content="{e(lead)}"><meta name="theme-color" content="#101513">
   <title>{e(title)} | QuPath CI</title>
   <link rel="icon" href="assets/icons/workflow.svg"><link rel="stylesheet" href="assets/site.css">
-  <script src="assets/site.js" defer></script>
+  <script src="assets/site.js" defer></script>{measurement_assets}
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -143,7 +145,7 @@ def home():
     </aside></section>
     <section class="homepage-section"><div class="section-heading"><h2>Find the right extension</h2><p>Follow the order of a typical analysis.</p></div><ul class="stage-grid">{cards}</ul></section>
     <section class="homepage-section feature"><div><h2>From the viewer to a workflow</h2><p>Inspect a plate, set a model or train a classifier in its own workspace. When you need to repeat a sequence of steps, open CI Workflow to connect them.</p>
-      <div class="primary-actions"><a class="secondary" href="workflow.html#step-reference">Browse all {len(WORKFLOW_STEPS)} workflow steps</a><a class="secondary" href="training.html">Training workspaces</a></div></div>{figure(*SCREENS['workflow'])}</section>
+      <div class="primary-actions"><a class="secondary" href="workflow.html#step-reference">Browse all {len(WORKFLOW_STEPS)} workflow steps</a><a class="secondary" href="measurements.html">Explore measurements</a><a class="secondary" href="training.html">Training workspaces</a></div></div>{figure(*SCREENS['workflow'])}</section>
     <section class="panel prose" id="license"><h2>Open-source licenses</h2><p>The catalog and documentation use the <a href="{REPOSITORY}/blob/main/LICENSE">MIT license</a>. Each extension and model retains its published license. <a href="https://qupath.github.io/">QuPath</a> is available under the <a href="https://github.com/qupath/qupath/blob/main/LICENSE">GNU GPL</a>.</p></section>'''
 
 
@@ -231,9 +233,31 @@ def workflow_step_groups():
     return "".join(groups)
 
 
+def measurement_cards():
+    groups = json.loads((ROOT / "data/measurements.json").read_text(encoding="utf-8"))
+    sections, options, anchors = [], [], set()
+    for group in groups:
+        key, title, step = group["id"], group["title"], group["step"]
+        if key in anchors or step not in {item["kind"] for item in WORKFLOW_STEPS}:
+            raise ValueError(f"Check the measurement group {key} and its workflow step")
+        anchors.add(key)
+        options.append(f'<option value="{key}">{e(title)}</option>')
+        link = "workflow.html#" + step_anchor({"kind": step})
+        rows = "".join(f'<div class="measure-row" data-metric><dt>{e(label)}<small>{e(unit)}</small></dt>'
+                       f'<dd>{e(description)}</dd></div>' for label, unit, description in group["rows"])
+        sections.append(f'<section class="measure-group" id="{key}" data-group="{key}">'
+                        f'<header>{icon(group["icon"], 32)}<h3>{e(title)}</h3>'
+                        f'<a href="{link}">{e(group["source"])} ↗</a></header>'
+                        f'<p>{e(group["tip"])}</p><dl>{rows}</dl></section>')
+    return "".join(options), "".join(sections)
+
+
 def file_content(name):
     content = (ROOT / f"content/{name}.html").read_text(encoding="utf-8")
     content = content.replace("{{COPY_CATALOG}}", catalog_copy())
+    if name == "measurements":
+        options, sections = measurement_cards()
+        content = content.replace("{{MEASUREMENT_OPTIONS}}", options).replace("{{MEASUREMENT_CARDS}}", sections)
     content = content.replace("{{TRAINING_PAIR}}", screenshots(
         ("dl-training-expanded.png", "Deep Learning Segmentation Training with its full controls."),
         ("dl-training-compact.png", "The Deep Learning Segmentation toolbar after collapsing the training editor.")))
@@ -269,6 +293,7 @@ def output_files():
         "install": ("Install the catalog", "Set up the extensions and the Python, model or OMERO dependencies your analysis needs."),
         "extensions": ("Extension guide", f"Explore all {len(EXTENSIONS)} CI extensions, their requirements and workflow steps."),
         "workflow": ("Workflow steps", f"Browse all {len(WORKFLOW_STEPS)} workflow steps and check their inputs, outputs and required extensions."),
+        "measurements": ("Measurement guide", "Trace a number from the pixels in an image to a QuPath table, a plot or a report."),
         "training": ("Training workspaces", "Prepare labels, validate saved models and make room for annotation with compact training views."),
     }
     for name, (title, lead) in descriptions.items():
@@ -288,6 +313,10 @@ def main():
     if any(item["stage"] not in stage_ids for item in EXTENSIONS):
         raise SystemExit("Extension has an unknown workflow stage")
     step_kinds = [step["kind"] for step in WORKFLOW_STEPS]
+    guide = (ROOT / "content/measurements.html").read_text(encoding="utf-8")
+    for step in WORKFLOW_STEPS:
+        if f'workflow.html#{step_anchor(step)}"' not in guide:
+            raise SystemExit(f"Add {step['name']} to the measurement guide, including what it reads or changes.")
     if len(set(step_kinds)) != len(step_kinds):
         raise SystemExit("Duplicate workflow step")
     for step in WORKFLOW_STEPS:

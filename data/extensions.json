@@ -163,7 +163,7 @@
     {
       "slug": "dl-segmentation",
       "name": "CI Deep Learning Segmentation",
-      "tag": "v0.4.12",
+      "tag": "v0.4.13",
       "stage": "objects",
       "icon": "cells",
       "summary": "Detect nuclei, cells or spots using pretrained and custom models.",
@@ -171,6 +171,7 @@
       "steps": [
         "Open an image and select area annotations or TMA cores. In Prediction, choose the engine, model, input channels and downsample. In a workflow, use saved area annotation planes or process all Z and T planes of the full image.",
         "Set a positive expansion distance in micrometers to create QuPath cells with nuclei. Automatic uses Python if either original image dimension exceeds 2048 pixels and QuPath otherwise. Advanced settings lets you fix the method and adjust Maximum cell size (× nucleus), which defaults to 3×.",
+        "Leave Intensity measurement method on Automatic to batch full-resolution measurements for 1,024 or more 8-bit cells. Both methods use QuPath masks and sample variance. Shape features always use QuPath.",
         "Use Model Manager to organize project, personal and shared models and save channel and model settings as presets. Use Compare models to review A/B overlays on the same field.",
         "Keep training and validation rectangles separate. Use the chevron in the Training header to keep the toolbar, counters, run status and Stop visible while making more room in the viewer."
       ],
@@ -180,6 +181,10 @@
         "Python cell expansion requires NumPy and SciPy, including with StarDist-QP. Standalone Full includes both. For inference, choose CPU or CUDA as supported by the model. Presets and Model Manager show descriptive names for the Cellpose 3 models, SAM v2 and DINO."
       ],
       "links": [
+        [
+          "Check measurement formulas and units",
+          "measurements.html#automatic"
+        ],
         [
           "Choose a cell expansion method",
           "workflow.html#cell-expansion"

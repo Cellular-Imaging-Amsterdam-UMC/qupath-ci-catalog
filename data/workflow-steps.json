@@ -98,7 +98,7 @@
     "icon": "cells",
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Create nuclei, cells or spots with an engine, local model and channels. When expanding nuclei, Automatic uses Python above 2048 pixels on either original axis and QuPath otherwise. Optionally add shape and intensity measurements."
+    "description": "Create nuclei, cells or spots. Automatic expansion uses Python above 2048 pixels on either image axis. Automatic intensity measurements use NumPy for eligible full-resolution batches of 1,024 or more 8-bit cells. Shape features use QuPath."
   },
   {
     "kind": "OBJECT_CLASSIFIER",
