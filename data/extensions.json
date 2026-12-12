@@ -40,13 +40,14 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.14",
+      "tag": "v0.1.15",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Build a repeatable image analysis workflow from connected QuPath steps.",
       "menu": "Extensions → CI Workflow → Open Workflow…",
       "steps": [
         "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
+        "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",
         "Open Settings on each step. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
         "Zoom with the mouse wheel or the zoom buttons. Fit shows the full workflow. Drag the canvas to pan. The two-column palette groups steps by color in processing order, with each category starting on a new row.",
         "Use Measurements for native shape and full-resolution intensity features across all channels. Extra Measurements adds shape descriptors, intensity distributions, overlaps, spatial statistics and colocalization to QuPath tables.",
@@ -55,7 +56,7 @@
       "needs": [
         "Install the extensions that supply the steps you use. Built-in steps are included with CI Workflow.",
         "CI Workflow applies saved classifiers and models. Train them in their own workspaces.",
-        "Install CI Analysis 0.5.8 or later to add the Interactive Analysis plotting step.",
+        "Install CI Analysis 0.5.9 or later for image group comparisons in Interactive Analysis.",
         "Extra Measurements uses NumPy, SciPy and scikit-image in the Standalone Full Python environment. For a separate install, set QUPATH_FULL_PYTHON or put python on PATH. The distance-only option runs in QuPath."
       ],
       "links": [
@@ -234,7 +235,7 @@
     {
       "slug": "analysis",
       "name": "CI Analysis",
-      "tag": "v0.5.8",
+      "tag": "v0.5.9",
       "stage": "results",
       "icon": "analysis",
       "summary": "Plot measurements in Interactive Analysis or run Python, R and QuPath Groovy scripts.",
@@ -242,7 +243,8 @@
       "steps": [
         "In Settings, check the detected Standalone Full runtime or select an executable. Use Test Python or Test R to check the runtime and Input Preview to confirm the measurement columns.",
         "Choose Python or R under Language. New and Start from Example use the selected language. Import a .py or .R file to select its runtime automatically.",
-        "Choose Interactive Analysis to build plots and spatial measurement maps without scripting. In CI Workflow, open the step settings to see the last run and preview the current plot.",
+        "Choose Interactive Analysis to build plots and spatial measurement maps without scripting. Select image groups and object classifications independently. Group by Image group or Image group and classification to compare conditions.",
+        "Scripts can read the Image group column from annotation and detection tables. Use CI Workflow 0.1.15 or later to assign groups.",
         "Project Scripts remembers the saved script per project and keeps it selected when you change images. Plots opens first when the run produces both a plot and an overlay.",
         "With CI Workflow 0.1.11 or later, connect Confluence Results to CI Analysis to read the field and well tables. Route Analysis Results to Save Results to export tables, plots, logs and images, with an optional PDF.",
         "Use Export project data to write images, labels and measurements directly from the project."

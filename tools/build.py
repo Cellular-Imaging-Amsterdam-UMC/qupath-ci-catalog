@@ -247,6 +247,9 @@ def file_content(name):
                                   '<section class="panel prose" id="python">')
     if name == "workflow":
         content = content.replace("{{WORKFLOW_STEP_GROUPS}}", workflow_step_groups())
+        content = content.replace("{{IMAGE_GROUPS_PAIR}}", screenshots(
+            ("image-groups.png", "Assigning three example conditions to images in CI Workflow."),
+            ("analysis-groups.png", "Comparing two image groups and two classifications in Interactive Analysis.")))
         content = content.replace("{{WORKFLOW_SCREENSHOTS}}", screenshots(
             ("image-quality.png", "Image Quality Check settings from the CI Workflow workspace."),
             ("image-preparation.png", "Image Preparation offers channel, projection and crop controls."),

@@ -24,6 +24,17 @@
   {{WORKFLOW_STEP_GROUPS}}
 </section>
 {{WORKFLOW_SCREENSHOTS}}
+<section class="panel prose" id="image-groups">
+  <h2>Compare image groups</h2>
+  <ol class="instructions">
+    <li>In <strong>Project images → Choose images</strong>, move the images to the right. Select one or more with Ctrl or Shift, enter a name such as Control and click <strong>Assign group</strong>. Repeat for each treatment. Use <strong>Clear group</strong> to remove a label.</li>
+    <li>Click <strong>Save step</strong>. Each image has one group, shared across workflows in the project. During a run, derived images inherit the group and QuPath adds the <code>Image group</code> text column to object measurements.</li>
+    <li>Open <strong>Interactive Analysis</strong>. Clear <strong>All image groups</strong> and select the conditions to include. The classification filter works independently. Use <strong>Group by → Image group</strong> for separate groups, or <strong>Image group and classification</strong> to split each group by class.</li>
+    <li>Choose <strong>Add to Plots</strong> or <strong>Update plot</strong> to save this selection with the plot. Scripts can read <code>Image group</code> from annotation and detection tables. Ungrouped images have an empty value.</li>
+  </ol>
+  <p>Use CI Workflow 0.1.15 and CI Analysis 0.5.9 or later.</p>
+  {{IMAGE_GROUPS_PAIR}}
+</section>
 <section class="panel prose" id="interactive-tools">
   <h2>Interactive workspaces</h2>
   <ul>

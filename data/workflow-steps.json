@@ -6,7 +6,7 @@
     "icon": "image",
     "inputs": [],
     "outputs": ["IMAGES"],
-    "description": "Choose project images. You can clear existing annotations or detections when the run starts."
+    "description": "Choose project images and assign optional groups such as Control or Treatment. Each group is stored with its project image and passed to derived images and measurement tables. You can clear existing objects at the start of a run."
   },
   {
     "kind": "HCS_PLATE",
@@ -161,7 +161,7 @@
     "icon": "analysis",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["RESULTS"],
-    "description": "Build histograms, box and violin plots, bar charts, scatter and density plots, or spatial measurement maps. Preview edits and view the last run from Settings."
+    "description": "Build histograms, box and violin plots, bar charts, scatter and density plots, or spatial measurement maps. Filter image groups and classifications, compare conditions, preview edits and view the last run from Settings."
   },
   {
     "kind": "ANALYSIS",
@@ -170,7 +170,7 @@
     "icon": "analysis",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS","RESULTS"],
     "outputs": ["RESULTS"],
-    "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Results can include text, tables, plots and images."
+    "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Use the Image group column to compare conditions. Results can include text, tables, plots and images."
   },
   {
     "kind": "EXPORT",
