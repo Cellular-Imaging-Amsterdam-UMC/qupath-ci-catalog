@@ -78,8 +78,7 @@
     "icon": "lens",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
-    "description": "Choose a region, channels and acquisition settings. Apply deconvolution with either a selected signal-to-noise mode or manual settings.",
-    "development": true
+    "description": "Choose a region, channels and acquisition settings. Apply deconvolution to the routed images using a signal-to-noise mode or manual settings. The workflow writes OME-Zarr."
   },
   {
     "kind": "PIXELS",
@@ -88,8 +87,7 @@
     "icon": "pixels",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
-    "development_outputs": ["MEASUREMENTS"],
-    "description": "Apply a saved project pixel classifier and create annotations or detections. In development builds, choose the parent region and native object options and optionally add shape and intensity measurements."
+    "description": "Apply a saved project pixel classifier and create annotations or detections. Choose the parent region and native object options and optionally add shape and intensity measurements."
   },
   {
     "kind": "SEGMENTATION",

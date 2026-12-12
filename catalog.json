@@ -74,8 +74,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.4.5",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve/releases/download/v0.4.5/qupath-ci-deconvolve-0.4.5.jar",
+          "name": "v0.4.6",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve/releases/download/v0.4.6/qupath-ci-deconvolve-0.4.6.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -122,8 +122,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.3.3",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-pixel-classifier/releases/download/v0.3.3/qupath-ci-pixel-classifier-0.3.3.jar",
+          "name": "v0.3.4",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-pixel-classifier/releases/download/v0.3.4/qupath-ci-pixel-classifier-0.3.4.jar",
           "version_range": {
             "min": "v0.7.0"
           }

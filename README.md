@@ -54,7 +54,7 @@ The public Standalone Full repository documents setup with QuPath 0.7.1 and incl
 | Analyze and deliver | [CI Confluence](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence) · [CI Analysis](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis) · [CI OMERO](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero) |
 | Connect local AI | [CI MCP Server](https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-mcp-server) |
 
-The [workflow step reference](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/workflow.html#step-reference) lists the inputs, outputs and required extension for every step, including built-in steps and development builds. [Training guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/training.html) shows the native training workspaces and compact controls.
+The [workflow step reference](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/workflow.html#step-reference) lists the inputs, outputs and required extension for every step, including built-in steps and extension-provided steps. [Training guide](https://cellular-imaging-amsterdam-umc.github.io/qupath-ci-catalog/training.html) shows the native training workspaces and compact controls.
 
 ## Maintain the catalog and Pages
 

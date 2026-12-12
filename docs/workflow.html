@@ -31,7 +31,7 @@
 <section class="workflow-reference" id="step-reference" aria-labelledby="step-reference-title">
   <div class="section-heading"><h2 id="step-reference-title">Step reference</h2></div>
   <p>Match the port types when connecting steps. Each step’s extension link opens its setup and usage guide.</p>
-  <p>Steps and ports marked <strong>Development</strong> require the current build of the extension that supplies them. The updated Standalone Full bundle includes the CI Deconvolve step and the Pixel Classifier Measurements output. <a href="install.html#standalone">Standalone Full setup</a></p>
+  <p>Install CI Deconvolve 0.4.6 for the deconvolution step and CI Pixel Classifier 0.3.4 for its Measurements output. Both releases are included in <a href="install.html#standalone">Standalone Full for QuPath 0.7.1</a>.</p>
   <div class="guide-tools">
     <nav class="jump" aria-label="Workflow step groups"><a href="#built-in">Built-in steps</a><a href="#extension-steps">Extension steps</a><a href="#examples">Examples</a></nav>
     <label class="search" hidden>Filter workflow steps<input type="search" placeholder="Step, extension or port type" autocomplete="off"></label>
@@ -160,9 +160,9 @@
     </article><article class="panel step-card" id="step-deconvolve" data-filter-item>
       <header class="step-header"><img class="icon" src="assets/icons/lens.svg" width="34" height="34" alt=""><div>
         <h4>CI Deconvolve</h4>
-        <div class="step-provider"><a href="extensions.html#deconvolve">CI Deconvolve</a><span class="step-development">Development</span></div>
+        <div class="step-provider"><a href="extensions.html#deconvolve">CI Deconvolve</a></div>
       </div></header>
-      <p>Choose a region, channels and acquisition settings. Apply deconvolution with either a selected signal-to-noise mode or manual settings.</p>
+      <p>Choose a region, channels and acquisition settings. Apply deconvolution to the routed images using a signal-to-noise mode or manual settings. The workflow writes OME-Zarr.</p>
       <dl class="step-ports">
         <div><dt>Inputs</dt><dd><span class="port image-port">Images</span></dd></div>
         <div><dt>Outputs</dt><dd><span class="port image-port">Images</span></dd></div>
@@ -172,10 +172,10 @@
         <h4>CI Pixel Classifier</h4>
         <div class="step-provider"><a href="extensions.html#pixel-classifier">CI Pixel Classifier</a></div>
       </div></header>
-      <p>Apply a saved project pixel classifier and create annotations or detections. In development builds, choose the parent region and native object options and optionally add shape and intensity measurements.</p>
+      <p>Apply a saved project pixel classifier and create annotations or detections. Choose the parent region and native object options and optionally add shape and intensity measurements.</p>
       <dl class="step-ports">
         <div><dt>Inputs</dt><dd><span class="port image-port">Images</span></dd></div>
-        <div><dt>Outputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements <span class="port-development">Development</span></span></dd></div>
+        <div><dt>Outputs</dt><dd><span class="port image-port">Images</span><span class="port object-port">Annotations &amp; detections</span><span class="port measure-port">Measurements</span></dd></div>
       </dl>
     </article><article class="panel step-card" id="step-segmentation" data-filter-item>
       <header class="step-header"><img class="icon" src="assets/icons/cells.svg" width="34" height="34" alt=""><div>
@@ -290,7 +290,7 @@
     <p>Extra Measurements uses Python with NumPy, SciPy and scikit-image. Standalone Full supplies these packages. For another installation, set <code>QUPATH_FULL_PYTHON</code> to the Python executable or put <code>python</code> on PATH. The distance-only option runs in QuPath.</p>
   </details>
   <details><summary>Segment cells and compare marker intensity</summary><p>Connect Project images to Image Quality Check and CI DL Segmentation. Write the needed channel measurements in segmentation or connect Measurements. Connect Measurements to CI Analysis to classify or summarize each cell's marker intensity, then route Results to Save Results. Confirm both the measurement name and the threshold before applying it across the project.</p></details>
-  <details id="pixel-classifier-objects"><summary>Create and measure objects from a pixel classifier</summary><p>With CI Workflow 0.1.12 or later and a development build of CI Pixel Classifier, choose <strong>Annotations</strong> or <strong>Detections</strong> and select the parent region. Enter minimum object and hole areas and choose whether to split disconnected regions, delete existing child objects, include ignored classes, or select the results. <strong>Current viewer selection</strong> uses the saved area objects selected in an open viewer for each input image. The other region choices work headlessly.</p><p>Enable <strong>Add shape and intensity measurements</strong> to measure the new objects and connect <strong>Measurements</strong> to CI Analysis. Leave <strong>Delete existing objects</strong> off to retain previous child objects. With <strong>Full image</strong>, that option replaces objects across the image.</p></details>
+  <details id="pixel-classifier-objects"><summary>Create and measure objects from a pixel classifier</summary><p>With CI Workflow 0.1.12 or later and CI Pixel Classifier 0.3.4 or later, choose <strong>Annotations</strong> or <strong>Detections</strong> and select the parent region. Enter minimum object and hole areas and choose whether to split disconnected regions, delete existing child objects, include ignored classes, or select the results. <strong>Current viewer selection</strong> uses the saved area objects selected in an open viewer for each input image. The other region choices work headlessly.</p><p>Enable <strong>Add shape and intensity measurements</strong> to measure the new objects and connect <strong>Measurements</strong> to CI Analysis. Leave <strong>Delete existing objects</strong> off to retain previous child objects. With <strong>Full image</strong>, that option replaces objects across the image.</p></details>
   <details id="cell-expansion"><summary>Choose a cell expansion method and size limit</summary>
     <p>In <a href="extensions.html#dl-segmentation">CI DL Segmentation 0.4.13</a>, enter a positive expansion distance in micrometers. Check the X and Y calibration first. The same controls apply to Cellpose 3, Cellpose-SAM, StarDist, StarDist-QP and InstanSeg in Nuclei mode. The <a href="measurements.html#automatic">intensity method</a> is a separate choice.</p>
     <p><strong>Advanced settings → Cell expansion method</strong> defaults to <strong>Automatic</strong>, including in older workflows. QuPath handles images up to 2048 × 2048 pixels. Python takes over when either full-resolution axis exceeds 2048 pixels, even for a small annotation or a downsampled prediction. The log shows the choice for each image.</p>
