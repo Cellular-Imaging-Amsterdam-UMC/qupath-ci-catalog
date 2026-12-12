@@ -98,7 +98,7 @@
     "icon": "cells",
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Choose an engine, local model and channels. Create nuclei, cells or spot detections and optionally record measurements for analysis."
+    "description": "Create nuclei, cells or spots with an engine, local model and channels. When expanding nuclei, Automatic uses Python above 2048 pixels on either original axis and QuPath otherwise. Optionally add shape and intensity measurements."
   },
   {
     "kind": "OBJECT_CLASSIFIER",

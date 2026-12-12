@@ -163,23 +163,27 @@
     {
       "slug": "dl-segmentation",
       "name": "CI Deep Learning Segmentation",
-      "tag": "v0.4.11",
+      "tag": "v0.4.12",
       "stage": "objects",
       "icon": "cells",
       "summary": "Detect nuclei, cells or spots using pretrained and custom models.",
       "menu": "Extensions → CI Deep Learning Segmentation → Prediction or Training",
       "steps": [
         "Open an image and select area annotations or TMA cores. In Prediction, choose the engine, model, input channels and downsample. In a workflow, use saved area annotation planes or process all Z and T planes of the full image.",
-        "When expanding nuclei into cells, set the distance in micrometers and use Maximum cell size (× nucleus) under Advanced settings to change the relative cap. The default is 3× the linear dimensions of the nucleus.",
+        "Set a positive expansion distance in micrometers to create QuPath cells with nuclei. Automatic uses Python if either original image dimension exceeds 2048 pixels and QuPath otherwise. Advanced settings lets you fix the method and adjust Maximum cell size (× nucleus), which defaults to 3×.",
         "Use Model Manager to organize project, personal and shared models and save channel and model settings as presets. Use Compare models to review A/B overlays on the same field.",
         "Keep training and validation rectangles separate. Use the chevron in the Training header to keep the toolbar, counters, run status and Stop visible while making more room in the viewer."
       ],
       "needs": [
-        "Development builds load Spotiflow from extracted local model folders and use models/spotiflow in Standalone Full.",
+        "Spotiflow reads extracted local models from models/spotiflow in Standalone Full.",
         "Python engines require the selected backend and local checkpoints. Set the executable in Advanced settings. StarDist-QP requires the official QuPath StarDist extension and a compatible local model.",
-        "Choose CPU or CUDA as supported by the selected backend. Development builds show descriptive pretrained model names in Presets and Model Manager, including Cellpose 3 generalist and specialist checkpoints, SAM v2 and DINO."
+        "Python cell expansion requires NumPy and SciPy, including with StarDist-QP. Standalone Full includes both. For inference, choose CPU or CUDA as supported by the model. Presets and Model Manager show descriptive names for the Cellpose 3 models, SAM v2 and DINO."
       ],
       "links": [
+        [
+          "Choose a cell expansion method",
+          "workflow.html#cell-expansion"
+        ],
         [
           "Read the training guide",
           "training.html#dl"
