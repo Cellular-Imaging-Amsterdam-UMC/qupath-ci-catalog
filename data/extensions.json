@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.17",
+      "tag": "v0.1.18",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Build a repeatable image analysis workflow from connected QuPath steps.",
@@ -109,7 +109,7 @@
     {
       "slug": "denoise",
       "name": "CI Denoise",
-      "tag": "v0.4.2",
+      "tag": "v0.4.3",
       "stage": "prepare",
       "icon": "waves",
       "summary": "Reduce noise with Noise2Noise-FMD or restore selected data with FluoResFM.",
@@ -141,7 +141,7 @@
         "Use batch processing for project images or connect CI Deconvolve to an Images port in CI Workflow. The step writes OME-Zarr and passes on the derived images."
       ],
       "needs": [
-        "Use Python 3.12 with PyTorch, ci-deconvolve 3.1.1 from the GitHub Python CLI release, tifffile and zarr. The bundled header inspector uses this environment. Choose the CPU or CUDA build that matches the workstation."
+        "Use Python 3.12 with PyTorch, ci-deconvolve 3.1.2 from the GitHub Python CLI release, tifffile and zarr. The bundled header inspector uses this environment. Choose the CPU or CUDA build that matches the workstation."
       ],
       "links": [["Review metadata", "workflow.html#deconvolution-metadata"]]
     },

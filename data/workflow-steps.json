@@ -51,7 +51,7 @@
     "icon": "image",
     "inputs": ["IMAGES","OBJECTS"],
     "outputs": ["IMAGES"],
-    "description": "Select or reorder channels, make a Z projection, or crop to annotation bounds. Writes a derived OME-Zarr image."
+    "description": "Select or reorder channels, project Z or crop to annotations. Wavelengths and pinhole values follow the selected channels in the new OME-Zarr image."
   },
   {
     "kind": "UNMIX",
@@ -60,7 +60,7 @@
     "icon": "channels",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
-    "description": "Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. Use single-label controls to check the correction."
+    "description": "Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. The workflow retains available optical fields in OME-Zarr. Check the correction with single-label controls."
   },
   {
     "kind": "DENOISE",
@@ -177,7 +177,7 @@
     "icon": "report",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": [],
-    "description": "Export selected images as OME-Zarr, annotations or detections as label images, and measurements as CSV files."
+    "description": "Export intensity images with available OME acquisition metadata, annotations or detections as separate label masks, and measurements as CSV files."
   },
   {
     "kind": "SAVE_RESULTS",
