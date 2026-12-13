@@ -270,6 +270,9 @@ def file_content(name):
                                   f'<div class="catalog-screen">{catalog_screen}</div>' +
                                   '<section class="panel prose" id="python">')
     if name == "workflow":
+        content = content.replace("{{METADATA_PAIR}}", screenshots(
+            ("metadata-image.png", "Single image with recorded channel wavelengths and missing optical settings."),
+            ("metadata-batch.png", "Two workflow inputs with different XY spacing. Expand a row to compare the values.")))
         content = content.replace("{{WORKFLOW_STEP_GROUPS}}", workflow_step_groups())
         content = content.replace("{{IMAGE_GROUPS_PAIR}}", screenshots(
             ("image-groups.png", "Assigning three example conditions to images in CI Workflow."),

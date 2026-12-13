@@ -78,7 +78,7 @@
     "icon": "lens",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
-    "description": "Choose a region, channels and acquisition settings. Apply deconvolution to the routed images using a signal-to-noise mode or manual settings. The workflow writes OME-Zarr."
+    "description": "Compare microscope and channel metadata across input images. Choose a policy and check the values used. The step validates all inputs, deconvolves whole images and writes OME-Zarr and a metadata report."
   },
   {
     "kind": "PIXELS",

@@ -15,7 +15,7 @@
 <section class="workflow-reference" id="step-reference" aria-labelledby="step-reference-title">
   <div class="section-heading"><h2 id="step-reference-title">Step reference</h2></div>
   <p>Match the port types when connecting steps. Each step’s extension link opens its setup and usage guide.</p>
-  <p>Install CI Deconvolve 0.4.6 for the deconvolution step and CI Pixel Classifier 0.3.4 for its Measurements output. Both releases are included in <a href="install.html#standalone">Standalone Full for QuPath 0.7.1</a>.</p>
+  <p>Use CI Deconvolve 0.4.7 and CI Workflow 0.1.16 for the <a href="#deconvolution-metadata">metadata preview</a>. CI Pixel Classifier 0.3.4 supplies the Measurements output. These versions are included in the current <a href="install.html#standalone">Standalone Full checkout for QuPath 0.7.1</a>.</p>
   <div class="guide-tools">
     <nav class="jump" aria-label="Workflow step groups"><a href="#built-in">Built-in steps</a><a href="#extension-steps">Extension steps</a><a href="#examples">Examples</a></nav>
     <label class="search" hidden>Filter workflow steps<input type="search" placeholder="Step, extension or port type" autocomplete="off"></label>
@@ -24,6 +24,18 @@
   {{WORKFLOW_STEP_GROUPS}}
 </section>
 {{WORKFLOW_SCREENSHOTS}}
+<section class="panel prose" id="deconvolution-metadata">
+  <h2>Check microscope metadata before deconvolution</h2>
+  <p>Open <strong>CI Deconvolve → Run deconvolution</strong> or the workflow step’s Settings. The inspector reads the input headers in the background. Use <strong>Check metadata</strong> to refresh. In the workflow, select <strong>All input images</strong> to see coverage and expand mixed values, or choose an image to review its individual channels.</p>
+  {{METADATA_PAIR}}
+  <p><strong>File</strong> shows the recorded value. Hover over the row to see its source and the QuPath calibration. <strong>Setting</strong> holds your editable value. <strong>Used · source</strong> shows what reaches the calculation. Green indicates file or QuPath metadata, amber a fallback or mixed values, blue a manual choice and red invalid input. N/A means the field is inactive, such as a widefield pinhole.</p>
+  <ol>
+    <li><strong>Automatic</strong> uses available metadata first. Select <strong>Prefer QuPath</strong> for an intentionally corrected calibration. Check the warnings if the file and QuPath disagree. The PSF uses one XY value, so it uses X on both axes. Resample images with unequal spacing before quantitative use.</li>
+    <li><strong>Require complete metadata</strong> stops before deconvolution if a required value would need a fallback. Check missing optics with the acquisition facility. A fallback is a candidate setting, not a measured property of the instrument.</li>
+    <li><strong>Manual overrides</strong> applies checked settings. For wavelengths in nm and pinhole in Airy units, enter a single value or a comma-separated list in channel order. For example, enter 461,530 and select only channel 2 under Emission to keep the first channel’s recorded wavelength. Check the channel order across images.</li>
+  </ol>
+  <p>Presets and workflow JSON store your choices. A block can display <strong>Metadata pending</strong> when the upstream images are still being prepared. The workflow rechecks all actual inputs before processing. Inspect <code>metadata-report.json</code> in the step folder or <code>*.metadata-report.json</code> beside each output. Values are passed explicitly to Python, so the report is the record of which values originally came from the file.</p>
+</section>
 <section class="panel prose" id="image-groups">
   <h2>Compare image groups</h2>
   <ol class="instructions">
