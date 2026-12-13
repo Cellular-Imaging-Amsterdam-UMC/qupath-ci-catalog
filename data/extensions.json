@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.16",
+      "tag": "v0.1.17",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Build a repeatable image analysis workflow from connected QuPath steps.",
@@ -109,14 +109,15 @@
     {
       "slug": "denoise",
       "name": "CI Denoise",
-      "tag": "v0.4.1",
+      "tag": "v0.4.2",
       "stage": "prepare",
       "icon": "waves",
       "summary": "Reduce noise with Noise2Noise-FMD or restore selected data with FluoResFM.",
       "menu": "Extensions → CI Denoise → Run Denoising",
       "steps": [
         "Choose the full image, areas or an annotation class. Select channels and set denoising strength. Start with 100% and compare the result with the original.",
-        "Choose OME-Zarr or OME-TIFF for stand-alone output. Enable max-Z projection if the downstream analysis needs a projection."
+        "Choose OME-Zarr or OME-TIFF for stand-alone output. Enable max-Z projection if the downstream analysis needs a projection.",
+        "New OME-Zarr exports retain available microscope and channel metadata in OME/METADATA.ome.xml. Review it in CI Deconvolve."
       ],
       "needs": [
         "Noise2Noise-FMD includes its weights and can run on CPU. Select Auto, CPU or CUDA in Advanced settings as appropriate.",
@@ -127,14 +128,14 @@
     {
       "slug": "deconvolve",
       "name": "CI Deconvolve",
-      "tag": "v0.4.8",
+      "tag": "v0.4.9",
       "stage": "prepare",
       "icon": "lens",
       "summary": "Deconvolve fluorescence images using the CI Deconvolve Python backend.",
       "menu": "Extensions → CI Deconvolve → Run deconvolution…",
       "steps": [
         "Set the Python executable under Edit → Preferences → CI Deconvolve. Run Validate Python environment before processing.",
-        "Check file and QuPath calibration, instrument values and wavelengths per channel. Choose Automatic, Require complete metadata or Manual overrides. Review the independent X and Y pixel sizes before running. The output keeps the image name with the _decon suffix.",
+        "Review source metadata before running any upstream workflow steps. Choose Automatic or Manual overrides. Workflows use recorded fallback settings for missing metadata. Strict validation is available for individual standalone runs.",
         "Select the whole image, selected annotations or an annotation class. Confirm channels and acquisition metadata, then choose the signal-to-noise mode and output format.",
         "Open the derived image in QuPath and compare the result with the source at the same display range.",
         "Use batch processing for project images or connect CI Deconvolve to an Images port in CI Workflow. The step writes OME-Zarr and passes on the derived images."

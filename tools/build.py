@@ -271,8 +271,8 @@ def file_content(name):
                                   '<section class="panel prose" id="python">')
     if name == "workflow":
         content = content.replace("{{METADATA_PAIR}}", screenshots(
-            ("metadata-image.png", "Single image with recorded channel wavelengths and missing optical settings."),
-            ("metadata-batch.png", "Two workflow inputs with different XY spacing. Expand a row to compare the values.")))
+            ("metadata-source.png", "Source preview for one selected image before CI Denoise. Both channels have recorded wavelengths and pinhole sizes."),
+            ("metadata-sources.png", "Two workflow source images with different XY spacing. Expand a row to compare the values.")))
         content = content.replace("{{WORKFLOW_STEP_GROUPS}}", workflow_step_groups())
         content = content.replace("{{IMAGE_GROUPS_PAIR}}", screenshots(
             ("image-groups.png", "Assigning three example conditions to images in CI Workflow."),

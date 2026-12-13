@@ -10,8 +10,8 @@
       "starred": true,
       "releases": [
         {
-          "name": "v0.1.16",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.16/qupath-ci-workflow-0.1.16.jar",
+          "name": "v0.1.17",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.17/qupath-ci-workflow-0.1.17.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -58,8 +58,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.4.1",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise/releases/download/v0.4.1/qupath-ci-denoise-0.4.1.jar",
+          "name": "v0.4.2",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise/releases/download/v0.4.2/qupath-ci-denoise-0.4.2.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -74,8 +74,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.4.8",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve/releases/download/v0.4.8/qupath-ci-deconvolve-0.4.8.jar",
+          "name": "v0.4.9",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve/releases/download/v0.4.9/qupath-ci-deconvolve-0.4.9.jar",
           "version_range": {
             "min": "v0.7.0"
           }
