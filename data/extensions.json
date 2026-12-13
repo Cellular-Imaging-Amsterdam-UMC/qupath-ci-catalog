@@ -127,20 +127,20 @@
     {
       "slug": "deconvolve",
       "name": "CI Deconvolve",
-      "tag": "v0.4.7",
+      "tag": "v0.4.8",
       "stage": "prepare",
       "icon": "lens",
       "summary": "Deconvolve fluorescence images using the CI Deconvolve Python backend.",
       "menu": "Extensions → CI Deconvolve → Run deconvolution…",
       "steps": [
         "Set the Python executable under Edit → Preferences → CI Deconvolve. Run Validate Python environment before processing.",
-        "Check file and QuPath calibration, instrument values and wavelengths per channel. Choose Automatic, Require complete metadata or Manual overrides. Review the values used before running.",
+        "Check file and QuPath calibration, instrument values and wavelengths per channel. Choose Automatic, Require complete metadata or Manual overrides. Review the independent X and Y pixel sizes before running. The output keeps the image name with the _decon suffix.",
         "Select the whole image, selected annotations or an annotation class. Confirm channels and acquisition metadata, then choose the signal-to-noise mode and output format.",
         "Open the derived image in QuPath and compare the result with the source at the same display range.",
         "Use batch processing for project images or connect CI Deconvolve to an Images port in CI Workflow. The step writes OME-Zarr and passes on the derived images."
       ],
       "needs": [
-        "Use Python 3.12 with PyTorch, ci-deconvolve 3.1.0, tifffile and zarr. The bundled header inspector uses this environment. Choose the CPU or CUDA build that matches the workstation."
+        "Use Python 3.12 with PyTorch, ci-deconvolve 3.1.1 from the GitHub Python CLI release, tifffile and zarr. The bundled header inspector uses this environment. Choose the CPU or CUDA build that matches the workstation."
       ],
       "links": [["Review metadata", "workflow.html#deconvolution-metadata"]]
     },
