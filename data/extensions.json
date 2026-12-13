@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.18",
+      "tag": "v0.1.19",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Build a repeatable image analysis workflow from connected QuPath steps.",
@@ -57,19 +57,24 @@
         "Install the extensions that supply the steps you use. Built-in steps are included with CI Workflow.",
         "CI Workflow applies saved classifiers and models. Train them in their own workspaces.",
         "Install CI Analysis 0.5.9 or later for image group comparisons in Interactive Analysis.",
+        "Install ngff-zarr 0.38.0 in the QUPATH_FULL_PYTHON environment or the default python on PATH to finalize compact image and label stores.",
         "Extra Measurements uses NumPy, SciPy and scikit-image in the Standalone Full Python environment. For a separate install, set QUPATH_FULL_PYTHON or put python on PATH. The distance-only option runs in QuPath."
       ],
       "links": [
         [
           "Open the workflow guide",
           "workflow.html"
+        ],
+        [
+          "Compact OME-Zarr storage",
+          "workflow.html#compact-storage"
         ]
       ]
     },
     {
       "slug": "hcs-ome-zarr",
       "name": "CI HCS",
-      "tag": "v0.1.16",
+      "tag": "v0.1.17",
       "stage": "inspect",
       "icon": "plate",
       "summary": "Browse high-content screening plates, select wells and check plate quality.",
@@ -87,7 +92,12 @@
         "Use OME-Zarr 0.4 with Zarr v2 or the original Pico index and its companion image files. Use CI OMERO and an active connection for OMERO plates.",
         "The local label import can combine cell, nucleus and cytoplasm masks into QuPath cells when their grids align."
       ],
-      "links": []
+      "links": [
+        [
+          "Compact OME-Zarr storage",
+          "workflow.html#compact-storage"
+        ]
+      ]
     },
     {
       "slug": "tools",
@@ -109,7 +119,7 @@
     {
       "slug": "denoise",
       "name": "CI Denoise",
-      "tag": "v0.4.3",
+      "tag": "v0.4.4",
       "stage": "prepare",
       "icon": "waves",
       "summary": "Reduce noise with Noise2Noise-FMD or restore selected data with FluoResFM.",
@@ -123,12 +133,17 @@
         "Noise2Noise-FMD includes its weights and can run on CPU. Select Auto, CPU or CUDA in Advanced settings as appropriate.",
         "FluoResFM requires CUDA PyTorch, Transformers and its checkpoint, BiomedCLIP text weights and tokenizer. Use the repository’s fetch helper and select the weights directory."
       ],
-      "links": []
+      "links": [
+        [
+          "Compact OME-Zarr storage",
+          "workflow.html#compact-storage"
+        ]
+      ]
     },
     {
       "slug": "deconvolve",
       "name": "CI Deconvolve",
-      "tag": "v0.4.9",
+      "tag": "v0.4.10",
       "stage": "prepare",
       "icon": "lens",
       "summary": "Deconvolve fluorescence images using the CI Deconvolve Python backend.",
@@ -141,14 +156,23 @@
         "Use batch processing for project images or connect CI Deconvolve to an Images port in CI Workflow. The step writes OME-Zarr and passes on the derived images."
       ],
       "needs": [
-        "Use Python 3.12 with PyTorch, ci-deconvolve 3.1.2 from the GitHub Python CLI release, tifffile and zarr. The bundled header inspector uses this environment. Choose the CPU or CUDA build that matches the workstation."
+        "Use Python 3.12 with PyTorch, ci-deconvolve 3.1.3 from the GitHub Python CLI release, tifffile and zarr. The bundled header inspector uses this environment. Choose the CPU or CUDA build that matches the workstation."
       ],
-      "links": [["Review metadata", "workflow.html#deconvolution-metadata"]]
+      "links": [
+        [
+          "Review metadata",
+          "workflow.html#deconvolution-metadata"
+        ],
+        [
+          "Compact OME-Zarr storage",
+          "workflow.html#compact-storage"
+        ]
+      ]
     },
     {
       "slug": "spectral-unmixing",
       "name": "CI Spectral Unmixing",
-      "tag": "v0.1.2",
+      "tag": "v0.1.3",
       "stage": "prepare",
       "icon": "channels",
       "summary": "Correct channel bleed-through in multichannel fluorescence data.",
@@ -161,7 +185,12 @@
       "needs": [
         "Requires multichannel fluorescence input. The Java extension uses the Bio-Formats writer for stand-alone image output."
       ],
-      "links": []
+      "links": [
+        [
+          "Compact OME-Zarr storage",
+          "workflow.html#compact-storage"
+        ]
+      ]
     },
     {
       "slug": "dl-segmentation",
@@ -247,7 +276,7 @@
     {
       "slug": "analysis",
       "name": "CI Analysis",
-      "tag": "v0.5.9",
+      "tag": "v0.5.10",
       "stage": "results",
       "icon": "analysis",
       "summary": "Plot measurements in Interactive Analysis or run Python, R and QuPath Groovy scripts.",
@@ -270,6 +299,10 @@
         [
           "Interactive Analysis workflow step",
           "workflow.html#step-interactive-analysis"
+        ],
+        [
+          "Compact OME-Zarr storage",
+          "workflow.html#compact-storage"
         ]
       ]
     },

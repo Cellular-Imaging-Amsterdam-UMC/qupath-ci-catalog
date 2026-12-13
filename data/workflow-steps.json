@@ -15,7 +15,7 @@
     "icon": "plate",
     "inputs": [],
     "outputs": ["IMAGES","OBJECTS"],
-    "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. For compatible masks, import segmentation labels as QuPath objects."
+    "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. Read packed fields on demand. For compatible masks, import segmentation labels as QuPath objects."
   },
   {
     "kind": "CALIBRATION",
@@ -51,7 +51,7 @@
     "icon": "image",
     "inputs": ["IMAGES","OBJECTS"],
     "outputs": ["IMAGES"],
-    "description": "Select or reorder channels, project Z or crop to annotations. Wavelengths and pinhole values follow the selected channels in the new OME-Zarr image."
+    "description": "Select or reorder channels, project Z or crop to annotations. Wavelengths and pinhole values follow the selected channels in the new compact OME-Zarr image."
   },
   {
     "kind": "UNMIX",
@@ -60,7 +60,7 @@
     "icon": "channels",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
-    "description": "Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. The workflow retains available optical fields in OME-Zarr. Check the correction with single-label controls."
+    "description": "Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. The workflow groups channel and Z chunks and retains available optical fields. Check the correction with single-label controls."
   },
   {
     "kind": "DENOISE",
@@ -69,7 +69,7 @@
     "icon": "waves",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
-    "description": "Choose channels, a denoising model and strength. The OME-Zarr writer retains available optical parameters and channel metadata for downstream use."
+    "description": "Choose channels, a model and strength. Small fields use one resolution and retain available optical metadata. Workflow storage chunks are independent of inference tiles."
   },
   {
     "kind": "DECONVOLVE",
@@ -177,7 +177,7 @@
     "icon": "report",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": [],
-    "description": "Export intensity images with available OME acquisition metadata, annotations or detections as separate label masks, and measurements as CSV files."
+    "description": "Write OME-Zarr intensity images, full-resolution instance labels and CSV measurements. The compact layout groups channels and Z within each time point."
   },
   {
     "kind": "SAVE_RESULTS",
