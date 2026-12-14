@@ -4,14 +4,14 @@
   "extensions": [
     {
       "name": "CI Workflow",
-      "description": "Build a repeatable image analysis workflow from connected QuPath steps.",
+      "description": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
       "author": "Cellular Imaging Amsterdam UMC",
       "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow",
       "starred": true,
       "releases": [
         {
-          "name": "v0.1.21",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.21/qupath-ci-workflow-0.1.21.jar",
+          "name": "v0.1.22",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.22/qupath-ci-workflow-0.1.22.jar",
           "version_range": {
             "min": "v0.7.0"
           }

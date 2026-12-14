@@ -26,7 +26,7 @@ PAGES = [("index.html", "Overview"), ("install.html", "Install"), ("extensions.h
 e = html.escape
 
 SCREENS = {
-    "workflow": ("workflow.png", "CI Workflow at 100% with color-coded steps, Measurements and Extra Measurements."),
+    "workflow": ("workflow.png", "CI Workflow with live previews of a synthetic image and its selected red channel."),
     "hcs-ome-zarr": ("plate-map.png", "The HCS Plate editor showing the plate map and well-selection tools."),
     "tools": ("calibration.png", "CI Tools calibration settings for a workflow."),
     "denoise": ("denoise.png", "CI Denoise settings showing the method and output controls."),

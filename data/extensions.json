@@ -40,12 +40,13 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.21",
+      "tag": "v0.1.22",
       "stage": "plan",
       "icon": "workflow",
-      "summary": "Build a repeatable image analysis workflow from connected QuPath steps.",
+      "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
       "menu": "Extensions → CI Workflow → Open Workflow…",
       "steps": [
+        "Open CI Workflow on the toolbar. Find the workflow name beside the title. Ctrl-click processing steps to group them and use Insert to reuse a saved group.",
         "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
         "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",
         "Open Settings on each step. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
