@@ -162,7 +162,7 @@ def extension_card(item):
     slug = item["slug"]
     preview = figure(*SCREENS[slug]) if slug in SCREENS else ""
     extras = " · ".join(f'<a href="{e(url)}">{e(label)}</a>' for label, url in item["links"])
-    actions = f'<a href="{release(item)}">Release {item["tag"]}</a> · <a href="{repo(item)}">Source repository</a>'
+    actions = f'<a href="{release(item)}">Release {item["tag"]}</a> · <a href="{repo(item)}">Source repository</a> · <a href="{repo(item)}/blob/main/LICENSE">License</a>'
     if extras:
         actions += f' · {extras}'
     step_links = ", ".join(
@@ -186,7 +186,10 @@ def extensions():
         cards = "".join(extension_card(item) for item in EXTENSIONS if item["stage"] == key)
         sections.append(f'<section class="guide-section" id="{key}" data-filter-section><div class="section-heading"><h2>{e(title)}</h2><p>{e(tip)}</p></div>{cards}</section>')
     jumps = "".join(f'<a href="#{key}">{e(title)}</a>' for key, title, _ in DATA['stages'])
-    return f'''<div class="guide-tools"><nav class="jump" aria-label="Extension groups">{jumps}</nav>
+    return f'''<section class="panel prose" id="menu-help"><h2>Help and checks</h2>
+      <p>Use the green grid on the QuPath toolbar to open CI Extensions. Each CI menu includes <strong>Open example Groovy script</strong> and <strong>Open documentation</strong>. Review the example in the script editor before running it.</p>
+      <p>Use <strong>Validate Python environment</strong> for Python integrations and choose an engine in CI Deep Learning Segmentation. Model checks cover installed files or project classifiers. Run a small prediction to check image compatibility. CI MCP Server checks the optional Python adapter.</p></section>
+      <div class="guide-tools"><nav class="jump" aria-label="Extension groups">{jumps}</nav>
       <label class="search" hidden>Filter extensions<input type="search" placeholder="Name, tool or model" autocomplete="off"></label>
       <p class="filter-empty" hidden role="status">No extensions match that search.</p></div>{''.join(sections)}'''
 
@@ -213,6 +216,7 @@ def workflow_step(step):
         {f'<div class="step-provider">{provider}{development}</div>' if provider or development else ""}
       </div></header>
       <p>{e(step["description"])}</p>
+      <p class="step-note"><strong>Using this step</strong> · {e(step["usage"])}</p>
       <dl class="step-ports">
         <div><dt>Inputs</dt><dd>{ports(step["inputs"])}</dd></div>
         <div><dt>Outputs</dt><dd>{ports(step["outputs"], step.get("development_outputs", []))}</dd></div>

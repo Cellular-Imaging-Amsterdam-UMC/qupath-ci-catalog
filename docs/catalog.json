@@ -10,8 +10,8 @@
       "starred": true,
       "releases": [
         {
-          "name": "v0.1.20",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.20/qupath-ci-workflow-0.1.20.jar",
+          "name": "v0.1.21",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.21/qupath-ci-workflow-0.1.21.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -26,8 +26,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.1.17",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-hcs-ome-zarr/releases/download/v0.1.17/qupath-ci-hcs-ome-zarr-0.1.17.jar",
+          "name": "v0.1.18",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-hcs-ome-zarr/releases/download/v0.1.18/qupath-ci-hcs-ome-zarr-0.1.18.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -42,8 +42,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.4.1",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-tools/releases/download/v0.4.1/qupath-ci-tools-0.4.1.jar",
+          "name": "v0.4.2",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-tools/releases/download/v0.4.2/qupath-ci-tools-0.4.2.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -58,8 +58,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.4.4",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise/releases/download/v0.4.4/qupath-ci-denoise-0.4.4.jar",
+          "name": "v0.4.5",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-denoise/releases/download/v0.4.5/qupath-ci-denoise-0.4.5.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -74,8 +74,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.4.10",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve/releases/download/v0.4.10/qupath-ci-deconvolve-0.4.10.jar",
+          "name": "v0.4.11",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-deconvolve/releases/download/v0.4.11/qupath-ci-deconvolve-0.4.11.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -90,8 +90,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.1.3",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-spectral-unmixing/releases/download/v0.1.3/qupath-ci-spectral-unmixing-0.1.3.jar",
+          "name": "v0.1.4",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-spectral-unmixing/releases/download/v0.1.4/qupath-ci-spectral-unmixing-0.1.4.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -106,8 +106,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.4.13",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation/releases/download/v0.4.13/qupath-ci-dl-segmentation-0.4.13.jar",
+          "name": "v0.4.14",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-dl-segmentation/releases/download/v0.4.14/qupath-ci-dl-segmentation-0.4.14.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -122,8 +122,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.3.4",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-pixel-classifier/releases/download/v0.3.4/qupath-ci-pixel-classifier-0.3.4.jar",
+          "name": "v0.3.5",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-pixel-classifier/releases/download/v0.3.5/qupath-ci-pixel-classifier-0.3.5.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -138,8 +138,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.1.0",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-object-classifier/releases/download/v0.1.0/qupath-ci-object-classifier-0.1.0.jar",
+          "name": "v0.1.1",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-object-classifier/releases/download/v0.1.1/qupath-ci-object-classifier-0.1.1.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -154,8 +154,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.5.10",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/download/v0.5.10/qupath-ci-analysis-0.5.10.jar",
+          "name": "v0.5.11",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/download/v0.5.11/qupath-ci-analysis-0.5.11.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -170,8 +170,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.1.0",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence/releases/download/v0.1.0/qupath-ci-confluence-0.1.0.jar",
+          "name": "v0.1.1",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-confluence/releases/download/v0.1.1/qupath-ci-confluence-0.1.1.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -186,8 +186,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.1.3",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero/releases/download/v0.1.3/qupath-ci-omero-0.1.3.jar",
+          "name": "v0.1.4",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-omero/releases/download/v0.1.4/qupath-ci-omero-0.1.4.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -202,8 +202,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.1.2",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-mcp-server/releases/download/v0.1.2/qupath-ci-mcp-server-0.1.2.jar",
+          "name": "v0.1.3",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-mcp-server/releases/download/v0.1.3/qupath-ci-mcp-server-0.1.3.jar",
           "version_range": {
             "min": "v0.7.0"
           }

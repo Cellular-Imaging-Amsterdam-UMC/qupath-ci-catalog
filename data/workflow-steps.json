@@ -6,7 +6,8 @@
     "icon": "image",
     "inputs": [],
     "outputs": ["IMAGES"],
-    "description": "Choose project images and assign optional groups such as Control or Treatment. Each group is stored with its project image and passed to derived images and measurement tables. You can clear existing objects at the start of a run."
+    "description": "Choose project images and assign optional groups such as Control or Treatment. Each group is stored with its project image and passed to derived images and measurement tables. You can clear existing objects at the start of a run.",
+    "usage": "Move the images to Selected. Group them before saving. Leave both delete options off to keep existing objects."
   },
   {
     "kind": "HCS_PLATE",
@@ -15,7 +16,8 @@
     "icon": "plate",
     "inputs": [],
     "outputs": ["IMAGES","OBJECTS"],
-    "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects."
+    "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects.",
+    "usage": "Check the plate map and the field count. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step."
   },
   {
     "kind": "CALIBRATION",
@@ -24,7 +26,8 @@
     "icon": "ruler",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
-    "description": "Set XY pixel size in µm and optionally Z spacing and time interval before size- or distance-based analysis."
+    "description": "Set XY pixel size in µm and optionally Z spacing and time interval before size- or distance-based analysis.",
+    "usage": "Enter the actual X and Y pixel sizes from acquisition. Check units before using cell expansion or reporting areas."
   },
   {
     "kind": "IMAGE_CHECK",
@@ -33,7 +36,8 @@
     "icon": "lens",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
-    "description": "Check calibration, required channel names and sampled saturation. A failed check can continue, skip the image or stop the run."
+    "description": "Check calibration, required channel names and sampled saturation. A failed check can continue, skip the image or stop the run.",
+    "usage": "Pick the required channels and decide how to handle a failed image. Try the skip policy on a small batch first."
   },
   {
     "kind": "HCS_PLATE_QUALITY",
@@ -42,7 +46,8 @@
     "icon": "lens",
     "inputs": ["IMAGES","OBJECTS"],
     "outputs": ["IMAGES"],
-    "description": "Review time points, coverage and optional cell counts by well. Open Results for heatmaps and skipped-field details."
+    "description": "Review time points, coverage and optional cell counts by well. Open Results for heatmaps and skipped-field details.",
+    "usage": "Connect the HCS source and inspect Results for missing coverage before processing an entire plate."
   },
   {
     "kind": "IMAGE_PREPARATION",
@@ -51,7 +56,8 @@
     "icon": "image",
     "inputs": ["IMAGES","OBJECTS"],
     "outputs": ["IMAGES"],
-    "description": "Select or reorder channels, project Z or crop to annotations. Wavelengths and pinhole values follow the selected channels in the new compact OME-Zarr image."
+    "description": "Select or reorder channels, project Z or crop to annotations. Wavelengths and pinhole values follow the selected channels in the new compact OME-Zarr image.",
+    "usage": "Choose the retained channels in output order. Confirm that downstream steps use their new names and check crop coordinates before reusing annotations."
   },
   {
     "kind": "UNMIX",
@@ -60,7 +66,8 @@
     "icon": "channels",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
-    "description": "Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. The workflow groups channel and Z chunks and retains available optical fields. Check the correction with single-label controls."
+    "description": "Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. The workflow groups channel and Z chunks and retains available optical fields. Check the correction with single-label controls.",
+    "usage": "Use single-stain controls to check the matrix. Inspect the corrected channels for residual signal before segmenting."
   },
   {
     "kind": "DENOISE",
@@ -69,7 +76,8 @@
     "icon": "waves",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
-    "description": "Choose channels, a model and strength. Small standalone images use one resolution. HCS fields use up to four. Both retain available optical metadata. Workflow storage chunks are independent of inference tiles."
+    "description": "Choose channels, a model and strength. Small standalone images use one resolution. HCS fields use up to four. Both retain available optical metadata. Workflow storage chunks are independent of inference tiles.",
+    "usage": "Start with a representative field. Compare the output against the input in CI Tools before applying the same strength to the full batch."
   },
   {
     "kind": "DECONVOLVE",
@@ -78,7 +86,8 @@
     "icon": "lens",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
-    "description": "Preview source metadata in Settings, including before denoising. Review independent X and Y spacing for PSF calculation. At run time missing metadata uses fallback settings and the step writes OME-Zarr and a metadata report."
+    "description": "Preview source metadata in Settings, including before denoising. Review independent X and Y spacing for PSF calculation. At run time missing metadata uses fallback settings and the step writes OME-Zarr and a metadata report.",
+    "usage": "Review X and Y calibration and the wavelength for each channel. Override a value only when acquisition settings justify it."
   },
   {
     "kind": "PIXELS",
@@ -87,7 +96,8 @@
     "icon": "pixels",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
-    "description": "Apply a saved project pixel classifier and create annotations or detections. Choose the parent region and native object options and optionally add shape and intensity measurements."
+    "description": "Apply a saved project pixel classifier and create annotations or detections. Choose the parent region and native object options and optionally add shape and intensity measurements.",
+    "usage": "Choose a project model and select Annotations or Detections. Check the area units and the effect of Split objects on touching regions."
   },
   {
     "kind": "SEGMENTATION",
@@ -96,7 +106,8 @@
     "icon": "cells",
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Create nuclei, cells or spots. Automatic expansion uses Python above 2048 pixels on either image axis. Automatic intensity measurements use NumPy for eligible full-resolution batches of 1,024 or more 8-bit cells. Shape features use QuPath."
+    "description": "Create nuclei, cells or spots. Automatic expansion uses Python above 2048 pixels on either image axis. Automatic intensity measurements use NumPy for eligible full-resolution batches of 1,024 or more 8-bit cells. Shape features use QuPath.",
+    "usage": "Check the model and channel order on a small field. Connect the original image branch separately when an analysis needs both images and segmentation measurements."
   },
   {
     "kind": "OBJECT_CLASSIFIER",
@@ -105,7 +116,8 @@
     "icon": "objects",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Apply a saved native QuPath object classifier. Check which measurements it requires and decide whether to reset existing classes."
+    "description": "Apply a saved native QuPath object classifier. Check which measurements it requires and decide whether to reset existing classes.",
+    "usage": "Verify that the target objects already have the features used in training. Inspect their class assignments after running."
   },
   {
     "kind": "FILTER_OBJECTS",
@@ -114,7 +126,8 @@
     "icon": "objects",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Select objects by class, measurement, area or location. Label or remove the matching objects."
+    "description": "Select objects by class, measurement, area or location. Label or remove the matching objects.",
+    "usage": "Check the matching count on a test image. Save the original data before using a removal option."
   },
   {
     "kind": "MEASURE_OBJECTS",
@@ -123,7 +136,8 @@
     "icon": "ruler",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Add shape features, intensity features or both to existing annotations, detections and cells. Intensity uses every channel at full resolution."
+    "description": "Add shape features, intensity features or both to existing annotations, detections and cells. Intensity uses every channel at full resolution.",
+    "usage": "Choose shape, intensity or both. Inspect the resulting object table. Intensity uses all channels."
   },
   {
     "kind": "EXTRA_MEASUREMENTS",
@@ -132,7 +146,8 @@
     "icon": "link",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Add mask geometry, intensity distributions, overlap and spot counts, neighbors and contacts, Pearson and Manders coefficients, or class distances. QuPath saves the measurements on the objects."
+    "description": "Add mask geometry, intensity distributions, overlap and spot counts, neighbors and contacts, Pearson and Manders coefficients, or class distances. QuPath saves the measurements on the objects.",
+    "usage": "Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances."
   },
   {
     "kind": "GROOVY",
@@ -141,7 +156,8 @@
     "icon": "workflow",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
-    "description": "Run a QuPath Groovy script for each routed image. Use script.log to inspect output and errors."
+    "description": "Run a QuPath Groovy script for each routed image. Use script.log to inspect output and errors.",
+    "usage": "Use a small test selection and check that the script acts only on the current routed image. Review scripts before running them."
   },
   {
     "kind": "CONFLUENCE",
@@ -150,7 +166,8 @@
     "icon": "plate",
     "inputs": ["IMAGES","OBJECTS"],
     "outputs": ["IMAGES","RESULTS"],
-    "description": "Estimate cell coverage from phase-contrast texture, a foreground classifier or object masks. Inspect well curves and pass field and well tables to CI Analysis or Save Results."
+    "description": "Estimate cell coverage from phase-contrast texture, a foreground classifier or object masks. Inspect well curves and pass field and well tables to CI Analysis or Save Results.",
+    "usage": "Preview a sparse and a dense region. Inspect field and well summaries in Results before comparing conditions."
   },
   {
     "kind": "INTERACTIVE_ANALYSIS",
@@ -159,7 +176,8 @@
     "icon": "analysis",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["RESULTS"],
-    "description": "Build histograms, box and violin plots, bar charts, scatter and density plots, or spatial measurement maps. Filter image groups and classifications, compare conditions, preview edits and view the last run from Settings."
+    "description": "Build histograms, box and violin plots, bar charts, scatter and density plots, or spatial measurement maps. Filter image groups and classifications, compare conditions, preview edits and view the last run from Settings.",
+    "usage": "Run once to collect measurements. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Images appears only for separate image output."
   },
   {
     "kind": "ANALYSIS",
@@ -168,7 +186,8 @@
     "icon": "analysis",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS","RESULTS"],
     "outputs": ["RESULTS"],
-    "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Use the Image group column to compare conditions. Results can include text, tables, plots and images."
+    "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Use the Image group column to compare conditions. Results can include text, tables, plots and images.",
+    "usage": "Choose Python, R or QuPath Groovy and check your column names. Use Results to inspect output, then connect Results to Save Results."
   },
   {
     "kind": "EXPORT",
@@ -177,7 +196,8 @@
     "icon": "report",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": [],
-    "description": "Write OME-Zarr intensity images, full-resolution instance labels and CSV measurements. The compact layout groups channels and Z within each time point and adds HCS image overviews."
+    "description": "Write OME-Zarr intensity images, full-resolution instance labels and CSV measurements. The compact layout groups channels and Z within each time point and adds HCS image overviews.",
+    "usage": "Choose a destination and the data to include. Check the exported image, label IDs and CSV rows for one image before exporting the full batch."
   },
   {
     "kind": "SAVE_RESULTS",
@@ -186,7 +206,8 @@
     "icon": "report",
     "inputs": ["RESULTS"],
     "outputs": [],
-    "description": "Write selected text, tables, plots and images to the workflow run folder. Choose the contents of an optional PDF separately."
+    "description": "Write selected text, tables, plots and images to the workflow run folder. Choose the contents of an optional PDF separately.",
+    "usage": "Connect Results from an analysis. Select file outputs and PDF contents independently. Check the dated run folder inside the project."
   },
   {
     "kind": "OMERO_RESULTS",
@@ -195,6 +216,7 @@
     "icon": "server",
     "inputs": ["RESULTS"],
     "outputs": [],
-    "description": "Attach selected CI Analysis plots, tables or console logs to an OMERO plate or dataset. Review the attachment IDs in the step report."
+    "description": "Attach selected CI Analysis plots, tables or console logs to an OMERO plate or dataset. Review the attachment IDs in the step report.",
+    "usage": "Sign in to OMERO and connect Results from CI Analysis. Verify the destination plate or dataset and selected files before publishing."
   }
 ]
