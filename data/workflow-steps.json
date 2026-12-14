@@ -7,7 +7,7 @@
     "inputs": [],
     "outputs": ["IMAGES"],
     "description": "Choose project images and assign optional groups such as Control or Treatment. Each group is stored with its project image and passed to derived images and measurement tables. You can clear existing objects at the start of a run.",
-    "usage": "Move the images to Selected. Assign image groups before saving. Toggle Preview to inspect the first image when the step runs. Leave both delete options off to keep existing objects."
+    "usage": "Move the images to Selected. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Toggle Preview to inspect the first image when the step runs. Leave both delete options off to keep existing objects."
   },
   {
     "kind": "HCS_PLATE",
