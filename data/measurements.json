@@ -335,7 +335,7 @@
       [
         "Percent",
         "%",
-        "100 × total positive targets divided by total targets in the selected fields of the well or image group. Fields receive weight according to their target counts. Zero targets gives n/a. Empty wells without selected images are grey."
+        "In Interactive Analysis, choose the binary Positive measurement. Divide positive targets by all targets with finite values across the selected fields of the well or group and multiply by 100. Fields receive weight according to their target counts. Zero targets gives n/a. Empty wells without selected images are grey."
       ]
     ]
   },
