@@ -7,7 +7,7 @@
     "inputs": [],
     "outputs": ["IMAGES"],
     "description": "Choose project images and assign optional groups such as Control or Treatment. Each group is stored with its project image and passed to derived images and measurement tables. You can clear existing objects at the start of a run.",
-    "usage": "Move the images to Selected. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Toggle Preview to inspect the first image when the step runs. Leave both delete options off to keep existing objects."
+    "usage": "Move the images to Selected. A workflow with an explicit projectImages list restores the selection when every project entry ID and name matches. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Toggle Preview to inspect the first image when the step runs. Leave both delete options off to keep existing objects."
   },
   {
     "kind": "HCS_PLATE",
@@ -17,7 +17,7 @@
     "inputs": [],
     "outputs": ["IMAGES","OBJECTS"],
     "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects.",
-    "usage": "Check the plate map and the field count. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step."
+    "usage": "Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step."
   },
   {
     "kind": "CALIBRATION",

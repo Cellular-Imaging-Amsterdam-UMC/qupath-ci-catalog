@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.23",
+      "tag": "v0.1.24",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -75,7 +75,7 @@
     {
       "slug": "hcs-ome-zarr",
       "name": "CI HCS",
-      "tag": "v0.1.18",
+      "tag": "v0.1.19",
       "stage": "inspect",
       "icon": "plate",
       "summary": "Browse high-content screening plates, select wells and check plate quality.",
@@ -85,6 +85,7 @@
         "Incucyte fields retain their original time points and plate-map conditions. Use the time selector in Fields and Plate overview. HCS Plate Quality exports timepoints.csv with per-frame metrics.",
         "Open Incucyte by selecting an .icarch file. Click a field in the tree to preview it. Use Calibration to review XY, Z and time calibration for the plate.",
         "Use the mouse wheel to zoom around the pointer in Plate overview. Dark OMERO previews get automatic contrast in Fields and Plate overview.",
+        "Choose Plate overview in HCS Plate settings to inspect thumbnails. Teal wells have data on the displayed plate, grey wells lack images and a mint outline marks selected wells. Select acquired uses all wells with data on this plate.",
         "In HCS Plate, add replicate plates of the same size, then use one plate map or CSV template. Missing or unreadable sources are recorded in hcs-input.json. Every readable field keeps its replicate number.",
         "Enable Import segmentation labels as QuPath objects to add native cells or detections from available OME-Zarr masks.",
         "Run HCS Plate Quality on the entire plate. Connect object input for cell metrics. Results shows heatmaps, gradients and damaged fields that were skipped. A valid empty mask contributes zero cells."
