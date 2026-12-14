@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.24",
+      "tag": "v0.1.25",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -51,6 +51,7 @@
         "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",
         "Open Settings on each step. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
         "Zoom with the mouse wheel or the zoom buttons. Fit shows the full workflow. Drag the canvas to pan. The two-column palette groups steps by color in processing order, with each category starting on a new row.",
+        "To count foci per cell, connect two segmentation Objects outputs to Extra Measurements. Select Assign detections, choose cells and foci by step, then open Results for pooled percentages and charts.",
         "Use Measurements for native shape and full-resolution intensity features across all channels. Extra Measurements adds shape descriptors, intensity distributions, overlaps, spatial statistics and colocalization to QuPath tables.",
         "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Saved workflows and run output live in the project's ci-workflows folder."
       ],
@@ -59,7 +60,7 @@
         "CI Workflow applies saved classifiers and models. Train them in their own workspaces.",
         "Install CI Analysis 0.5.9 or later for image group comparisons in Interactive Analysis.",
         "Install ngff-zarr 0.38.0 in the QUPATH_FULL_PYTHON environment or the default python on PATH to finalize compact image and label stores. HCS branches use up to four resolutions and Blosc Zstandard.",
-        "Extra Measurements uses NumPy, SciPy and scikit-image in the Standalone Full Python environment. For a separate install, set QUPATH_FULL_PYTHON or put python on PATH. The distance-only option runs in QuPath."
+        "Extra Measurements uses NumPy, SciPy and scikit-image in the Standalone Full Python environment. For a separate install, set QUPATH_FULL_PYTHON or put python on PATH. Distance and assignment can run in QuPath without Python."
       ],
       "links": [
         [
@@ -197,13 +198,14 @@
     {
       "slug": "dl-segmentation",
       "name": "CI Deep Learning Segmentation",
-      "tag": "v0.4.14",
+      "tag": "v0.4.15",
       "stage": "objects",
       "icon": "cells",
       "summary": "Detect nuclei, cells or spots using pretrained and custom models.",
       "menu": "Extensions → CI Deep Learning Segmentation → Prediction or Training",
       "steps": [
         "Open an image and select area annotations or TMA cores. In Prediction, choose the engine, model, input channels and downsample. In a workflow, use saved area annotation planes or process all Z and T planes of the full image.",
+        "In a workflow, a multi-image prediction step keeps its Python model loaded. To rerun it without accumulating detections, enable Replace detections previously created by this step. Only tagged cells and detections with the same workflow name and step ID are replaced.",
         "Set a positive expansion distance in micrometers to create QuPath cells with nuclei. Automatic uses Python if either original image dimension exceeds 2048 pixels and QuPath otherwise. Advanced settings lets you fix the method and adjust Maximum cell size (× nucleus), which defaults to 3×.",
         "Leave Intensity measurement method on Automatic to batch full-resolution measurements for 1,024 or more 8-bit cells. Both methods use QuPath masks and sample variance. Shape features always use QuPath.",
         "Use Model Manager to organize project, personal and shared models and save channel and model settings as presets. Use Compare models to review A/B overlays on the same field.",

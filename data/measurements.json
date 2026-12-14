@@ -300,6 +300,46 @@
     ]
   },
   {
+    "id": "assignment",
+    "title": "Detection assignment and positivity",
+    "step": "EXTRA_MEASUREMENTS",
+    "source": "Extra Measurements",
+    "icon": "link",
+    "tip": "Choose one target type and a measurement prefix. The following column names use the example prefix Aggregates. Targets and detections must be on the same Z and T plane.",
+    "rows": [
+      [
+        "Aggregates: Count",
+        "count",
+        "Number of matched non-cell detections per target. Each detection contributes to at most one target. A target with no match receives zero."
+      ],
+      [
+        "Aggregates: Positive",
+        "0 or 1",
+        "One if the target has at least the chosen number of detections, otherwise zero. The minimum defaults to one. Each positive target contributes only once."
+      ],
+      [
+        "Aggregates: Assigned",
+        "0 or 1",
+        "One on a detection if it has a target. Zero for a detection outside the chosen targets. Aggregates: Target ID in object metadata records the matched QuPath object UUID."
+      ],
+      [
+        "Centre pixel inside target",
+        "pixel",
+        "Round each centroid to the nearest pixel centre, with ties to even in zero-based pixel coordinates. Test that point inside the target, excluding the nucleus when using cytoplasm."
+      ],
+      [
+        "Largest overlap area",
+        "px²",
+        "For area detections choose the target with the largest positive intersection of ROI geometries. For points use the centre rule. Ties in either rule prefer the smaller target region and then the QuPath object UUID."
+      ],
+      [
+        "Percent",
+        "%",
+        "100 × total positive targets divided by total targets in the selected fields of the well or image group. Fields receive weight according to their target counts. Zero targets gives n/a. Empty wells without selected images are grey."
+      ]
+    ]
+  },
+  {
     "id": "distance",
     "title": "Distance to a class or annotation",
     "step": "EXTRA_MEASUREMENTS",

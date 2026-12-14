@@ -106,8 +106,8 @@
     "icon": "cells",
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Create nuclei, cells or spots. Automatic expansion uses Python above 2048 pixels on either image axis. Automatic intensity measurements use NumPy for eligible full-resolution batches of 1,024 or more 8-bit cells. Shape features use QuPath.",
-    "usage": "Check the model and channel order on a small field. Connect the original image branch separately when an analysis needs both images and segmentation measurements."
+    "description": "Create nuclei, cells or spots. Each multi-image Python step reuses its model across images. Automatic expansion uses Python above 2048 pixels on either image axis. Automatic intensity measurements use NumPy for eligible full-resolution batches of 1,024 or more 8-bit cells. Shape features use QuPath.",
+    "usage": "Check the model and channel order on a small field. Enable scoped replacement to rerun a saved workflow. Connect the original image branch separately when an analysis needs both images and segmentation measurements."
   },
   {
     "kind": "OBJECT_CLASSIFIER",
@@ -146,8 +146,8 @@
     "icon": "link",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Add mask geometry, intensity distributions, overlap and spot counts, neighbors and contacts, Pearson and Manders coefficients, or class distances. QuPath saves the measurements on the objects.",
-    "usage": "Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances."
+    "description": "Assign detections to cells, nuclei, cytoplasm, annotations or detections. Measure shape, intensity, overlap, neighbors, colocalization or distances. QuPath saves the measurements on the objects.",
+    "usage": "Choose an assignment rule and minimum count. Open Results for pooled well and group percentages. Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances."
   },
   {
     "kind": "GROOVY",
