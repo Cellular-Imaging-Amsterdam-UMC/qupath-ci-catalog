@@ -15,7 +15,7 @@
     "icon": "plate",
     "inputs": [],
     "outputs": ["IMAGES","OBJECTS"],
-    "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. Read packed fields on demand. For compatible masks, import segmentation labels as QuPath objects."
+    "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects."
   },
   {
     "kind": "CALIBRATION",
@@ -69,7 +69,7 @@
     "icon": "waves",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
-    "description": "Choose channels, a model and strength. Small fields use one resolution and retain available optical metadata. Workflow storage chunks are independent of inference tiles."
+    "description": "Choose channels, a model and strength. Small standalone images use one resolution. HCS fields use up to four. Both retain available optical metadata. Workflow storage chunks are independent of inference tiles."
   },
   {
     "kind": "DECONVOLVE",
@@ -177,7 +177,7 @@
     "icon": "report",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": [],
-    "description": "Write OME-Zarr intensity images, full-resolution instance labels and CSV measurements. The compact layout groups channels and Z within each time point."
+    "description": "Write OME-Zarr intensity images, full-resolution instance labels and CSV measurements. The compact layout groups channels and Z within each time point and adds HCS image overviews."
   },
   {
     "kind": "SAVE_RESULTS",

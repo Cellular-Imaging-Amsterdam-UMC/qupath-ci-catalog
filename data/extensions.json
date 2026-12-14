@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.19",
+      "tag": "v0.1.20",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Build a repeatable image analysis workflow from connected QuPath steps.",
@@ -57,7 +57,7 @@
         "Install the extensions that supply the steps you use. Built-in steps are included with CI Workflow.",
         "CI Workflow applies saved classifiers and models. Train them in their own workspaces.",
         "Install CI Analysis 0.5.9 or later for image group comparisons in Interactive Analysis.",
-        "Install ngff-zarr 0.38.0 in the QUPATH_FULL_PYTHON environment or the default python on PATH to finalize compact image and label stores.",
+        "Install ngff-zarr 0.38.0 in the QUPATH_FULL_PYTHON environment or the default python on PATH to finalize compact image and label stores. HCS branches use up to four resolutions and Blosc Zstandard.",
         "Extra Measurements uses NumPy, SciPy and scikit-image in the Standalone Full Python environment. For a separate install, set QUPATH_FULL_PYTHON or put python on PATH. The distance-only option runs in QuPath."
       ],
       "links": [
