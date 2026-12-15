@@ -335,7 +335,7 @@
       [
         "Percent",
         "%",
-        "In Interactive Analysis, choose the binary Positive measurement. Divide positive targets by all targets with finite values across the selected fields of the well or group and multiply by 100. Fields receive weight according to their target counts. Zero targets gives n/a. Empty wells without selected images are grey."
+        "In Interactive Analysis, Objects meeting threshold pools matching targets over all targets with finite values across the selected fields. Multiply this fraction by 100 for Percent. The default tests values above zero. A plate heatmap uses percentages and leaves unmeasured wells grey."
       ]
     ]
   },

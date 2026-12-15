@@ -147,7 +147,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Assign detections to cells, nuclei, cytoplasm, annotations or detections. Measure shape, intensity, overlap, neighbors, colocalization or distances. QuPath saves the measurements on the objects.",
-    "usage": "Choose an assignment rule and minimum count. Connect Measurements to Interactive Analysis for pooled percentages by well or group. Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances."
+    "usage": "Choose an assignment rule and minimum count. Connect Measurements to Interactive Analysis for pooled percentages by well or group, or to compare counts and percentages per field. Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances."
   },
   {
     "kind": "GROOVY",
@@ -177,7 +177,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["RESULTS"],
     "description": "Build histograms, box and violin plots, bar charts, scatter and density plots, spatial measurement maps, group percentages or plate heatmaps. Filter image groups and classifications, compare conditions, preview edits and view the last run from Settings.",
-    "usage": "Run once to collect measurements. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Images appears only for separate image output."
+    "usage": "Run once to collect measurements. With CI Analysis 0.5.13, choose observations per object or image, a threshold and an axis where applicable. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Images appears only for separate image output."
   },
   {
     "kind": "ANALYSIS",

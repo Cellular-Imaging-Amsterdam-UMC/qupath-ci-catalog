@@ -91,6 +91,11 @@
 </section>
 <section class="panel prose" id="compare">
   <h2>Compare conditions without changing the question</h2>
+  <h3>Why does my box collapse?</h3>
+  <p>In a binary column each object is either 0 or 1. If most objects are 0, the median and both quartiles can all be 0. A violin estimates a smooth distribution between just two possible values. Changing the axis alone cannot add observations.</p>
+  <p>In <strong>CI Analysis 0.5.13</strong> select Box plot, then <strong>Per image · share meeting threshold</strong>. Use the binary flag with &gt; 0, keep both classes of target cells, choose Percentage and group by Image group. Each dot is one field. For fewer than five fields the per-image violin shows points and the median. Fields from one well describe variation within that well. They are not independent biological replicates.</p>
+  <p>For a pooled comparison use <strong>Objects meeting threshold</strong>. Suppose one field has 1 matching cell out of 10 and another has 45 out of 90. The pooled share is 46%. The field observations are 10% and 50%, with a median of 30%. Use Per image · object count to check differences in cell density across equally sized fields.</p>
+  <p>Percentage converts fractions on 0–1 to 0–100. Histogram shares use the total in each group. Count bars use the total across groups. Log axes require positive observations and retain the original table units. For counts with zeros choose Linear.</p>
   <ol>
     <li>Assign an <strong>Image group</strong> such as Control or Treatment. Keep the image, well or biological replicate ID. Use the same input processing, calibration, mask definition and resolution across conditions.</li>
     <li>Choose detections or annotations in Interactive Analysis. Select groups and classifications separately. For a marker comparison, choose one compartment and channel. Use the same display range and bin edges across groups.</li>
