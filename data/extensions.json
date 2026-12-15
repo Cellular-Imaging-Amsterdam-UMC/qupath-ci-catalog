@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.27",
+      "tag": "v0.1.28",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -53,7 +53,7 @@
         "Zoom with the mouse wheel or the zoom buttons. Fit shows the full workflow. Drag the canvas to pan. The two-column palette groups steps by color in processing order, with each category starting on a new row.",
         "To count foci per cell, connect two segmentation Objects outputs to Extra Measurements. Select Assign detections, choose cells and foci by step and connect Measurements to Interactive Analysis for percentages and charts.",
         "Use Measurements for native shape and full-resolution intensity features across all channels. Extra Measurements adds shape descriptors, intensity distributions, overlaps, spatial statistics and colocalization to QuPath tables.",
-        "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Use Runs to open saved versions and their own results. Review affected images before deleting a run."
+        "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Use Runs to open saved versions and their own results. Manage runs shows the combined file size of checked runs. Review all affected project images before confirming deletion."
       ],
       "needs": [
         "Install the extensions that supply the steps you use. Built-in steps are included with CI Workflow.",
