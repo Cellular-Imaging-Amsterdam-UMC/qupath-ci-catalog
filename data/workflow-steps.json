@@ -17,7 +17,7 @@
     "inputs": [],
     "outputs": ["IMAGES","OBJECTS"],
     "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. In a plate-only workflow the fields can be kept outside the main image list. Even with reuse enabled, the plate source rechecks the selection. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects.",
-    "usage": "In CI Workflow 0.1.33 clear Keep fields in project for a separate field project. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step."
+    "usage": "In CI Workflow 0.1.34 clear Keep fields in project for a separate field project. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step."
   },
   {
     "kind": "CALIBRATION",
@@ -116,7 +116,7 @@
     "icon": "cells",
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Use the native QuPath detector to create a whole-image annotation and cell objects on the first Z plane at the first time point. Requires CI Workflow 0.1.33. No Python or external model is needed.",
+    "description": "Use the native QuPath detector to create a whole-image annotation and cell objects on the first Z plane at the first time point. Requires CI Workflow 0.1.34. No Python or external model is needed.",
     "usage": "Set the image type and calibration first. In Settings choose the stain or fluorescence channel. Check resolution, background, nucleus area, threshold and expansion. Keep Make measurements on to connect Measurements. Existing objects are preserved unless the image source clears them. Repeated runs can create duplicates."
   },
   {
@@ -138,6 +138,16 @@
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Select objects by class, measurement, area or location. Label or remove the matching objects.",
     "usage": "Check the matching count on a test image. Save the original data before using a removal option."
+  },
+  {
+    "kind": "TRACKASTRA",
+    "name": "CI Trackastra",
+    "extension": "trackastra",
+    "icon": "tracks",
+    "inputs": ["OBJECTS"],
+    "outputs": ["OBJECTS","MEASUREMENTS","RESULTS"],
+    "description": "Link detections across a calibrated 2D time series. Each image has independent track IDs. Outputs include per-object tracking measurements, CSV files and optional animated overlays.",
+    "usage": "Project stacks before segmentation. Connect the Objects output of a detector that processes each time point. Use greedy linking for binary divisions and disable division for spots. Send Measurements to Interactive Analysis or Results to CI Analysis. The step uses all saved detections in each input entry."
   },
   {
     "kind": "MEASURE_OBJECTS",
@@ -187,7 +197,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["RESULTS"],
     "description": "Build histograms, box and violin plots, bar charts, scatter and density plots, spatial measurement maps, group percentages or plate heatmaps. Filter image groups and classifications, compare conditions, preview edits and view the last run from Settings.",
-    "usage": "Run once to collect measurements. With CI Analysis 0.5.13, choose observations per object or image, a threshold and an axis where applicable. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Runs shows the size of each stored run including its analysis archive. Images appears only for separate image output."
+    "usage": "Run once to collect measurements. With CI Analysis 0.5.13, choose observations per object or image, a threshold and an axis where applicable. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Runs shows the size of each stored run including its analysis archive. Images appears only for separate image output. Choose Time series for counts or a measurement average or median over time. Spatial maps use the selected time point."
   },
   {
     "kind": "ANALYSIS",
@@ -197,7 +207,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS","RESULTS"],
     "outputs": ["RESULTS"],
     "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Use the Image group column to compare conditions. Results can include text, tables, plots and images.",
-    "usage": "Choose Python, R or QuPath Groovy and check your column names. Use Results to inspect output, then connect Results to Save Results. After edits, Results still opens the previous archive. Run the edited workflow to replace the displayed results."
+    "usage": "Choose Python, R or QuPath Groovy and check your column names. Use Results to inspect output, then connect Results to Save Results. After edits, Results still opens the previous archive. Run the edited workflow to replace the displayed results. Write animated GIF files into output for a Movies tab. Connected GIFs appear in request.movies."
   },
   {
     "kind": "EXPORT",
@@ -217,7 +227,7 @@
     "inputs": ["RESULTS"],
     "outputs": [],
     "description": "Write selected text, tables, plots and images to the workflow run folder. Choose the contents of an optional PDF separately.",
-    "usage": "Connect Results from an analysis. Select file outputs and PDF contents independently. Check the dated run folder inside the project."
+    "usage": "Connect Results from an analysis. Select file outputs and PDF contents independently. Check the dated run folder inside the project. The images option includes GIF movies as loose files. A PDF cannot play an animation."
   },
   {
     "kind": "OMERO_RESULTS",

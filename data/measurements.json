@@ -1,5 +1,22 @@
 [
   {
+    "id": "motion",
+    "title": "Motion and time",
+    "step": "TRACKASTRA",
+    "source": "CI Trackastra",
+    "icon": "tracks",
+    "tip": "Tracking measurements are stored on existing objects. A track ID is unique within one image and one run. The model predicts links, including divisions when enabled.",
+    "rows": [
+      ["Tracking: Track ID, Parent ID", "identifiers", "Parent ID zero marks a root. Both daughter tracks start new IDs at a predicted division. An unmatched detection is a singleton."],
+      ["Tracking: Frame, Time s", "frame, s", "Frames start at one. Time is elapsed from the first recorded timestamp. Missing or non-increasing timestamps leave seconds and physical speed undefined."],
+      ["Tracking: X um, Y um", "µm", "ROI centroid coordinates from the top left. X and Y use their own calibrated pixel sizes."],
+      ["Tracking: Step um, Path um", "µm", "Step is the Euclidean displacement from the previous observation within this track. Path is the sum of those steps, repeated on every row in the track. Use it once per track."],
+      ["Tracking: Speed um per frame, Speed um per min", "µm/frame, µm/min", "Step divided by frame difference or elapsed minutes. The first point has no step or speed."],
+      ["Tracking: Direction deg", "degrees", "Zero points right. The angle increases counterclockwise, with the vertical coordinate inverted. Stationary steps have no direction."],
+      ["Tracking: Track frames", "observations", "Number of detections in this track. Count unique track IDs per image for a trajectory count. Count detections by frame for an object time series."]
+    ]
+  },
+  {
     "id": "intensity",
     "title": "Standard intensity",
     "step": "MEASURE_OBJECTS",

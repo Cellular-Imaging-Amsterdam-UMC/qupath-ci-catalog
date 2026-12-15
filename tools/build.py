@@ -26,6 +26,7 @@ PAGES = [("index.html", "Overview"), ("install.html", "Install"), ("extensions.h
 e = html.escape
 
 SCREENS = {
+    "trackastra": ("trackastra.png", "CI Trackastra settings for a time series with possible divisions."),
     "workflow": ("workflow.png", "CI Workflow with live previews of a synthetic image and its selected red channel."),
     "hcs-ome-zarr": ("plate-map.png", "The HCS Plate editor showing the plate map and well-selection tools."),
     "tools": ("calibration.png", "CI Tools calibration settings for a workflow."),

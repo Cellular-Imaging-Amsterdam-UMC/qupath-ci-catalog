@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.33",
+      "tag": "v0.1.34",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -55,7 +55,8 @@
         "Use Measurements for native shape and full-resolution intensity features across all channels. Extra Measurements adds shape descriptors, intensity distributions, overlaps, spatial statistics and colocalization to QuPath tables.",
         "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Use Runs to open saved versions and their own results. Manage runs shows the combined file size of checked runs. Review all affected project images before confirming deletion.",
         "Choose Open to select a project workflow or Save As to name a copy. Drag a card border to preview its dimensions and release to resize. Use the chevron in the header to collapse the window and return to the image. Expand it to restore your layout. Results can show the last saved run while you edit.",
-        "Add Watershed Cell Detection to run the native QuPath detector. Connect Images, choose the stain or channel, and send Measurements to Interactive Analysis. No Python environment or model is required for this step."
+        "Add Watershed Cell Detection to run the native QuPath detector. Connect Images, choose the stain or channel, and send Measurements to Interactive Analysis. No Python environment or model is required for this step.",
+        "Route segmented Objects to CI Trackastra, Measurements to Interactive Analysis and Results to CI Analysis to combine motion with coverage."
       ],
       "needs": [
         "Install the extensions that supply the steps you use. Built-in steps are included with CI Workflow.",
@@ -281,9 +282,41 @@
       ]
     },
     {
+      "slug": "trackastra",
+      "name": "CI Trackastra",
+      "tag": "v0.1.0",
+      "stage": "objects",
+      "icon": "tracks",
+      "summary": "Link cells, nuclei or spots through time and inspect trajectory tables and overlay movies.",
+      "menu": "Extensions → CI Trackastra → Track detections…",
+      "steps": [
+        "Save a calibrated project image with one Z plane, at least two time points and detections. If needed, use Image Preparation to project a volume before segmentation.",
+        "Choose Validate model and Python environment. Select general_2d or ctc and the appropriate device. For spots, disable division. Tracking uses every saved detection on the image and replaces prior Tracking measurements.",
+        "Select the intensity channel, starting at 1. Run tracking. Inspect the results folder or open Results in CI Workflow. Unmatched detections can form one-frame tracks. Inspect the movie before interpreting motion."
+      ],
+      "needs": [
+        "QuPath 0.7 with Python 3.12, PyTorch, Trackastra 0.5.6, Dask and Pillow. Use the Standalone Full installer and tools/Install-TrackastraModels.ps1. Other installations can set QUPATH_FULL_PYTHON and CI_TRACKASTRA_MODELS to their interpreter and model directory.",
+        "CI Workflow 0.1.34 and CI Analysis 0.5.15 support the workflow step and movie results. The standalone command also saves files directly in the project."
+      ],
+      "links": [
+        [
+          "Tracking measurements",
+          "measurements.html#tracking"
+        ],
+        [
+          "Trackastra source",
+          "https://github.com/weigertlab/trackastra"
+        ],
+        [
+          "CITrackastra adapter",
+          "https://github.com/Cellular-Imaging-Amsterdam-UMC/citrackastra"
+        ]
+      ]
+    },
+    {
       "slug": "analysis",
       "name": "CI Analysis",
-      "tag": "v0.5.13",
+      "tag": "v0.5.15",
       "stage": "results",
       "icon": "analysis",
       "summary": "Plot measurements in Interactive Analysis or run Python, R and QuPath Groovy scripts.",
@@ -295,7 +328,8 @@
         "Scripts can read the Image group column from annotation and detection tables. Use CI Workflow 0.1.15 or later to assign groups.",
         "Project Scripts remembers the saved script per project and keeps it selected when you change images. Plots opens first when the run produces both a plot and an overlay.",
         "With CI Workflow 0.1.11 or later, connect Confluence Results to CI Analysis to read the field and well tables. Route Analysis Results to Save Results to export tables, plots, logs and images, with an optional PDF.",
-        "Use Export project data to write images, labels and measurements directly from the project."
+        "Use Export project data to write images, labels and measurements directly from the project.",
+        "Choose Time series for per-frame counts, means or medians. Output an animated GIF from your script to see the Movies tab. Save GIF preserves all frames."
       ],
       "needs": [
         "Python examples use NumPy, pandas and Matplotlib. R examples use jsonlite, readr, dplyr, ggplot2, ragg and svglite.",
@@ -361,7 +395,7 @@
     {
       "slug": "mcp-server",
       "name": "CI MCP Server",
-      "tag": "v0.1.3",
+      "tag": "v0.1.4",
       "stage": "connect",
       "icon": "link",
       "summary": "Connect a local AI client to QuPath tools and workflows.",
@@ -369,7 +403,8 @@
       "steps": [
         "With a QuPath project open, start the shared Local MCP server. Open AI Help in CI Workflow or CI Analysis and copy the displayed setup command to your client.",
         "Use workflow_context and the installed step skills to confirm available steps, ports, workflow IDs and image IDs before editing or running a workflow. The skill list includes CI HCS and CI Confluence when installed.",
-        "Start multi-image workflows from QuPath after reviewing the selection."
+        "Start multi-image workflows from QuPath after reviewing the selection.",
+        "Use ci_list_skills and ci_read_skill to inspect qupath-ci-trackastra settings when installed."
       ],
       "needs": [
         "The adapter uses the Python standard library and a local loopback connection. Reuse the current Local MCP setup after a project switch when appropriate."

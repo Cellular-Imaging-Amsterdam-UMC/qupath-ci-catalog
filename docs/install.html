@@ -14,7 +14,8 @@
     <nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="install.html" aria-current="page">Install</a><a href="extensions.html">Extensions</a><a href="workflow.html">Workflow</a><a href="measurements.html">Measurements</a><a href="training.html">Training</a></nav>
     <a class="repo-link" href="https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-catalog">GitHub</a>
   </div></header>
-  <main id="content" class="wrap"><header class="page-intro"><h1>Install the catalog</h1><p>Set up the extensions and the Python, model or OMERO dependencies your analysis needs.</p></header><section class="panel prose" id="catalog">
+  <main id="content" class="wrap"><header class="page-intro"><h1>Install the catalog</h1><p>Set up the extensions and the Python, model or OMERO dependencies your analysis needs.</p></header><section class="panel prose"><h2>Offline tracking</h2><p>Install CI Trackastra and its Python dependencies. Use <code>tools/Install-TrackastraModels.ps1</code> from Standalone Full to verify the general_2d and ctc checkpoints. Restart QuPath and run <strong>Extensions → CI Trackastra → Validate model and Python environment</strong>. The tracker uses saved detections. See the <a href="workflow.html#time-lapse">time-series workflow</a>.</p></section>
+<section class="panel prose" id="catalog">
   <h2>Install from QuPath</h2>
   <ol class="instructions">
     <li>Open QuPath 0.7.0 or 0.7.1. Choose <strong>Extensions → Manage extensions → Manage extension catalogs</strong>.</li>
