@@ -17,7 +17,7 @@
     "inputs": [],
     "outputs": ["IMAGES","OBJECTS"],
     "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. In a plate-only workflow the fields can be kept outside the main image list. Even with reuse enabled, the plate source rechecks the selection. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects.",
-    "usage": "In CI Workflow 0.1.31 clear Keep fields in project for a separate field project. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step."
+    "usage": "In CI Workflow 0.1.32 clear Keep fields in project for a separate field project. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step."
   },
   {
     "kind": "CALIBRATION",
@@ -47,7 +47,7 @@
     "inputs": ["IMAGES","OBJECTS"],
     "outputs": ["IMAGES"],
     "description": "Review time points, coverage and optional cell counts by well. Open Results for heatmaps and skipped-field details.",
-    "usage": "Connect the HCS source and inspect Results for missing coverage before processing an entire plate."
+    "usage": "Connect the HCS source and inspect Results for missing coverage before processing an entire plate. Reopen the saved heatmap from the step and use the field and well CSV links for numerical values."
   },
   {
     "kind": "IMAGE_PREPARATION",
@@ -107,7 +107,7 @@
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Create nuclei, cells or spots. Each multi-image Python step reuses its model across images. Automatic expansion uses Python above 2048 pixels on either image axis. Automatic intensity measurements use NumPy for eligible full-resolution batches of 1,024 or more 8-bit cells. Shape features use QuPath.",
-    "usage": "Check the model and channel order on a small field. Large Python predictions tile automatically with context and merge instances before expansion. Enable scoped replacement to rerun a saved workflow. With Reuse unchanged enabled, Run until here can keep the verified detections of a parallel segmentation on the same images. Connect the original image branch separately when an analysis needs both images and segmentation measurements."
+    "usage": "Check the model and channel order on a small field. Large Python predictions tile automatically with context and merge instances before expansion. Enable scoped replacement to rerun a saved workflow. With Reuse unchanged enabled, Run until here can keep the verified detections of a parallel segmentation on the same images. Connect the original image branch separately when an analysis needs both images and segmentation measurements. Dense previews draw small markers across the first Z and T plane. Zoom into the image in QuPath to inspect exact boundaries."
   },
   {
     "kind": "OBJECT_CLASSIFIER",
@@ -167,7 +167,7 @@
     "inputs": ["IMAGES","OBJECTS"],
     "outputs": ["IMAGES","RESULTS"],
     "description": "Estimate cell coverage from phase-contrast texture, a foreground classifier or object masks. Inspect well curves and pass field and well tables to CI Analysis or Save Results.",
-    "usage": "Preview a sparse and a dense region. Inspect field and well summaries in Results before comparing conditions."
+    "usage": "Preview a sparse and a dense region. Inspect field and well summaries in Results before comparing conditions. Large grids are measured in tiles at the requested downsample. Use the saved PNG mask to inspect the full grid."
   },
   {
     "kind": "INTERACTIVE_ANALYSIS",
@@ -187,7 +187,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS","RESULTS"],
     "outputs": ["RESULTS"],
     "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Use the Image group column to compare conditions. Results can include text, tables, plots and images.",
-    "usage": "Choose Python, R or QuPath Groovy and check your column names. Use Results to inspect output, then connect Results to Save Results."
+    "usage": "Choose Python, R or QuPath Groovy and check your column names. Use Results to inspect output, then connect Results to Save Results. After edits, Results still opens the previous archive. Run the edited workflow to replace the displayed results."
   },
   {
     "kind": "EXPORT",
@@ -217,6 +217,6 @@
     "inputs": ["RESULTS"],
     "outputs": [],
     "description": "Attach selected CI Analysis plots, tables or console logs to an OMERO plate or dataset. Review the attachment IDs in the step report.",
-    "usage": "Sign in to OMERO and connect Results from CI Analysis. Verify the destination plate or dataset and selected files before publishing."
+    "usage": "Sign in to OMERO and connect Results from CI Analysis. Verify the destination plate or dataset and selected files before publishing. Bypass this step to keep all outputs local without configuring a server."
   }
 ]

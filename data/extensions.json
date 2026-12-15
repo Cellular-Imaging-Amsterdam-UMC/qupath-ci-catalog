@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.31",
+      "tag": "v0.1.32",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -53,7 +53,8 @@
         "Use the eye icon for previews. Zoom with the mouse wheel or the footer controls. Drag a connection diamond to empty canvas to disconnect. Fit shows the full workflow. Drag the canvas to pan. The two-column palette groups steps by color in processing order, with each category starting on a new row.",
         "Enable Reuse unchanged to keep verified local intermediate results across QuPath restarts. The setting is remembered per saved workflow in your user profile. To count foci per cell, connect two segmentation Objects outputs to Extra Measurements. Select Assign detections, choose cells and foci by step and connect Measurements to Interactive Analysis for percentages and charts.",
         "Use Measurements for native shape and full-resolution intensity features across all channels. Extra Measurements adds shape descriptors, intensity distributions, overlaps, spatial statistics and colocalization to QuPath tables.",
-        "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Use Runs to open saved versions and their own results. Manage runs shows the combined file size of checked runs. Review all affected project images before confirming deletion."
+        "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Use Runs to open saved versions and their own results. Manage runs shows the combined file size of checked runs. Review all affected project images before confirming deletion.",
+        "Use the chevron in the header to collapse the window and return to the image. Expand it to restore your layout. Results can show the last saved run while you edit."
       ],
       "needs": [
         "Install the extensions that supply the steps you use. Built-in steps are included with CI Workflow.",
@@ -76,7 +77,7 @@
     {
       "slug": "hcs-ome-zarr",
       "name": "CI HCS",
-      "tag": "v0.1.19",
+      "tag": "v0.1.20",
       "stage": "inspect",
       "icon": "plate",
       "summary": "Browse high-content screening plates, select wells and check plate quality.",
@@ -89,7 +90,8 @@
         "Choose Plate overview in HCS Plate settings to inspect thumbnails. Teal wells have data on the displayed plate, grey wells lack images and a mint outline marks selected wells. Select acquired uses all wells with data on this plate.",
         "In HCS Plate, add replicate plates of the same size, then use one plate map or CSV template. Missing or unreadable sources are recorded in hcs-input.json. Every readable field keeps its replicate number.",
         "Enable Import segmentation labels as QuPath objects to add native cells or detections from available OME-Zarr masks.",
-        "Run HCS Plate Quality on the entire plate. Connect object input for cell metrics. Results shows heatmaps, gradients and damaged fields that were skipped. A valid empty mask contributes zero cells."
+        "Run HCS Plate Quality on the entire plate. Connect object input for cell metrics. Results shows heatmaps, gradients and damaged fields that were skipped. A valid empty mask contributes zero cells.",
+        "Reopen HCS Plate Quality results to review the well heatmap and CSV links. The report uses the same sans-serif typeface as the extension, including when you view earlier reports in QuPath."
       ],
       "needs": [
         "Use OME-Zarr 0.4 with Zarr v2 or the original Pico index and its companion image files. Use CI OMERO and an active connection for OMERO plates.",
@@ -313,13 +315,14 @@
     {
       "slug": "confluence",
       "name": "CI Confluence",
-      "tag": "v0.1.1",
+      "tag": "v0.1.2",
       "stage": "results",
       "icon": "analysis",
       "summary": "Measure cell-covered area in 2D fields and in HCS time series.",
       "menu": "Extensions → CI Confluence → Measure confluence…",
       "steps": [
         "Select saved project images and preview representative frames. Choose Local texture on a phase-contrast channel, a saved foreground pixel classifier or existing cell masks.",
+        "Choose the measurement resolution with Downsample. Large fields use tiles at that resolution. The optional PNG mask covers the full measurement grid, while the overlay is a smaller preview.",
         "Review well curves, plate coverage, representative overlays and skipped frames. Well percentages are weighted by eligible field area, and time points and replicates are kept separate.",
         "In CI Workflow connect Images to Confluence. Connect Annotations & detections when using object masks from an earlier step. Connect Results to Save Results or CI Analysis."
       ],

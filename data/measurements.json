@@ -500,7 +500,7 @@
       [
         "occupied_pixels and valid_pixels",
         "grid samples",
-        "Occupied counts foreground samples inside the valid region. Valid counts included samples after exclusions. Overlapping foreground masks count once. Grid width and height describe the resolution."
+        "Occupied counts foreground samples inside the valid region. Valid counts included samples after exclusions. Overlapping foreground masks count once. Grid width and height describe the resolution. On large grids each tile contributes only its central region. Shared margins provide context without counting overlap twice."
       ],
       [
         "covered_area and valid_area",
