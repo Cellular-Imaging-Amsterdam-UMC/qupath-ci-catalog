@@ -16,8 +16,8 @@
     "icon": "plate",
     "inputs": [],
     "outputs": ["IMAGES","OBJECTS"],
-    "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. Even with reuse enabled, the plate source rechecks the selection. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects.",
-    "usage": "Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step."
+    "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. In a plate-only workflow the fields can be kept outside the main image list. Even with reuse enabled, the plate source rechecks the selection. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects.",
+    "usage": "In CI Workflow 0.1.31 clear Keep fields in project for a separate field project. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step."
   },
   {
     "kind": "CALIBRATION",
@@ -87,7 +87,7 @@
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
     "description": "Preview source metadata in Settings, including before denoising. Review independent X and Y spacing for PSF calculation. At run time missing metadata uses fallback settings and the step writes OME-Zarr and a metadata report.",
-    "usage": "Review X and Y calibration and the wavelength for each channel. Override a value only when acquisition settings justify it."
+    "usage": "Use ci-deconvolve 3.1.4 to stream large single-timepoint TIFFs and Zarr images. Review X and Y calibration and the wavelength for each channel. Override a value only when acquisition settings justify it."
   },
   {
     "kind": "PIXELS",
@@ -107,7 +107,7 @@
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Create nuclei, cells or spots. Each multi-image Python step reuses its model across images. Automatic expansion uses Python above 2048 pixels on either image axis. Automatic intensity measurements use NumPy for eligible full-resolution batches of 1,024 or more 8-bit cells. Shape features use QuPath.",
-    "usage": "Check the model and channel order on a small field. Enable scoped replacement to rerun a saved workflow. With Reuse unchanged enabled, Run until here can keep the verified detections of a parallel segmentation on the same images. Connect the original image branch separately when an analysis needs both images and segmentation measurements."
+    "usage": "Check the model and channel order on a small field. Large Python predictions tile automatically with context and merge instances before expansion. Enable scoped replacement to rerun a saved workflow. With Reuse unchanged enabled, Run until here can keep the verified detections of a parallel segmentation on the same images. Connect the original image branch separately when an analysis needs both images and segmentation measurements."
   },
   {
     "kind": "OBJECT_CLASSIFIER",

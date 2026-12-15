@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.30",
+      "tag": "v0.1.31",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -49,7 +49,7 @@
         "Open CI Workflow on the toolbar. Find the workflow name beside the title. Ctrl-click processing steps to group them and use Insert to reuse a saved group.",
         "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
         "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",
-        "Open Settings on each step. Removing a step closes its settings. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
+        "Open Settings on each step. In plate-only workflows, clear Keep fields in project to use a separate QuPath field project. Open stored quality reports via Results. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
         "Use the eye icon for previews. Zoom with the mouse wheel or the footer controls. Drag a connection diamond to empty canvas to disconnect. Fit shows the full workflow. Drag the canvas to pan. The two-column palette groups steps by color in processing order, with each category starting on a new row.",
         "Enable Reuse unchanged to keep verified local intermediate results across QuPath restarts. The setting is remembered per saved workflow in your user profile. To count foci per cell, connect two segmentation Objects outputs to Extra Measurements. Select Assign detections, choose cells and foci by step and connect Measurements to Interactive Analysis for percentages and charts.",
         "Use Measurements for native shape and full-resolution intensity features across all channels. Extra Measurements adds shape descriptors, intensity distributions, overlaps, spatial statistics and colocalization to QuPath tables.",
@@ -159,7 +159,7 @@
         "Use batch processing for project images or connect CI Deconvolve to an Images port in CI Workflow. The step writes OME-Zarr and passes on the derived images."
       ],
       "needs": [
-        "Use Python 3.12 with PyTorch, ci-deconvolve 3.1.3 from the GitHub Python CLI release, tifffile and zarr. The bundled header inspector uses this environment. Choose the CPU or CUDA build that matches the workstation."
+        "Use Python 3.12 with PyTorch, ci-deconvolve 3.1.4 from the GitHub Python CLI release, tifffile and zarr. The bundled header inspector uses this environment. Choose the CPU or CUDA build that matches the workstation."
       ],
       "links": [
         [
@@ -198,7 +198,7 @@
     {
       "slug": "dl-segmentation",
       "name": "CI Deep Learning Segmentation",
-      "tag": "v0.4.15",
+      "tag": "v0.4.16",
       "stage": "objects",
       "icon": "cells",
       "summary": "Detect nuclei, cells or spots using pretrained and custom models.",
@@ -207,7 +207,7 @@
         "Open an image and select area annotations or TMA cores. In Prediction, choose the engine, model, input channels and downsample. In a workflow, use saved area annotation planes or process all Z and T planes of the full image.",
         "In a workflow, a multi-image prediction step keeps its Python model loaded. To rerun it without accumulating detections, enable Replace detections previously created by this step. Only tagged cells and detections with the same workflow name and step ID are replaced.",
         "Set a positive expansion distance in micrometers to create QuPath cells with nuclei. Automatic uses Python if either original image dimension exceeds 2048 pixels and QuPath otherwise. Advanced settings lets you fix the method and adjust Maximum cell size (× nucleus), which defaults to 3×.",
-        "Leave Intensity measurement method on Automatic to batch full-resolution measurements for 1,024 or more 8-bit cells. Both methods use QuPath masks and sample variance. Shape features always use QuPath.",
+        "Large Python predictions read overlapping XY tiles up to 2048 pixels per side. The worker retries smaller tiles after recognized allocation errors. Leave Intensity measurement method on Automatic to batch full-resolution measurements for 1,024 or more 8-bit cells. Both methods use QuPath masks and sample variance. Shape features always use QuPath.",
         "Use Model Manager to organize project, personal and shared models and save channel and model settings as presets. Use Compare models to review A/B overlays on the same field.",
         "Keep training and validation rectangles separate. Use the chevron in the Training header to keep the toolbar, counters, run status and Stop visible while making more room in the viewer."
       ],
