@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.29",
+      "tag": "v0.1.30",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -51,7 +51,7 @@
         "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",
         "Open Settings on each step. Removing a step closes its settings. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
         "Use the eye icon for previews. Zoom with the mouse wheel or the footer controls. Drag a connection diamond to empty canvas to disconnect. Fit shows the full workflow. Drag the canvas to pan. The two-column palette groups steps by color in processing order, with each category starting on a new row.",
-        "Enable Reuse unchanged before both partial runs to preserve verified parallel segmentations of the same project images. To count foci per cell, connect two segmentation Objects outputs to Extra Measurements. Select Assign detections, choose cells and foci by step and connect Measurements to Interactive Analysis for percentages and charts.",
+        "Enable Reuse unchanged to keep verified local intermediate results across QuPath restarts. The setting is remembered per saved workflow in your user profile. To count foci per cell, connect two segmentation Objects outputs to Extra Measurements. Select Assign detections, choose cells and foci by step and connect Measurements to Interactive Analysis for percentages and charts.",
         "Use Measurements for native shape and full-resolution intensity features across all channels. Extra Measurements adds shape descriptors, intensity distributions, overlaps, spatial statistics and colocalization to QuPath tables.",
         "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Use Runs to open saved versions and their own results. Manage runs shows the combined file size of checked runs. Review all affected project images before confirming deletion."
       ],
