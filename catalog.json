@@ -10,8 +10,8 @@
       "starred": true,
       "releases": [
         {
-          "name": "v0.1.28",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.28/qupath-ci-workflow-0.1.28.jar",
+          "name": "v0.1.29",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.29/qupath-ci-workflow-0.1.29.jar",
           "version_range": {
             "min": "v0.7.0"
           }

@@ -7,7 +7,7 @@
     "inputs": [],
     "outputs": ["IMAGES"],
     "description": "Choose project images and assign optional groups such as Control or Treatment. Each group is stored with its project image and passed to derived images and measurement tables. You can clear existing objects at the start of a run.",
-    "usage": "Move the images to Selected. A workflow with an explicit projectImages list restores the selection when every project entry ID and name matches. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Toggle Preview to inspect the first image when the step runs. Leave both delete options off to keep existing objects."
+    "usage": "Move the images to Selected. A workflow with an explicit projectImages list restores the selection when every project entry ID and name matches. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Use the eye icon to follow the active step on the same project image. During a verified continuation of parallel segmentations, initial object cleanup is skipped. Leave both delete options off to keep existing objects."
   },
   {
     "kind": "HCS_PLATE",
@@ -57,7 +57,7 @@
     "inputs": ["IMAGES","OBJECTS"],
     "outputs": ["IMAGES"],
     "description": "Select or reorder channels, project Z or crop to annotations. Wavelengths and pinhole values follow the selected channels in the new compact OME-Zarr image.",
-    "usage": "Choose the retained channels in output order. Click Until here to inspect the prepared image without running downstream steps. Confirm that downstream steps use their new names and check crop coordinates before reusing annotations."
+    "usage": "Choose the retained channels in output order. Click Run until here to inspect the prepared image without running downstream steps. Confirm that downstream steps use their new names and check crop coordinates before reusing annotations."
   },
   {
     "kind": "UNMIX",
@@ -107,7 +107,7 @@
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Create nuclei, cells or spots. Each multi-image Python step reuses its model across images. Automatic expansion uses Python above 2048 pixels on either image axis. Automatic intensity measurements use NumPy for eligible full-resolution batches of 1,024 or more 8-bit cells. Shape features use QuPath.",
-    "usage": "Check the model and channel order on a small field. Enable scoped replacement to rerun a saved workflow. Connect the original image branch separately when an analysis needs both images and segmentation measurements."
+    "usage": "Check the model and channel order on a small field. Enable scoped replacement to rerun a saved workflow. With Reuse unchanged checked before both runs, Run until here can keep the verified detections of a parallel segmentation on the same images. Connect the original image branch separately when an analysis needs both images and segmentation measurements."
   },
   {
     "kind": "OBJECT_CLASSIFIER",
@@ -137,7 +137,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Add shape features, intensity features or both to existing annotations, detections and cells. Intensity uses every channel at full resolution.",
-    "usage": "Choose shape, intensity or both. Inspect the resulting object table. Intensity uses all channels."
+    "usage": "Choose shape, intensity or both. Use the eye icon for per-image counts and means. Inspect the resulting object table. Intensity uses all channels."
   },
   {
     "kind": "EXTRA_MEASUREMENTS",
@@ -147,7 +147,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Assign detections to cells, nuclei, cytoplasm, annotations or detections. Measure shape, intensity, overlap, neighbors, colocalization or distances. QuPath saves the measurements on the objects.",
-    "usage": "Choose an assignment rule and minimum count. Connect Measurements to Interactive Analysis for pooled percentages by well or group, or to compare counts and percentages per field. Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances."
+    "usage": "Choose an assignment rule and minimum count. The preview table shows the number of finite measurements and their mean on the selected field. Positive and Assigned are percentages with separate denominators. Connect Measurements to Interactive Analysis for pooled percentages by well or group, or to compare counts and percentages per field. Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances."
   },
   {
     "kind": "GROOVY",
