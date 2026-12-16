@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.34",
+      "tag": "v0.1.35",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -48,6 +48,7 @@
       "steps": [
         "Open CI Workflow on the toolbar. Find the workflow name beside the title. Ctrl-click processing steps to group them and use Insert to reuse a saved group.",
         "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
+        "Select the check beside the zoom controls. Click a message to locate its card. Review inactive outputs and required settings before running. In Choose images you can opt to remember the selection in the workflow.",
         "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",
         "Open Settings on each step. In plate-only workflows, clear Keep fields in project to use a separate QuPath field project. Open stored quality reports via Results. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
         "Use the eye icon for previews. Zoom with the mouse wheel or the footer controls. Drag a connection diamond to empty canvas to disconnect. Fit shows the full workflow. Drag the canvas to pan. The two-column palette groups steps by color in processing order, with each category starting on a new row.",
@@ -284,7 +285,7 @@
     {
       "slug": "trackastra",
       "name": "CI Trackastra",
-      "tag": "v0.1.0",
+      "tag": "v0.1.1",
       "stage": "objects",
       "icon": "tracks",
       "summary": "Link cells, nuclei or spots through time and inspect trajectory tables and overlay movies.",
@@ -292,7 +293,8 @@
       "steps": [
         "Save a calibrated project image with one Z plane, at least two time points and detections. If needed, use Image Preparation to project a volume before segmentation.",
         "Choose Validate model and Python environment. Select general_2d or ctc and the appropriate device. For spots, disable division. Tracking uses every saved detection on the image and replaces prior Tracking measurements.",
-        "Select the intensity channel, starting at 1. Run tracking. Inspect the results folder or open Results in CI Workflow. Unmatched detections can form one-frame tracks. Inspect the movie before interpreting motion."
+        "Select the intensity channel, starting at 1. Run tracking. Inspect the results folder or open Results in CI Workflow. Unmatched detections can form one-frame tracks. Inspect the movie before interpreting motion.",
+        "The workflow checks the saved channel number, model, movie, device and division settings before execution. Use Open example Groovy script for a standalone example."
       ],
       "needs": [
         "QuPath 0.7 with Python 3.12, PyTorch, Trackastra 0.5.6, Dask and Pillow. Use the Standalone Full installer and tools/Install-TrackastraModels.ps1. Other installations can set QUPATH_FULL_PYTHON and CI_TRACKASTRA_MODELS to their interpreter and model directory.",
@@ -374,7 +376,7 @@
     {
       "slug": "omero",
       "name": "CI OMERO",
-      "tag": "v0.1.4",
+      "tag": "v0.1.5",
       "stage": "results",
       "icon": "server",
       "summary": "Open remote plates and send workflow outputs back to OMERO.",
@@ -384,7 +386,8 @@
         "Use Recent servers in the CI OMERO menu or plate browser. It remembers up to five server addresses and prefills the official sign-in form.",
         "The Fields panel and Plate overview share a cache of server-rendered thumbnails. Full OMERO images use Ice for raw pixels.",
         "Connect Results from CI Analysis to Send to OMERO and choose PNG/SVG plots, CSV tables or console logs to attach to an OMERO plate or dataset.",
-        "Review omero-results.json in the step's output folder for confirmed attachment IDs."
+        "Review omero-results.json in the step's output folder for confirmed attachment IDs.",
+        "Use the server icon beside Recent servers to reopen the normal sign-in form. The workflow step uses the current QuPath connection."
       ],
       "needs": [
         "Install the official OMERO extension with its OMERO.java Ice dependencies. Use CI HCS for plate browsing and CI Workflow plus CI Analysis for publishing.",

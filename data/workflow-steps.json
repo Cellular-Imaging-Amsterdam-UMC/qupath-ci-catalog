@@ -7,7 +7,7 @@
     "inputs": [],
     "outputs": ["IMAGES"],
     "description": "Choose project images and assign optional groups such as Control or Treatment. Each group is stored with its project image and passed to derived images and measurement tables. You can clear existing objects at the start of a run.",
-    "usage": "Move the images to Selected. A workflow with an explicit projectImages list restores the selection when every project entry ID and name matches. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Use the eye icon to follow the active step on the same project image. During a verified continuation of parallel segmentations, initial object cleanup is skipped. A fresh run can repeat configured cleanup after reopening. Leave both delete options off to keep existing objects."
+    "usage": "Move the images to Selected. A workflow with an explicit projectImages list restores the selection when every project entry ID and name matches. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Use the eye icon to follow the active step on the same project image. During a verified continuation of parallel segmentations, initial object cleanup is skipped. A fresh run can repeat configured cleanup after reopening. Leave both delete options off to keep existing objects. Enable Remember these images in the saved workflow to restore the ordered selection in this project. Headless and MCP calls retain their explicit inputs."
   },
   {
     "kind": "HCS_PLATE",
@@ -17,7 +17,7 @@
     "inputs": [],
     "outputs": ["IMAGES","OBJECTS"],
     "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. In a plate-only workflow the fields can be kept outside the main image list. Even with reuse enabled, the plate source rechecks the selection. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects.",
-    "usage": "In CI Workflow 0.1.34 clear Keep fields in project for a separate field project. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step."
+    "usage": "In CI Workflow 0.1.35 clear Keep fields in project for a separate field project. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step."
   },
   {
     "kind": "CALIBRATION",
@@ -116,7 +116,7 @@
     "icon": "cells",
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Use the native QuPath detector to create a whole-image annotation and cell objects on the first Z plane at the first time point. Requires CI Workflow 0.1.34. No Python or external model is needed.",
+    "description": "Use the native QuPath detector to create a whole-image annotation and cell objects on the first Z plane at the first time point. Requires CI Workflow 0.1.35. No Python or external model is needed.",
     "usage": "Set the image type and calibration first. In Settings choose the stain or fluorescence channel. Check resolution, background, nucleus area, threshold and expansion. Keep Make measurements on to connect Measurements. Existing objects are preserved unless the image source clears them. Repeated runs can create duplicates."
   },
   {
@@ -137,7 +137,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Select objects by class, measurement, area or location. Label or remove the matching objects.",
-    "usage": "Check the matching count on a test image. Save the original data before using a removal option."
+    "usage": "Check the matching count on a test image. Save the original data before using a removal option. Bypass passes through entries separately on matching ports. Entries from an Images branch never become Objects on a bypassed filter."
   },
   {
     "kind": "TRACKASTRA",
@@ -147,7 +147,7 @@
     "inputs": ["OBJECTS"],
     "outputs": ["OBJECTS","MEASUREMENTS","RESULTS"],
     "description": "Link detections across a calibrated 2D time series. Each image has independent track IDs. Outputs include per-object tracking measurements, CSV files and optional animated overlays.",
-    "usage": "Project stacks before segmentation. Connect the Objects output of a detector that processes each time point. Use greedy linking for binary divisions and disable division for spots. Send Measurements to Interactive Analysis or Results to CI Analysis. The step uses all saved detections in each input entry."
+    "usage": "Project stacks before segmentation. Connect the Objects output of a detector that processes each time point. Use greedy linking for binary divisions and disable division for spots. Send Measurements to Interactive Analysis or Results to CI Analysis. The step uses all saved detections in each input entry. Verify saved tracking settings before starting the first step. Use Validate model and Python environment for a separate offline runtime check."
   },
   {
     "kind": "MEASURE_OBJECTS",
@@ -167,7 +167,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Assign detections to cells, nuclei, cytoplasm, annotations or detections. Measure shape, intensity, overlap, neighbors, colocalization or distances. QuPath saves the measurements on the objects.",
-    "usage": "Choose an assignment rule and minimum count. Reuse unchanged checks upstream segmentation settings and saved image data after restart. The preview table shows the number of finite measurements and their mean on the selected field. Positive and Assigned are percentages with separate denominators. Connect Measurements to Interactive Analysis for pooled percentages by well or group, or to compare counts and percentages per field. Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances."
+    "usage": "Choose an assignment rule and minimum count. Reuse unchanged checks upstream segmentation settings and saved image data after restart. The preview table shows the number of finite measurements and their mean on the selected field. Positive and Assigned are percentages with separate denominators. Connect Measurements to Interactive Analysis for pooled percentages by well or group, or to compare counts and percentages per field. Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances. Open Settings even before connecting a source. Connect the relevant segmentation branches to select them for assignment."
   },
   {
     "kind": "GROOVY",
@@ -197,7 +197,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["RESULTS"],
     "description": "Build histograms, box and violin plots, bar charts, scatter and density plots, spatial measurement maps, group percentages or plate heatmaps. Filter image groups and classifications, compare conditions, preview edits and view the last run from Settings.",
-    "usage": "Run once to collect measurements. With CI Analysis 0.5.13, choose observations per object or image, a threshold and an axis where applicable. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Runs shows the size of each stored run including its analysis archive. Images appears only for separate image output. Choose Time series for counts or a measurement average or median over time. Spatial maps use the selected time point."
+    "usage": "Run once to collect measurements. With CI Analysis 0.5.13, choose observations per object or image, a threshold and an axis where applicable. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Runs shows the size of each stored run including its analysis archive. Images appears only for separate image output. Choose Time series for counts or a measurement average or median over time. Spatial maps use the selected time point. You can leave this step unconfigured for the first pass. Add plots once measurements exist."
   },
   {
     "kind": "ANALYSIS",
@@ -237,6 +237,6 @@
     "inputs": ["RESULTS"],
     "outputs": [],
     "description": "Attach selected CI Analysis plots, tables or console logs to an OMERO plate or dataset. Review the attachment IDs in the step report.",
-    "usage": "Sign in to OMERO and connect Results from CI Analysis. Verify the destination plate or dataset and selected files before publishing. Bypass this step to keep all outputs local without configuring a server."
+    "usage": "Sign in to OMERO and connect Results from CI Analysis. Verify the destination plate or dataset and selected files before publishing. Bypass this step to keep all outputs local without configuring a server. Recent servers is available from the CI OMERO menu. Bypassing this final step skips publication."
   }
 ]
