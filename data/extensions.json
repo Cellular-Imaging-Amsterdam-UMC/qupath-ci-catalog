@@ -40,14 +40,14 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.36",
+      "tag": "v0.1.37",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
       "menu": "Extensions → CI Workflow → Open Workflow…",
       "steps": [
         "Open CI Workflow on the toolbar. Find the workflow name beside the title. Ctrl-click processing steps to group them and use Insert to reuse a saved group.",
-        "Switch the right panel between Steps, Inspect, Check and Test. Click a heading to inspect a step. Ctrl-click two or more processing steps to show Group. Insert is beside the step search.",
+        "Switch the right panel between Steps, Inspect, Check and Test. Click a heading to inspect a step. Ctrl-click two or more active processing steps to show Group in the bottom bar. Insert is beside the step search. On a grey bypassed card, click the highlighted bypass button to enable the step again.",
         "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
         "Select the check beside the zoom controls. Click a message to locate its card. Review inactive outputs and required settings before running. In Choose images you can opt to remember the selection in the workflow.",
         "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",

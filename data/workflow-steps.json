@@ -17,7 +17,7 @@
     "inputs": [],
     "outputs": ["IMAGES","OBJECTS"],
     "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. In a plate-only workflow the fields can be kept outside the main image list. Even with reuse enabled, the plate source rechecks the selection. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects.",
-    "usage": "In CI Workflow 0.1.36 clear Keep fields in project for a separate field project. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step. In Test mode choose one selected well. Its fields from the selected replicates are routed to processing."
+    "usage": "In CI Workflow 0.1.37 clear Keep fields in project for a separate field project. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step. In Test mode choose one selected well. Its fields from the selected replicates are routed to processing."
   },
   {
     "kind": "CALIBRATION",
@@ -107,7 +107,7 @@
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Create nuclei, cells or spots. Each multi-image Python step reuses its model across images. Automatic expansion uses Python above 2048 pixels on either image axis. Automatic intensity measurements use NumPy for eligible full-resolution batches of 1,024 or more 8-bit cells. Shape features use QuPath.",
-    "usage": "Check the model and channel order on a small field. Large Python predictions tile automatically with context and merge instances before expansion. Enable scoped replacement to rerun a saved workflow. With Reuse unchanged enabled, Run until here can keep the verified detections of a parallel segmentation on the same images. Connect the original image branch separately when an analysis needs both images and segmentation measurements. Dense previews draw small markers across the first Z and T plane. Zoom into the image in QuPath to inspect exact boundaries."
+    "usage": "Check the model and channel order on a small field. Set the optional second Cellpose channel to None when it is unused. Check inputs will skip that channel. Large Python predictions tile automatically with context and merge instances before expansion. Enable scoped replacement to rerun a saved workflow. With Reuse unchanged enabled, Run until here can keep the verified detections of a parallel segmentation on the same images. Connect the original image branch separately when an analysis needs both images and segmentation measurements. Dense previews draw small markers across the first Z and T plane. Zoom into the image in QuPath to inspect exact boundaries."
   },
   {
     "kind": "WATERSHED",
@@ -116,7 +116,7 @@
     "icon": "cells",
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Use the native QuPath detector to create a whole-image annotation and cell objects on the first Z plane at the first time point. Requires CI Workflow 0.1.36. No Python or external model is needed.",
+    "description": "Use the native QuPath detector to create a whole-image annotation and cell objects on the first Z plane at the first time point. Requires CI Workflow 0.1.37. No Python or external model is needed.",
     "usage": "Set the image type and calibration first. In Settings choose the stain or fluorescence channel. Check resolution, background, nucleus area, threshold and expansion. Keep Make measurements on to connect Measurements. Existing objects are preserved unless the image source clears them. Repeated runs can create duplicates."
   },
   {
