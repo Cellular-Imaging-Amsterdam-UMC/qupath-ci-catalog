@@ -1,4 +1,8 @@
 <div class="measurement-guide">
+<section class="panel prose" id="detector-offset"><h2>Correcting cross-talk with detector offsets</h2>
+<p>For a single direction, subtract the bleed-through fraction times the source signal above the source baseline. With a fraction of 0.25 and a baseline of 100 raw intensity units, subtracting from raw measurements directly removes 25 excess units from the target.</p>
+<p>The full transformation is <code>M(y − b) + b</code>, where <code>b</code> holds channel offsets. Remove the last term when background removal is enabled. Negative clipping is applied afterwards to corrected channels. Unselected channels pass through unchanged. Use the exported <code>unmixingMatrix</code>, <code>backgroundByChannel</code> and <code>outputIntercept</code> to audit the correction.</p>
+<p>Use dark references for dense specimens. Percentiles use the sampled fitting plane and can include biological signal. A global offset cannot compensate for spatial shading or time-varying drift. Check single-label controls before interpreting intensities.</p></section>
 <section class="panel prose" id="tracking"><h2>Motion and time</h2><p>Search for Tracking in the reference. Check linked positions and track breaks in the movie. Compare speeds per minute only when timestamps are valid. A 2D projection measures lateral displacement and can merge objects at different depths.</p></section>
 <nav class="jump" aria-label="Measurement guide">
   <a href="#example">Pixel explorer</a><a href="#image-types">Image types</a><a href="#reference">Find a measurement</a><a href="#sources">Workflow steps</a><a href="#compare">Compare groups</a><a href="#assignment">Detection assignment</a>

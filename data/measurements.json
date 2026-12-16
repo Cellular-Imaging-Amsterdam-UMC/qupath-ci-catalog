@@ -7,13 +7,41 @@
     "icon": "tracks",
     "tip": "Tracking measurements are stored on existing objects. A track ID is unique within one image and one run. The model predicts links, including divisions when enabled.",
     "rows": [
-      ["Tracking: Track ID, Parent ID", "identifiers", "Parent ID zero marks a root. Both daughter tracks start new IDs at a predicted division. An unmatched detection is a singleton."],
-      ["Tracking: Frame, Time s", "frame, s", "Frames start at one. Time is elapsed from the first recorded timestamp. Missing or non-increasing timestamps leave seconds and physical speed undefined."],
-      ["Tracking: X um, Y um", "µm", "ROI centroid coordinates from the top left. X and Y use their own calibrated pixel sizes."],
-      ["Tracking: Step um, Path um", "µm", "Step is the Euclidean displacement from the previous observation within this track. Path is the sum of those steps, repeated on every row in the track. Use it once per track."],
-      ["Tracking: Speed um per frame, Speed um per min", "µm/frame, µm/min", "Step divided by frame difference or elapsed minutes. The first point has no step or speed."],
-      ["Tracking: Direction deg", "degrees", "Zero points right. The angle increases counterclockwise, with the vertical coordinate inverted. Stationary steps have no direction."],
-      ["Tracking: Track frames", "observations", "Number of detections in this track. Count unique track IDs per image for a trajectory count. Count detections by frame for an object time series."]
+      [
+        "Tracking: Track ID, Parent ID",
+        "identifiers",
+        "Parent ID zero marks a root. Both daughter tracks start new IDs at a predicted division. An unmatched detection is a singleton."
+      ],
+      [
+        "Tracking: Frame, Time s",
+        "frame, s",
+        "Frames start at one. Time is elapsed from the first recorded timestamp. Missing or non-increasing timestamps leave seconds and physical speed undefined."
+      ],
+      [
+        "Tracking: X um, Y um",
+        "µm",
+        "ROI centroid coordinates from the top left. X and Y use their own calibrated pixel sizes."
+      ],
+      [
+        "Tracking: Step um, Path um",
+        "µm",
+        "Step is the Euclidean displacement from the previous observation within this track. Path is the sum of those steps, repeated on every row in the track. Use it once per track."
+      ],
+      [
+        "Tracking: Speed um per frame, Speed um per min",
+        "µm/frame, µm/min",
+        "Step divided by frame difference or elapsed minutes. The first point has no step or speed."
+      ],
+      [
+        "Tracking: Direction deg",
+        "degrees",
+        "Zero points right. The angle increases counterclockwise, with the vertical coordinate inverted. Stationary steps have no direction."
+      ],
+      [
+        "Tracking: Track frames",
+        "observations",
+        "Number of detections in this track. Count unique track IDs per image for a trajectory count. Count detections by frame for an object time series."
+      ]
     ]
   },
   {
@@ -538,6 +566,26 @@
         "t, hours, z, measured_fields and skipped_fields",
         "index, time and counts",
         "Use calibrated hours when available, otherwise keep the frame index. Track the number of usable fields over time. A change in the contributing fields can change the well curve."
+      ]
+    ]
+  },
+  {
+    "id": "unmix-offsets",
+    "title": "Spectral detector offsets",
+    "step": "UNMIX",
+    "source": "CI Spectral Unmixing",
+    "icon": "channels",
+    "tip": "The per-image JSON holds detector offsets and the fitted affine correction. These are image processing parameters.",
+    "rows": [
+      [
+        "backgroundByChannel",
+        "raw intensity units",
+        "Measured or percentile-estimated baseline for each selected channel. One value is shared across Z and time. Unselected channels use zero."
+      ],
+      [
+        "outputIntercept",
+        "raw intensity units",
+        "Add this vector to the unmixing matrix multiplied by the measured pixel vector before clipping."
       ]
     ]
   }

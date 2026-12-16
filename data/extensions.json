@@ -40,13 +40,14 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.35",
+      "tag": "v0.1.36",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
       "menu": "Extensions → CI Workflow → Open Workflow…",
       "steps": [
         "Open CI Workflow on the toolbar. Find the workflow name beside the title. Ctrl-click processing steps to group them and use Insert to reuse a saved group.",
+        "Switch the right panel between Steps, Inspect, Check and Test. Click a heading to inspect a step. Ctrl-click two or more processing steps to show Group. Insert is beside the step search.",
         "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
         "Select the check beside the zoom controls. Click a message to locate its card. Review inactive outputs and required settings before running. In Choose images you can opt to remember the selection in the workflow.",
         "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",
@@ -57,7 +58,8 @@
         "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Use Runs to open saved versions and their own results. Manage runs shows the combined file size of checked runs. Review all affected project images before confirming deletion.",
         "Choose Open to select a project workflow or Save As to name a copy. Drag a card border to preview its dimensions and release to resize. Use the chevron in the header to collapse the window and return to the image. Expand it to restore your layout. Results can show the last saved run while you edit.",
         "Add Watershed Cell Detection to run the native QuPath detector. Connect Images, choose the stain or channel, and send Measurements to Interactive Analysis. No Python environment or model is required for this step.",
-        "Route segmented Objects to CI Trackastra, Measurements to Interactive Analysis and Results to CI Analysis to combine motion with coverage."
+        "Route segmented Objects to CI Trackastra, Measurements to Interactive Analysis and Results to CI Analysis to combine motion with coverage.",
+        "Use Check inputs to review metadata and resources. Use Test on a copy for a saved image, crop, frame range or HCS well. Trusted scripts are opt-in. Test never calls Send to OMERO."
       ],
       "needs": [
         "Install the extensions that supply the steps you use. Built-in steps are included with CI Workflow.",
@@ -74,6 +76,10 @@
         [
           "Compact OME-Zarr storage",
           "workflow.html#compact-storage"
+        ],
+        [
+          "Inspect and test a workflow",
+          "workflow.html#test-mode"
         ]
       ]
     },
@@ -180,15 +186,17 @@
     {
       "slug": "spectral-unmixing",
       "name": "CI Spectral Unmixing",
-      "tag": "v0.1.4",
+      "tag": "v0.1.5",
       "stage": "prepare",
       "icon": "channels",
       "summary": "Correct channel bleed-through in multichannel fluorescence data.",
       "menu": "Extensions → CI Spectral Unmixing → Run Unmixing",
       "steps": [
         "Select at least two channels. Enter a manual matrix, estimate a bounded linear correction or choose PICASSO-style unmixing.",
+        "Choose a detector background. New dialogs estimate the first percentile per selected channel on the fitting plane. Use measured offsets when the fitting area lacks dark pixels. Choose None for previously corrected data.",
         "Fit inside a selected annotation when the calibration region should determine the coefficients. The derived image contains all Z slices and time points. Review it alongside the JSON report.",
-        "Use single-label controls when validating an estimated correction and inspect the same regions before and after the operation."
+        "Use single-label controls when validating an estimated correction and inspect the same regions before and after the operation.",
+        "Keep the original detector baseline or remove it from the output. The JSON report records the offsets and intercepts. Older workflow files keep the original behaviour until you choose a background mode."
       ],
       "needs": [
         "Requires multichannel fluorescence input. The Java extension uses the Bio-Formats writer for stand-alone image output."
@@ -197,6 +205,10 @@
         [
           "Compact OME-Zarr storage",
           "workflow.html#compact-storage"
+        ],
+        [
+          "Understand background correction",
+          "measurements.html#detector-offset"
         ]
       ]
     },

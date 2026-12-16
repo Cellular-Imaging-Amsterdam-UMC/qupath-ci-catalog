@@ -7,7 +7,7 @@
     "inputs": [],
     "outputs": ["IMAGES"],
     "description": "Choose project images and assign optional groups such as Control or Treatment. Each group is stored with its project image and passed to derived images and measurement tables. You can clear existing objects at the start of a run.",
-    "usage": "Move the images to Selected. A workflow with an explicit projectImages list restores the selection when every project entry ID and name matches. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Use the eye icon to follow the active step on the same project image. During a verified continuation of parallel segmentations, initial object cleanup is skipped. A fresh run can repeat configured cleanup after reopening. Leave both delete options off to keep existing objects. Enable Remember these images in the saved workflow to restore the ordered selection in this project. Headless and MCP calls retain their explicit inputs."
+    "usage": "Move the images to Selected. A workflow with an explicit projectImages list restores the selection when every project entry ID and name matches. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Use the eye icon to follow the active step on the same project image. During a verified continuation of parallel segmentations, initial object cleanup is skipped. A fresh run can repeat configured cleanup after reopening. Leave both delete options off to keep existing objects. Enable Remember these images in the saved workflow to restore the ordered selection in this project. Headless and MCP calls retain their explicit inputs. Test mode can copy one selected image, a rectangle or a frame interval into a temporary project."
   },
   {
     "kind": "HCS_PLATE",
@@ -17,7 +17,7 @@
     "inputs": [],
     "outputs": ["IMAGES","OBJECTS"],
     "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. In a plate-only workflow the fields can be kept outside the main image list. Even with reuse enabled, the plate source rechecks the selection. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects.",
-    "usage": "In CI Workflow 0.1.35 clear Keep fields in project for a separate field project. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step."
+    "usage": "In CI Workflow 0.1.36 clear Keep fields in project for a separate field project. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step. In Test mode choose one selected well. Its fields from the selected replicates are routed to processing."
   },
   {
     "kind": "CALIBRATION",
@@ -47,7 +47,7 @@
     "inputs": ["IMAGES","OBJECTS"],
     "outputs": ["IMAGES"],
     "description": "Review time points, coverage and optional cell counts by well. Open Results for heatmaps and skipped-field details.",
-    "usage": "Connect the HCS source and inspect Results for missing coverage before processing an entire plate. Reopen the saved heatmap from the step and use the field and well CSV links for numerical values."
+    "usage": "Connect the HCS source and inspect Results for missing coverage before processing an entire plate. Reopen the saved heatmap from the step and use the field and well CSV links for numerical values. A plate integrity check can still read fields outside the test well."
   },
   {
     "kind": "IMAGE_PREPARATION",
@@ -67,7 +67,7 @@
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
     "description": "Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. The workflow groups channel and Z chunks and retains available optical fields. Check the correction with single-label controls.",
-    "usage": "Use single-stain controls to check the matrix. Inspect the corrected channels for residual signal before segmenting."
+    "usage": "Use single-stain controls to check the matrix. Inspect the corrected channels for residual signal before segmenting. Detector offsets are optional. The first Z and T plane supplies a single background estimate per selected channel. Manual values use raw intensity units. Verify the matrix and output intercept in the adjacent report."
   },
   {
     "kind": "DENOISE",
@@ -116,7 +116,7 @@
     "icon": "cells",
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Use the native QuPath detector to create a whole-image annotation and cell objects on the first Z plane at the first time point. Requires CI Workflow 0.1.35. No Python or external model is needed.",
+    "description": "Use the native QuPath detector to create a whole-image annotation and cell objects on the first Z plane at the first time point. Requires CI Workflow 0.1.36. No Python or external model is needed.",
     "usage": "Set the image type and calibration first. In Settings choose the stain or fluorescence channel. Check resolution, background, nucleus area, threshold and expansion. Keep Make measurements on to connect Measurements. Existing objects are preserved unless the image source clears them. Repeated runs can create duplicates."
   },
   {
@@ -177,7 +177,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "description": "Run a QuPath Groovy script for each routed image. Use script.log to inspect output and errors.",
-    "usage": "Use a small test selection and check that the script acts only on the current routed image. Review scripts before running them."
+    "usage": "Use a small test selection and check that the script acts only on the current routed image. Review scripts before running them. Test mode skips this step and its dependents unless you enable trusted scripts."
   },
   {
     "kind": "CONFLUENCE",
@@ -207,7 +207,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS","RESULTS"],
     "outputs": ["RESULTS"],
     "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Use the Image group column to compare conditions. Results can include text, tables, plots and images.",
-    "usage": "Choose Python, R or QuPath Groovy and check your column names. Use Results to inspect output, then connect Results to Save Results. After edits, Results still opens the previous archive. Run the edited workflow to replace the displayed results. Write animated GIF files into output for a Movies tab. Connected GIFs appear in request.movies."
+    "usage": "Choose Python, R or QuPath Groovy and check your column names. Use Results to inspect output, then connect Results to Save Results. After edits, Results still opens the previous archive. Run the edited workflow to replace the displayed results. Write animated GIF files into output for a Movies tab. Connected GIFs appear in request.movies. Enable trusted scripts explicitly in Test mode."
   },
   {
     "kind": "EXPORT",
@@ -237,6 +237,6 @@
     "inputs": ["RESULTS"],
     "outputs": [],
     "description": "Attach selected CI Analysis plots, tables or console logs to an OMERO plate or dataset. Review the attachment IDs in the step report.",
-    "usage": "Sign in to OMERO and connect Results from CI Analysis. Verify the destination plate or dataset and selected files before publishing. Bypass this step to keep all outputs local without configuring a server. Recent servers is available from the CI OMERO menu. Bypassing this final step skips publication."
+    "usage": "Sign in to OMERO and connect Results from CI Analysis. Verify the destination plate or dataset and selected files before publishing. Bypass this step to keep all outputs local without configuring a server. Recent servers is available from the CI OMERO menu. Bypassing this final step skips publication. Test mode always excludes this step."
   }
 ]
