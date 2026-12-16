@@ -46,7 +46,7 @@
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
       "menu": "Extensions → CI Workflow → Open Workflow…",
       "steps": [
-        "Open CI Workflow on the toolbar. Find the workflow name beside the title. Ctrl-click processing steps to group them and use Insert to reuse a saved group.",
+        "Open CI Workflow on the toolbar. The title shows the workflow name. The editor reopens the most recent saved workflow for the project when available.",
         "Switch the right panel between Steps, Inspect, Check and Test. Click a heading to inspect a step. Ctrl-click two or more active processing steps to show Group in the bottom bar. Insert is beside the step search. On a grey bypassed card, click the highlighted bypass button to enable the step again.",
         "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
         "Select the check beside the zoom controls. Click a message to locate its card. Review inactive outputs and required settings before running. In Choose images you can opt to remember the selection in the workflow.",
@@ -306,11 +306,11 @@
         "Save a calibrated project image with one Z plane, at least two time points and detections. If needed, use Image Preparation to project a volume before segmentation.",
         "Choose Validate model and Python environment. Select general_2d or ctc and the appropriate device. For spots, disable division. Tracking uses every saved detection on the image and replaces prior Tracking measurements.",
         "Select the intensity channel, starting at 1. Run tracking. Inspect the results folder or open Results in CI Workflow. Unmatched detections can form one-frame tracks. Inspect the movie before interpreting motion.",
-        "The workflow checks the saved channel number, model, movie, device and division settings before execution. Use Open example Groovy script for a standalone example."
+        "The workflow checks the saved channel number, model, movie, device and division settings before execution. Choose Example Groovy script… for a standalone example."
       ],
       "needs": [
         "QuPath 0.7 with Python 3.12, PyTorch, Trackastra 0.5.6, Dask and Pillow. Use the Standalone Full installer and tools/Install-TrackastraModels.ps1. Other installations can set QUPATH_FULL_PYTHON and CI_TRACKASTRA_MODELS to their interpreter and model directory.",
-        "CI Workflow 0.1.34 and CI Analysis 0.5.15 support the workflow step and movie results. The standalone command also saves files directly in the project."
+        "Use the current CI Workflow and CI Analysis releases for the tracking step and movie results. The standalone command also saves files directly in the project."
       ],
       "links": [
         [
@@ -337,7 +337,7 @@
       "menu": "Extensions → CI Analysis → Open Analysis… or Interactive Analysis…",
       "steps": [
         "In Settings, check the detected Standalone Full runtime or select an executable. Use Test Python or Test R to check the runtime and Input Preview to confirm the measurement columns.",
-        "Choose Python or R under Language. New and Start from Example use the selected language. Import a .py or .R file to select its runtime automatically.",
+        "Choose Python, R or QuPath Groovy under Language. New and Start from Example use that language. Import a .py, .R or .groovy file to select its runtime automatically.",
         "Choose Interactive Analysis to build plots, spatial measurement maps, group percentages and plate heatmaps without scripting. Select image groups and object classifications independently. Group by Image group or Image group and classification to compare conditions. Use Objects meeting threshold for pooled results, or a box plot with per-image observations to compare fields.",
         "Scripts can read the Image group column from annotation and detection tables. Use CI Workflow 0.1.15 or later to assign groups.",
         "Project Scripts remembers the saved script per project and keeps it selected when you change images. Plots opens first when the run produces both a plot and an overlay.",

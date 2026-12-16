@@ -36,7 +36,7 @@ SCREENS = {
     "dl-segmentation": ("segmentation.png", "CI DL Segmentation with engine tabs and model settings."),
     "pixel-classifier": ("pixel-classifier.png", "Applying a saved pixel classifier inside CI Workflow."),
     "object-classifier": ("object-classifier.png", "Applying a saved object classifier inside CI Workflow."),
-    "analysis": ("analysis-workspace.png", "The CI Analysis workspace with a Python script and a results table."),
+    "analysis": ("analysis-workspace.png", "CI Analysis showing the Counts by classification example and a table of results."),
     "omero": ("omero-results.png", "Send to OMERO settings for analysis plots, CSV tables and console logs."),
 }
 
@@ -49,7 +49,7 @@ def icon(name, size=28):
 
 def figure(file, caption):
     if not (DOCS / "assets/screens" / file).is_file():
-        return ""
+        raise ValueError(f"Missing screenshot {file}")
     url = f"assets/screens/{file}"
     return (f'<figure class="screenshot"><a href="{url}" aria-label="Open screenshot. {e(caption)}">'
             f'<img src="{url}" alt="{e(caption)}" loading="lazy" decoding="async"></a>'
@@ -188,7 +188,7 @@ def extensions():
         sections.append(f'<section class="guide-section" id="{key}" data-filter-section><div class="section-heading"><h2>{e(title)}</h2><p>{e(tip)}</p></div>{cards}</section>')
     jumps = "".join(f'<a href="#{key}">{e(title)}</a>' for key, title, _ in DATA['stages'])
     return f'''<section class="panel prose" id="menu-help"><h2>Help and checks</h2>
-      <p>Use the green grid on the QuPath toolbar to open CI Extensions. Each CI menu includes <strong>Open example Groovy script</strong> and <strong>Open documentation</strong>. Review the example in the script editor before running it.</p>
+      <p>Use the green grid on the QuPath toolbar to open CI Extensions. Use the example Groovy script and documentation commands in each CI menu. CI Trackastra labels these commands <strong>Example Groovy script…</strong> and <strong>Documentation…</strong>. Review the example in the script editor before running it.</p>
       <p>Use <strong>Validate Python environment</strong> for Python integrations and choose an engine in CI Deep Learning Segmentation. Model checks cover installed files or project classifiers. Run a small prediction to check image compatibility. CI MCP Server checks the optional Python adapter.</p></section>
       <div class="guide-tools"><nav class="jump" aria-label="Extension groups">{jumps}</nav>
       <label class="search" hidden>Filter extensions<input type="search" placeholder="Name, tool or model" autocomplete="off"></label>
@@ -275,18 +275,21 @@ def file_content(name):
                                   f'<div class="catalog-screen">{catalog_screen}</div>' +
                                   '<section class="panel prose" id="python">')
     if name == "workflow":
+        content = content.replace("{{METADATA_DIRECT}}", screenshots(
+            ("metadata-batch.png", "Direct inputs. Compare the two images and check the highlighted fallback values."),
+            ("metadata-image.png", "Direct inputs. Review the selected image and its per-channel values.")))
         content = content.replace("{{METADATA_PAIR}}", screenshots(
             ("metadata-source.png", "Source preview for one selected image before CI Denoise. Both channels have recorded wavelengths and pinhole sizes."),
             ("metadata-sources.png", "Two workflow source images with different XY spacing. Expand a row to compare the values.")))
         content = content.replace("{{WORKFLOW_STEP_GROUPS}}", workflow_step_groups())
         content = content.replace("{{IMAGE_GROUPS_PAIR}}", screenshots(
-            ("image-groups.png", "Assigning three example conditions to images in CI Workflow."),
-            ("analysis-groups.png", "Comparing two image groups and two classifications in Interactive Analysis.")))
+            ("image-groups.png", "Control and Treated groups assigned to two selected project images."),
+            ("analysis-groups.png", "Interactive Analysis compares two image groups and two classifications with a box plot.")))
         content = content.replace("{{WORKFLOW_SCREENSHOTS}}", screenshots(
             ("image-quality.png", "Image Quality Check settings from the CI Workflow workspace."),
             ("image-preparation.png", "Image Preparation offers channel, projection and crop controls."),
             ("analysis.png", "CI Analysis step settings show the routed inputs and Python script."),
-            ("save-results.png", "Save Results selects which analysis artifacts to write."),
+            ("save-results.png", "Save Results lets you select files and PDF contents independently."),
             ("export.png", "Export can write images, label masks and measurements.")))
     if "{{" in content:
         raise ValueError(f"Unresolved placeholder in {name}")
@@ -336,6 +339,10 @@ def main():
             raise SystemExit(f"Development port is missing from outputs for {step['kind']}")
     stale = []
     for path, content in output_files():
+        if path.suffix == ".html":
+            for asset in re.findall(r'(?:src|href)="(assets/screens/[^"]+)"', content):
+                if not (DOCS / asset).is_file():
+                    raise SystemExit(f"{path.name} references a missing screenshot: {asset}")
         content = "\n".join(line.rstrip() for line in content.splitlines()) + "\n"
         if args.check:
             if not path.is_file() or path.read_text(encoding="utf-8") != content:

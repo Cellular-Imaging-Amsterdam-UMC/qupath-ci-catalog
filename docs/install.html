@@ -36,7 +36,9 @@
   <p>Keep the original archive directory structure together. The field previews and plate overview let you select an acquisition time. The <a href="workflow.html">workflow guide</a> explains how to preserve exact time coordinates through processing and export.</p>
 </section>
 <div class="catalog-screen"><figure class="screenshot"><a href="assets/screens/extension-manager.png" aria-label="Open screenshot. The CI catalog in QuPath’s Extension Manager. Use the green install button beside an extension."><img src="assets/screens/extension-manager.png" alt="The CI catalog in QuPath’s Extension Manager. Use the green install button beside an extension." loading="lazy" decoding="async"></a><figcaption>The CI catalog in QuPath’s Extension Manager. Use the green install button beside an extension.</figcaption></figure></div><section class="panel prose" id="python">
-  <h2>Choose a Python environment</h2>
+  <h2>Choose an analysis runtime</h2>
+  <p>In CI Analysis, choose <strong>QuPath Groovy</strong> under <strong>Language</strong> to use QuPath’s built-in runtime. Start from an example or import a <code>.groovy</code> file. For Python and R, set the executable in Settings. Interactive Analysis uses Python for plots.</p>
+  <h3>Python</h3>
   <p>Configure the executable for each extension that needs Python. The following Windows example creates a Python 3.12 environment for CI Analysis.</p>
   <pre><code>py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install numpy pandas matplotlib
@@ -54,8 +56,8 @@
 </section>
 <section class="panel prose" id="interactive-analysis">
   <h2>Interactive Analysis</h2>
-  <p>Install <a href="extensions.html#analysis">CI Analysis 0.5.8 or later</a> in the Extension Manager. Open <strong>Extensions → CI Analysis → Interactive Analysis…</strong> to plot measurements directly. Check that the selected Python environment has NumPy and Matplotlib.</p>
-  <p>For a workflow, install <a href="extensions.html#workflow">CI Workflow 0.1.12 or later</a> and add <strong>Interactive Analysis</strong>. Connect Measurements to the step and use its Settings to build plots. <a href="workflow.html#interactive-analysis">Interactive Analysis workflow guide</a></p>
+  <p>Install <a href="extensions.html#analysis">the current CI Analysis release</a> in the Extension Manager. Open <strong>Extensions → CI Analysis → Interactive Analysis…</strong> to plot measurements directly. Check that the selected Python environment has NumPy and Matplotlib.</p>
+  <p>For a workflow, install <a href="extensions.html#workflow">the current CI Workflow release</a> and add <strong>Interactive Analysis</strong>. Connect Measurements to the step and use its Settings to build plots. <a href="workflow.html#interactive-analysis">Interactive Analysis workflow guide</a></p>
 </section>
 <section class="panel prose" id="r">
   <h2>Set up R for CI Analysis</h2>

@@ -116,7 +116,7 @@
     "icon": "cells",
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
-    "description": "Use the native QuPath detector to create a whole-image annotation and cell objects on the first Z plane at the first time point. Requires CI Workflow 0.1.37. No Python or external model is needed.",
+    "description": "Use the native QuPath detector to create a whole-image annotation and cell objects on the first Z plane at the first time point. This built-in CI Workflow step requires neither Python nor an external model.",
     "usage": "Set the image type and calibration first. In Settings choose the stain or fluorescence channel. Check resolution, background, nucleus area, threshold and expansion. Keep Make measurements on to connect Measurements. Existing objects are preserved unless the image source clears them. Repeated runs can create duplicates."
   },
   {
@@ -197,7 +197,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["RESULTS"],
     "description": "Build histograms, box and violin plots, bar charts, scatter and density plots, spatial measurement maps, group percentages or plate heatmaps. Filter image groups and classifications, compare conditions, preview edits and view the last run from Settings.",
-    "usage": "Run once to collect measurements. With CI Analysis 0.5.13, choose observations per object or image, a threshold and an axis where applicable. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Runs shows the size of each stored run including its analysis archive. Images appears only for separate image output. Choose Time series for counts or a measurement average or median over time. Spatial maps use the selected time point. You can leave this step unconfigured for the first pass. Add plots once measurements exist."
+    "usage": "Run once to collect measurements. Choose observations per object or per image. Set the threshold and Y axis where available. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Runs shows the size of each stored run including its analysis archive. Images appears only for separate image output. Choose Time series for counts or a measurement average or median over time. Spatial maps use the selected time point. You can leave this step unconfigured for the first pass. Add plots once measurements exist."
   },
   {
     "kind": "ANALYSIS",
@@ -206,7 +206,7 @@
     "icon": "analysis",
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS","RESULTS"],
     "outputs": ["RESULTS"],
-    "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Use the Image group column to compare conditions. Results can include text, tables, plots and images.",
+    "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Use the Image group column to compare conditions. Results can include text, tables, plots, images and GIF movies.",
     "usage": "Choose Python, R or QuPath Groovy and check your column names. Use Results to inspect output, then connect Results to Save Results. After edits, Results still opens the previous archive. Run the edited workflow to replace the displayed results. Write animated GIF files into output for a Movies tab. Connected GIFs appear in request.movies. Enable trusted scripts explicitly in Test mode."
   },
   {
@@ -226,7 +226,7 @@
     "icon": "report",
     "inputs": ["RESULTS"],
     "outputs": [],
-    "description": "Write selected text, tables, plots and images to the workflow run folder. Choose the contents of an optional PDF separately.",
+    "description": "Write selected text, tables, plots, images and GIF movies to the workflow run folder. Choose the contents of an optional PDF separately.",
     "usage": "Connect Results from an analysis. Select file outputs and PDF contents independently. Check the dated run folder inside the project. The images option includes GIF movies as loose files. A PDF cannot play an animation."
   },
   {
