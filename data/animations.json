@@ -315,12 +315,12 @@
     "slug": "jump-plate",
     "category": "Plate",
     "title": "Explore a JUMP plate",
-    "description": "Inspect 30 sampled wells and their condition map. Follow one field, then compare nuclear area across the recorded wells.",
+    "description": "Play any of 30 recorded wells. Compare its nuclear outlines with the same plate-wide area analysis.",
     "poster": 0,
     "seconds": 36,
     "steps": 3,
     "scenes": 6,
-    "size": 628883,
-    "sha256": "e55db82b2aa3c13fa02e1c97c744923674cba3df73cb190d43e5a1deeb3cc6d8"
+    "size": 1843670,
+    "sha256": "17e0ac7ca2ab922125bb25ddc0c784a3bfb9384a8fa270e08f6f325ef8acb59f"
   }
 ]
