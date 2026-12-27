@@ -346,7 +346,7 @@ def animations():
 
     kinds = ["All", "Tracking", "Tissue", "Time series", "Restoration", "Groups", "Plate"]
     filters = "".join(f'<button type="button" data-choice="{kind}" aria-pressed="{str(kind=="All").lower()}">{kind}</button>' for kind in kinds)
-    order = ["demo-12", "jump-plate", "demo-03", "demo-16"]
+    order = ["demo-12", "jump-fields", "jump-plate", "demo-16", "demo-03"]
     cards = "".join(card(by_slug[s], s=="demo-12") for s in order + [s for s in by_slug if s not in order])
     return f'''<section class="replay-gallery" aria-label="Animated workflows">
       <div class="replay-tools" hidden><div class="replay-filters" role="group" aria-label="Filter by topic">{filters}</div>
@@ -363,7 +363,7 @@ def animations():
       </dialog>
       <section class="panel prose"><h2>About the demonstrations</h2>
         <p>These are teaching examples. A replay follows one input. A group or plate result may include all images in the recorded run. Use <strong>About this run</strong> in the player for image credits and the processing notes. Playback never runs the original scripts.</p>
-        <p>The plate example uses 30 wells from plate BR00116991 in the <a href="https://broadinstitute.github.io/cellpainting-gallery/complete_datasets.html">JUMP Pilot dataset</a> (Broad Institute, Cell Painting Gallery, CC0). Click a well to replay its field and use Plate to return. The area threshold is illustrative. The five group examples compare pairs of compounds with DMSO.</p>
+        <p>The two plate examples use different selections from BR00116991 in the <a href="https://broadinstitute.github.io/cellpainting-gallery/complete_datasets.html">JUMP Pilot dataset</a> (Broad Institute, Cell Painting Gallery, CC0). One shows 30 wells. The other shows six wells with three fields each. Use Field to switch between recordings and Plate to return. The area threshold is illustrative. The five group examples compare pairs of compounds with DMSO.</p>
         <p>The microscopy images and their derived previews retain their individual terms. See the credits in each file for the source and licence. To make your own, follow the <a href="workflow.html#animated-export">animated export guide</a>.</p>
       </section>
       </section>'''

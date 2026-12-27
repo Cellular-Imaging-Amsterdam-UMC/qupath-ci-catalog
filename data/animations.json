@@ -322,5 +322,17 @@
     "scenes": 6,
     "size": 1843670,
     "sha256": "17e0ac7ca2ab922125bb25ddc0c784a3bfb9384a8fa270e08f6f325ef8acb59f"
+  },
+  {
+    "slug": "jump-fields",
+    "category": "Plate",
+    "title": "Choose a field in a well",
+    "description": "Choose one of three fields in each of six wells. Follow the nuclear outlines and compare the same heatmap across all 18 fields.",
+    "poster": 0,
+    "seconds": 36,
+    "steps": 3,
+    "scenes": 6,
+    "size": 1242472,
+    "sha256": "bb12388bf52baa5b93d392a8a59c1d4e46290e6e8e7623d23a466ee8d4a12fb5"
   }
 ]
