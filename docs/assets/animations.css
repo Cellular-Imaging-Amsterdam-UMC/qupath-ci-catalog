@@ -1,0 +1,63 @@
+.page-intro{padding:clamp(2rem,4vw,3.8rem) 0 1.65rem}
+.page-intro h1{font-size:clamp(2.4rem,5vw,4.7rem);letter-spacing:-.06em}
+.page-intro p{max-width:62ch;font-size:1.13rem;margin-top:.7rem}
+.replay-tools,.replay-filters,.replay-bar,.replay-summary{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.replay-tools,.replay-summary{justify-content:space-between}
+.replay-tools{gap:1rem}
+.replay-filters button,.replay-bar button,#replay-search{border-radius:2rem;color:var(--text);background:var(--surface);border:1px solid var(--line);font-size:.92rem;padding:.48rem .96rem}
+.replay-filters button:is(:hover,[aria-pressed=true]){background:var(--green);color:#08241a}
+#replay-search{width:min(100%,17rem)}
+.replay-summary{font-size:.87rem;color:var(--muted);margin:1.2rem 0 .75rem}
+#replay-count{font-weight:600;color:var(--green)}
+.replay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem}
+.replay-card{border:1px solid #354d43;background:linear-gradient(130deg,#1b2b24,#131d19);border-radius:1rem;overflow:hidden;position:relative;display:grid;transition:border-color .2s}
+.replay-card:is(:hover,:focus-within){border-color:#85dcb0}
+.replay-link{color:inherit;text-decoration:none;display:flex;flex-direction:column;min-width:0}
+.replay-link:focus-visible{outline-offset:-4px}
+.poster{position:relative;overflow:hidden;background:#050d10;aspect-ratio:1.85}
+.poster img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.replay-card[data-kind=Plate] .poster img{object-fit:contain}
+.replay-link:hover .poster img{transform:scale(1.035)}
+.replay-copy{padding:1.25rem 1.38rem;flex:1;display:flex;align-items:start;gap:.5rem;min-width:0}
+.replay-copy{flex-direction:column}
+.replay-meta{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;font-weight:650;color:var(--green)}
+.replay-copy h3{font-size:clamp(1.23rem,2vw,1.53rem);overflow-wrap:anywhere}
+.replay-copy p{color:#c1d3cb;font-size:.965rem;line-height:1.5;margin:0 0 .5rem}
+.replay-facts{margin-top:auto;color:var(--muted);font-size:.85rem;padding-right:5.3rem}
+.replay-download{position:absolute;bottom:.96rem;right:.9rem;font-size:.85rem;padding:.29rem .42rem;text-decoration:none;font-weight:650}
+.replay-download:hover{text-decoration:underline}
+.replay-play,.replay-time{display:flex;position:absolute;align-items:center;justify-content:center;bottom:.9rem;background:#061812df}
+.replay-play{left:1.05rem;width:2.7rem;height:2.7rem;border-radius:50%;border:1px solid #d5fbeaaf;color:#f0fff9}
+.replay-play svg{width:1.28rem}
+.replay-time{font-size:.82rem;font-variant-numeric:tabular-nums;right:1rem;padding:.18rem .56rem;border-radius:6px;color:white}
+.replay-link:hover .replay-play,.spotlight .replay-play{background:var(--green);color:#0a2017}
+.spotlight{grid-column:1/-1}
+.spotlight .replay-link{display:grid;grid-template-columns:1.17fr 1fr}
+.spotlight .poster{height:100%;aspect-ratio:auto;min-height:320px}
+.spotlight .replay-copy{padding:clamp(1.7rem,3vw,3.2rem);justify-content:center;gap:1rem}
+.spotlight h2{font-size:clamp(2rem,3vw,3rem);letter-spacing:-.05em;max-width:17ch;text-wrap:balance}
+.spotlight .replay-copy p{font-size:1.08rem;max-width:40ch}
+.spotlight .replay-play{width:3.5rem;height:3.5rem;left:1.35rem;bottom:1.2rem}
+.spotlight .replay-facts{margin-top:0}
+.spotlight .replay-download{bottom:1.3rem}
+#replay-view{width:96vw;height:95dvh;max-width:1700px;max-height:100dvh;border:1px solid #47645e;padding:0;border-radius:14px;overflow:hidden;background:#0b141a;color:var(--text)}
+#replay-view[open]{display:flex;flex-direction:column}
+#replay-view::backdrop{background:#010a09e8}
+.replay-bar{padding:.35rem .7rem .35rem 1.2rem;border-bottom:1px solid #38514d;gap:1rem;font-size:.9rem}
+.replay-bar a{margin-left:auto;text-decoration:none}
+#replay-host{flex:1;min-height:0}
+#replay-host iframe{width:100%;height:100%;border:0}
+html:has(#replay-view[open]){overflow:hidden}
+.no-replays{padding:2rem 0;color:var(--muted)}
+@media(max-width:62rem){.replay-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:46rem){
+ .replay-grid{grid-template-columns:1fr}
+ .spotlight .replay-link{display:flex}
+ .spotlight .poster{min-height:0;height:auto;aspect-ratio:1.85}
+ .spotlight .replay-copy{padding:1.35rem;gap:.6rem}
+ .spotlight h2{font-size:1.7rem}
+ .spotlight .replay-download{bottom:1rem}
+ .replay-filters button{padding:.4rem .8rem}
+ #replay-search{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.poster img{transition:none}.replay-link:hover .poster img{transform:none}}

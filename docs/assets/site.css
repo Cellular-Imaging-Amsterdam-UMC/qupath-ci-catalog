@@ -159,3 +159,6 @@ details p:last-child{margin-bottom:.25rem}
   .top nav a{padding:.28rem .1rem;text-align:center;font-size:clamp(.72rem,3.55vw,.9rem)}
   html{scroll-padding-top:9rem}
 }
+
+.gallery-entry{margin:1rem 0;font-weight:650}
+@media(min-width:57rem) and (max-width:72rem){.top-inner{gap:.65rem;flex-wrap:wrap;padding:.65rem 0}.top nav{order:3;flex:0 0 100%;flex-wrap:wrap}}

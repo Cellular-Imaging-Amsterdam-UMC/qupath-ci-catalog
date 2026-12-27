@@ -70,3 +70,7 @@ Commit the source changes, generated `catalog.json` and generated Pages files. G
 ## License
 
 The catalog and documentation use [MIT](LICENSE). Each extension and model retains its published license. [QuPath project](https://qupath.github.io/) · [QuPath GPL license](https://github.com/qupath/qupath/blob/main/LICENSE)
+
+## Animation gallery
+
+The gallery uses reviewed self-contained HTML exports and posters in `docs/replays/`. The allowlist in `data/animations.json` records the public demos, file sizes and checksums. Check source credits, redistribution terms, table excerpts and exported metadata before adding a file. Keep private plate data out of Pages. Add the poster and replay together, then run the site checks. Use `#play` for direct playback and omit it to open paused.

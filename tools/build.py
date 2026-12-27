@@ -22,7 +22,7 @@ PORTS = {
     "RESULTS": ("result-port", "Results"),
 }
 PAGES = [("index.html", "Overview"), ("install.html", "Install"), ("extensions.html", "Extensions"),
-         ("workflow.html", "Workflow"), ("measurements.html", "Measurements"), ("training.html", "Training")]
+         ("workflow.html", "Workflow"), ("animations.html", "Animations"), ("measurements.html", "Measurements"), ("training.html", "Training")]
 e = html.escape
 
 SCREENS = {
@@ -92,6 +92,9 @@ def catalog_json():
 def shell(filename, title, lead, content):
     measurement_assets = ('<link rel="stylesheet" href="assets/measurements.css">'
                           '<script src="assets/measurements.js" defer></script>') if filename == "measurements.html" else ""
+    if filename == "animations.html":
+        measurement_assets = ('<link rel="stylesheet" href="assets/animations.css">'
+                              '<script src="assets/animations.js" defer></script>')
     navigation = "".join(f'<a href="{path}"' + (' aria-current="page"' if filename == path else '')
                          + f'>{label}</a>' for path, label in PAGES)
     return f'''<!doctype html>
@@ -139,6 +142,7 @@ def home():
       <p class="lead">Use the CI extensions directly in <a href="https://qupath.github.io/">QuPath</a>. Add CI Workflow when you want to automate several steps.</p>
       <div class="primary-actions"><a class="primary" href="install.html">Install the catalog</a>
       <a class="secondary" href="extensions.html">Browse all {len(EXTENSIONS)} extensions</a></div>
+      <p class="gallery-entry"><a href="animations.html">▶ &nbsp; Watch animated workflows</a></p>
       {catalog_copy()}
     </div><aside class="graph-panel" aria-labelledby="graph-caption">
       <div class="graph-top"><h2 id="graph-caption">Example workflow</h2><button class="play" type="button" data-play hidden>Trace steps</button></div>
@@ -296,10 +300,81 @@ def file_content(name):
     return content
 
 
+def animations():
+    import hashlib
+    demos = json.loads((ROOT / "data/animations.json").read_text(encoding="utf-8"))
+    by_slug = {d["slug"]: d for d in demos}
+    if len(by_slug) != len(demos):
+        raise ValueError("Duplicate animation")
+    for d in demos:
+        slug = d["slug"]
+        if not re.fullmatch(r"[a-z0-9-]+", slug):
+            raise ValueError("Invalid animation slug")
+        video = DOCS / "replays" / (slug + ".html")
+        if not video.with_suffix(".jpg").is_file() or video.stat().st_size != d["size"]:
+            raise ValueError(f"Check the poster and file size for {slug}")
+        if hashlib.sha256(video.read_bytes()).hexdigest() != d["sha256"]:
+            raise ValueError(f"Verify the reviewed animation for {slug}")
+    for path in (DOCS / "replays").iterdir():
+        if path.stem not in by_slug or path.suffix not in (".html", ".jpg"):
+            raise ValueError("Unlisted replay asset " + path.name)
+
+    def card(d, featured=False):
+        slug = d["slug"]
+        title = e(d["title"])
+        duration = f'{d["seconds"] // 60}:{d["seconds"] % 60:02}'
+        url = f'replays/{slug}.html'
+        heading = "h2" if featured else "h3"
+        label = "Featured · " if featured else ""
+        load = "eager" if featured else "lazy"
+        code = slug.replace("demo-", "").replace("groups-", "G").replace("jump-plate", "HCS")
+        return f'''<article class="replay-card{' spotlight' if featured else ''}" data-kind="{e(d['category'])}" data-id="{slug}">
+          <a class="replay-link" href="{url}#play" aria-label="Play {title}">
+            <div class="poster"><img src="replays/{slug}.jpg" alt="" loading="{load}" decoding="async">
+              <span class="replay-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.8 20 12 6 20.2Z"/></svg></span>
+              <span class="replay-time">{duration}</span>
+            </div>
+            <div class="replay-copy">
+              <span class="replay-meta">{label}{e(d['category'])} &nbsp; / &nbsp; {code}</span>
+              <{heading}>{title}</{heading}>
+              <p>{e(d["description"])}</p>
+              <span class="replay-facts">{d["steps"]} steps &nbsp; · &nbsp; {d["scenes"]} scenes</span>
+            </div>
+          </a>
+          <a class="replay-download" download href="{url}" aria-label="Download {title} as HTML">{d["size"]/1_000_000:.1f} MB ↓</a>
+        </article>'''
+
+    kinds = ["All", "Tracking", "Tissue", "Time series", "Restoration", "Groups", "Plate"]
+    filters = "".join(f'<button type="button" data-choice="{kind}" aria-pressed="{str(kind=="All").lower()}">{kind}</button>' for kind in kinds)
+    order = ["demo-12", "jump-plate", "demo-03", "demo-16"]
+    cards = "".join(card(by_slug[s], s=="demo-12") for s in order + [s for s in by_slug if s not in order])
+    return f'''<section class="replay-gallery" aria-label="Animated workflows">
+      <div class="replay-tools" hidden><div class="replay-filters" role="group" aria-label="Filter by topic">{filters}</div>
+        <input type="search" placeholder="Search demos…" aria-label="Search animations" id="replay-search"></div>
+      <div class="replay-summary"><span id="replay-count" role="status">{len(demos)} workflows</span>
+        <span>Choose a card to play · Use ↓ to save a single HTML file</span></div>
+      <div class="replay-grid">{cards}</div>
+      <p class="no-replays" hidden>No matches. Clear the search or choose another topic.</p>
+      <dialog id="replay-view" aria-labelledby="replay-current">
+        <div class="replay-bar"><strong id="replay-current"></strong>
+          <a target="_blank" rel="noopener" id="replay-tab">Open in new tab ↗</a>
+          <button type="button" id="replay-close" aria-label="Close presentation">✕</button>
+        </div><div id="replay-host"></div>
+      </dialog>
+      <section class="panel prose"><h2>About the demonstrations</h2>
+        <p>These are teaching examples. A replay follows one input. A group or plate result may include all images in the recorded run. Use <strong>About this run</strong> in the player for image credits and the processing notes. Playback never runs the original scripts.</p>
+        <p>The plate example uses 30 wells from plate BR00116991 in the <a href="https://broadinstitute.github.io/cellpainting-gallery/complete_datasets.html">JUMP Pilot dataset</a> (Broad Institute, Cell Painting Gallery, CC0). The overview shows the included fields. The area threshold is illustrative. The five group examples compare pairs of compounds with DMSO.</p>
+        <p>The microscopy images and their derived previews retain their individual terms. See the credits in each file for the source and licence. To make your own, follow the <a href="workflow.html#animated-export">animated export guide</a>.</p>
+      </section>
+      </section>'''
+
+
 def output_files():
     yield ROOT / "catalog.json", catalog_json()
     yield DOCS / "catalog.json", catalog_json()
     yield DOCS / "index.html", shell("index.html", "QuPath CI Extensions", DATA["description"], home())
+    yield DOCS / "animations.html", shell("animations.html", "Animated workflows",
+        "Play microscopy workflows in your browser.", intro("Animated workflows", "Follow a microscopy image from the first processing step to the final measurements. Pause, inspect a frame or jump to a result.") + animations())
     descriptions = {
         "install": ("Install the catalog", "Set up the extensions and the Python, model or OMERO dependencies your analysis needs."),
         "extensions": ("Extension guide", f"Explore all {len(EXTENSIONS)} CI extensions, their requirements and workflow steps."),
