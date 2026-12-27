@@ -7,7 +7,7 @@
     "inputs": [],
     "outputs": ["IMAGES"],
     "description": "Choose project images and assign optional groups such as Control or Treatment. Each group is stored with its project image and passed to derived images and measurement tables. You can clear existing objects at the start of a run.",
-    "usage": "Move the images to Selected. A workflow with an explicit projectImages list restores the selection when every project entry ID and name matches. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Use the eye icon to follow the active step on the same project image. During a verified continuation of parallel segmentations, initial object cleanup is skipped. A fresh run can repeat configured cleanup after reopening. Leave both delete options off to keep existing objects. Enable Remember these images in the saved workflow to restore the ordered selection in this project. Headless and MCP calls retain their explicit inputs. Test mode can copy one selected image, a rectangle or a frame interval into a temporary project. Use Runs → Export animated workflow to present one recorded image. Estimated HTML updates as you adjust resolution, frames and included results. The choice changes the replay only. Analysis results keep their original scope."
+    "usage": "Move the images to Selected. A workflow with an explicit projectImages list restores the selection when every project entry ID and name matches. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Use the eye icon to follow the active step on the same project image. During a verified continuation of parallel segmentations, initial object cleanup is skipped. A fresh run can repeat configured cleanup after reopening. Leave both delete options off to keep existing objects. Enable Remember these images in the saved workflow to restore the ordered selection in this project. Headless and MCP calls retain their explicit inputs. Test mode can copy one selected image, a rectangle or a frame interval into a temporary project. Use Runs → Export animated workflow to present one recorded image. Estimated HTML updates as you adjust resolution, frames and included results. The choice changes the replay only. Analysis results keep their original scope. After changing the image selection or image groups, run the workflow again before using Run analysis only."
   },
   {
     "kind": "HCS_PLATE",
@@ -17,7 +17,7 @@
     "inputs": [],
     "outputs": ["IMAGES","OBJECTS"],
     "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. In a plate-only workflow the fields can be kept outside the main image list. Even with reuse enabled, the plate source rechecks the selection. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects.",
-    "usage": "In CI Workflow 0.1.38 new HCS Plate steps start with Keep fields in project off. This uses a separate field project. Enable the option on every plate when combining plate and project sources. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step. In Test mode choose one selected well. Its fields from the selected replicates are routed to processing. Enable Plate overview and template for one field per recorded well. For more, set Fields per well to a limit or All. Extra fields (px) applies to all fields except the starting field. Choose Automatic or a separate longest side and check Estimated HTML. Choose a thumbnail, use Field to switch within a well, or use Plate to return. The run-wide results stay unchanged."
+    "usage": "In CI Workflow 0.1.38 new HCS Plate steps start with Keep fields in project off. This uses a separate field project. Enable the option on every plate when combining plate and project sources. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step. In Test mode choose one selected well. Its fields from the selected replicates are routed to processing. Enable Plate overview and template for one field per recorded well. For more, set Fields per well to a limit or All. Extra fields (px) applies to all fields except the starting field. Choose Automatic or a separate longest side and check Estimated HTML. Choose a thumbnail, use Field to switch within a well, or use Plate to return. The run-wide results stay unchanged. Check inputs estimates full plate volumes using planned fields per well and replicate."
   },
   {
     "kind": "CALIBRATION",
@@ -36,8 +36,8 @@
     "icon": "lens",
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
-    "description": "Check calibration, required channel names and sampled saturation. A failed check can continue, skip the image or stop the run.",
-    "usage": "Pick the required channels and decide how to handle a failed image. Try the skip policy on a small batch first."
+    "description": "Check calibration, required channel names and saturation across the full image or a quick sample. A failed check can continue, skip the image or stop the run.",
+    "usage": "Pick the required channels and decide how to handle a failed image. Try the skip policy on a small batch first. Full scan reads all planes by tile. Quick sample may miss clipped regions. See image-check.json for coverage and the worst frame."
   },
   {
     "kind": "HCS_PLATE_QUALITY",
@@ -47,7 +47,7 @@
     "inputs": ["IMAGES","OBJECTS"],
     "outputs": ["IMAGES"],
     "description": "Review time points, coverage and optional cell counts by well. Open Results for heatmaps and skipped-field details.",
-    "usage": "Connect the HCS source and inspect Results for missing coverage before processing an entire plate. Reopen the saved heatmap from the step and use the field and well CSV links for numerical values. A plate integrity check can still read fields outside the test well."
+    "usage": "Connect the HCS source and inspect Results for missing coverage before processing an entire plate. Reopen the saved heatmap from the step and use the field and well CSV links for numerical values. A plate integrity check can still read fields outside the test well. An input with no readable original HCS fields now reports an error."
   },
   {
     "kind": "IMAGE_PREPARATION",
@@ -57,7 +57,7 @@
     "inputs": ["IMAGES","OBJECTS"],
     "outputs": ["IMAGES"],
     "description": "Select or reorder channels, project Z or crop to annotations. Wavelengths and pinhole values follow the selected channels in the new compact OME-Zarr image.",
-    "usage": "Choose the retained channels in output order. Click Run until here to inspect the prepared image without running downstream steps. Confirm that downstream steps use their new names and check crop coordinates before reusing annotations. New steps start with Keep images in project off. After a successful run the image files remain in the run folder."
+    "usage": "Choose the retained channels in output order. Click Run until here to inspect the prepared image without running downstream steps. Confirm that downstream steps use their new names and check crop coordinates before reusing annotations. New steps start with Keep images in project off. After a successful run the image files remain in the run folder. Check inputs looks for missing crop annotations and checks required downstream channels."
   },
   {
     "kind": "UNMIX",
@@ -67,7 +67,7 @@
     "inputs": ["IMAGES"],
     "outputs": ["IMAGES"],
     "description": "Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. The workflow groups channel and Z chunks and retains available optical fields. Check the correction with single-label controls.",
-    "usage": "Use single-stain controls to check the matrix. Inspect the corrected channels for residual signal before segmenting. Detector offsets are optional. The first Z and T plane supplies a single background estimate per selected channel. Manual values use raw intensity units. Verify the matrix and output intercept in the adjacent report. New steps start with Keep images in project off. After a successful run the image files remain in the run folder."
+    "usage": "Use single-stain controls to check the matrix. Inspect the corrected channels for residual signal before segmenting. Detector offsets are optional. The first Z and T plane supplies a single background estimate per selected channel. Manual values use raw intensity units. Verify the matrix and output intercept in the adjacent report. New steps start with Keep images in project off. After a successful run the image files remain in the run folder. Inspect a channel pair for its before and after fit-plane slopes, offsets and clipped target fraction."
   },
   {
     "kind": "DENOISE",
@@ -107,7 +107,7 @@
     "inputs": ["IMAGES"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Create nuclei, cells or spots. Each multi-image Python step reuses its model across images. Automatic expansion uses Python above 2048 pixels on either image axis. Automatic intensity measurements use NumPy for eligible full-resolution batches of 1,024 or more 8-bit cells. Shape features use QuPath.",
-    "usage": "Check the model and channel order on a small field. Set the optional second Cellpose channel to None when it is unused. Check inputs will skip that channel. Large Python predictions tile automatically with context and merge instances before expansion. Enable scoped replacement to rerun a saved workflow. With Reuse unchanged enabled, Run until here can keep the verified detections of a parallel segmentation on the same images. Connect the original image branch separately when an analysis needs both images and segmentation measurements. Dense previews draw small markers across the first Z and T plane. Zoom into the image in QuPath to inspect exact boundaries."
+    "usage": "Check the model and channel order on a small field. Set the optional second Cellpose channel to None when it is unused. Check inputs will skip that channel. Large Python predictions tile automatically with context and merge instances before expansion. Enable scoped replacement to rerun a saved workflow. With Reuse unchanged enabled, Run until here can keep the verified detections of a parallel segmentation on the same images. Connect the original image branch separately when an analysis needs both images and segmentation measurements. Dense previews draw small markers across the first Z and T plane. Zoom into the image in QuPath to inspect exact boundaries. Inspect separates prediction, measurement and save times and reports frames without detections."
   },
   {
     "kind": "WATERSHED",
@@ -147,7 +147,7 @@
     "inputs": ["OBJECTS"],
     "outputs": ["OBJECTS","MEASUREMENTS","RESULTS"],
     "description": "Link detections across a calibrated 2D time series. Each image has independent track IDs. Outputs include per-object tracking measurements, CSV files and optional animated overlays.",
-    "usage": "Project stacks before segmentation. Connect the Objects output of a detector that processes each time point. Use greedy linking for binary divisions and disable division for spots. Send Measurements to Interactive Analysis or Results to CI Analysis. The step uses all saved detections in each input entry. Verify saved tracking settings before starting the first step. Use Validate model and Python environment for a separate offline runtime check. An animated workflow can replay the archived tracking movie and calibrated XY trajectories."
+    "usage": "Project stacks before segmentation. Connect the Objects output of a detector that processes each time point. Use greedy linking for binary divisions and disable division for spots. Send Measurements to Interactive Analysis or Results to CI Analysis. The step uses all saved detections in each input entry. Verify saved tracking settings before starting the first step. Use Validate model and Python environment for a separate offline runtime check. An animated workflow can replay the archived tracking movie and calibrated XY trajectories. Open Track quality in Results to locate unusual steps by frame and track ID."
   },
   {
     "kind": "MEASURE_OBJECTS",
@@ -157,7 +157,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Add shape features, intensity features or both to existing annotations, detections and cells. Intensity uses every channel at full resolution.",
-    "usage": "Choose shape, intensity or both. Verified values can be reused across restarts. Use the eye icon for per-image counts and means. Inspect the resulting object table. Intensity uses all channels."
+    "usage": "Choose shape, intensity or both. Verified values can be reused across restarts. Use the eye icon for per-image counts and means. Inspect the resulting object table. Intensity uses all channels. The status reports the measured object count and the number of images without objects."
   },
   {
     "kind": "EXTRA_MEASUREMENTS",
@@ -167,7 +167,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["OBJECTS","MEASUREMENTS"],
     "description": "Assign detections to cells, nuclei, cytoplasm, annotations or detections. Measure shape, intensity, overlap, neighbors, colocalization or distances. QuPath saves the measurements on the objects.",
-    "usage": "Choose an assignment rule and minimum count. Reuse unchanged checks upstream segmentation settings and saved image data after restart. The preview table shows the number of finite measurements and their mean on the selected field. Positive and Assigned are percentages with separate denominators. Connect Measurements to Interactive Analysis for pooled percentages by well or group, or to compare counts and percentages per field. Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances. Open Settings even before connecting a source. Connect the relevant segmentation branches to select them for assignment."
+    "usage": "Choose an assignment rule and minimum count. Reuse unchanged checks upstream segmentation settings and saved image data after restart. The preview table shows the number of finite measurements and their mean on the selected field. Positive and Assigned are percentages with separate denominators. Connect Measurements to Interactive Analysis for pooled percentages by well or group, or to compare counts and percentages per field. Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances. Open Settings even before connecting a source. Connect the relevant segmentation branches to select them for assignment. Check inputs verifies that colocalization has at least two channels and spatial measurements have calibrated XY."
   },
   {
     "kind": "GROOVY",
@@ -197,7 +197,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": ["RESULTS"],
     "description": "Build histograms, box and violin plots, bar charts, scatter and density plots, spatial measurement maps, group percentages or plate heatmaps. Filter image groups and classifications, compare conditions, preview edits and view the last run from Settings.",
-    "usage": "Run once to collect measurements. Choose observations per object or per image. Set the threshold and Y axis where available. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Runs shows the size of each stored run including its analysis archive. Images appears only for separate image output. Choose Time series for counts or a measurement average or median over time. Spatial maps use the selected time point. You can leave this step unconfigured for the first pass. Add plots once measurements exist."
+    "usage": "Run once to collect measurements. Choose observations per object or per image. Set the threshold and Y axis where available. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Runs shows the size of each stored run including its analysis archive. Images appears only for separate image output. Choose Time series for counts or a measurement average or median over time. Spatial maps use the selected time point. You can leave this step unconfigured for the first pass. Add plots once measurements exist. Run analysis only requires matching upstream settings and source selection. A change to plots alone leaves previous measurements available."
   },
   {
     "kind": "ANALYSIS",
@@ -217,7 +217,7 @@
     "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
     "outputs": [],
     "description": "Write OME-Zarr intensity images, full-resolution instance labels and CSV measurements. The compact layout groups channels and Z within each time point and adds HCS image overviews.",
-    "usage": "Choose a destination and the data to include. Check the exported image, label IDs and CSV rows for one image before exporting the full batch."
+    "usage": "Choose a destination and the data to include. Check the exported image, label IDs and CSV rows for one image before exporting the full batch. Use Inspect → Estimate export to check expected image stores, label layers, tables and approximate uncompressed volume."
   },
   {
     "kind": "SAVE_RESULTS",

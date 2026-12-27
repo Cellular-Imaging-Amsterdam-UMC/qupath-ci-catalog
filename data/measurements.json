@@ -8,6 +8,11 @@
     "tip": "Tracking measurements are stored on existing objects. A track ID is unique within one image and one run. The model predicts links, including divisions when enabled.",
     "rows": [
       [
+        "Track quality",
+        "review flags",
+        "The separate Track quality table lists gaps, tracks with at most three observations, early ends excluding division parents and jumps. The jump threshold is the largest of two pixels on the coarser axis, three times the median displacement per frame and that median plus 5 × 1.4826 × MAD. Each movie uses its finite steps in µm per frame. Flags leave the links unchanged."
+      ],
+      [
         "Tracking: Track ID, Parent ID",
         "identifiers",
         "Parent ID zero marks a root. Both daughter tracks start new IDs at a predicted division. An unmatched detection is a singleton."
@@ -470,7 +475,7 @@
       [
         "Saturated pixels",
         "% per checked channel",
-        "Image Quality Check tests finite samples ≥ the ceiling. Samples come from up to 4 × 4 patches of at most 32 × 32 pixels, up to 4 Z planes and 3 timepoints. Failure occurs above the allowed percentage. Use the actual detector ceiling for lower-bit data stored in a wider type. Float data requires an explicit ceiling."
+        "Full scan counts every finite pixel at or above the ceiling across all Z planes and frames. Quick sample estimates the same fraction from up to 4 × 4 patches of at most 32 × 32 pixels, up to 4 Z planes and 3 timepoints. Failure occurs above the allowed percentage. Use the actual detector ceiling for lower-bit data stored in a wider type. Float data requires an explicit ceiling."
       ],
       [
         "Required channels and calibration",

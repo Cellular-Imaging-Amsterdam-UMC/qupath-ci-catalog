@@ -290,7 +290,7 @@ def file_content(name):
             ("image-groups.png", "Control and Treated groups assigned to two selected project images."),
             ("analysis-groups.png", "Interactive Analysis compares two image groups and two classifications with a box plot.")))
         content = content.replace("{{WORKFLOW_SCREENSHOTS}}", screenshots(
-            ("image-quality.png", "Image Quality Check settings from the CI Workflow workspace."),
+            ("image-quality.png", "Image Quality Check with full tiled saturation scanning and the optional Quick sample control."),
             ("image-preparation.png", "Image Preparation offers channel, projection and crop controls."),
             ("analysis.png", "CI Analysis step settings show the routed inputs and Python script."),
             ("save-results.png", "Save Results lets you select files and PDF contents independently."),

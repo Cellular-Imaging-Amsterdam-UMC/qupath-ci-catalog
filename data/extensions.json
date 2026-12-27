@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.44",
+      "tag": "v0.1.45",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -60,7 +60,8 @@
         "Choose Open to select a project workflow or Save As to name a copy. Drag a card border to preview its dimensions and release to resize. Use the chevron in the header to collapse the window and return to the image. Expand it to restore your layout. Results can show the last saved run while you edit.",
         "Add Watershed Cell Detection to run the native QuPath detector. Connect Images, choose the stain or channel, and send Measurements to Interactive Analysis. No Python environment or model is required for this step.",
         "Route segmented Objects to CI Trackastra, Measurements to Interactive Analysis and Results to CI Analysis to combine motion with coverage.",
-        "Use Check inputs to review metadata and resources. Use Test on a copy for a saved image, crop, frame range or HCS well. Trusted scripts are opt-in. Test never calls Send to OMERO."
+        "Use Check inputs to review metadata and resources. Use Test on a copy for a saved image, crop, frame range or HCS well. Trusted scripts are opt-in. Test never calls Send to OMERO.",
+        "Select a card heading for counts, timings, cache details and connection information in Inspect. Select Export and choose Estimate export for a storage estimate."
       ],
       "needs": [
         "Install the extensions that supply the steps you use. Built-in steps are included with CI Workflow.",
@@ -95,7 +96,7 @@
     {
       "slug": "hcs-ome-zarr",
       "name": "CI HCS",
-      "tag": "v0.1.20",
+      "tag": "v0.1.21",
       "stage": "inspect",
       "icon": "plate",
       "summary": "Browse high-content screening plates, select wells and check plate quality.",
@@ -109,7 +110,8 @@
         "In HCS Plate, add replicate plates of the same size, then use one plate map or CSV template. Missing or unreadable sources are recorded in hcs-input.json. Every readable field keeps its replicate number.",
         "Enable Import segmentation labels as QuPath objects to add native cells or detections from available OME-Zarr masks.",
         "Run HCS Plate Quality on the entire plate. Connect object input for cell metrics. Results shows heatmaps, gradients and damaged fields that were skipped. A valid empty mask contributes zero cells.",
-        "Reopen HCS Plate Quality results to review the well heatmap and CSV links. The report uses the same sans-serif typeface as the extension, including when you view earlier reports in QuPath."
+        "Reopen HCS Plate Quality results to review the well heatmap and CSV links. The report uses the same sans-serif typeface as the extension, including when you view earlier reports in QuPath.",
+        "Use CI Workflow 0.1.45 to estimate volumes for all planned fields and replicates. Supply original plate fields for HCS Plate Quality."
       ],
       "needs": [
         "Use OME-Zarr 0.4 with Zarr v2 or the original Pico index and its companion image files. Use CI OMERO and an active connection for OMERO plates.",
@@ -195,7 +197,7 @@
     {
       "slug": "spectral-unmixing",
       "name": "CI Spectral Unmixing",
-      "tag": "v0.1.5",
+      "tag": "v0.1.6",
       "stage": "prepare",
       "icon": "channels",
       "summary": "Correct channel bleed-through in multichannel fluorescence data.",
@@ -205,7 +207,8 @@
         "Choose a detector background. New dialogs estimate the first percentile per selected channel on the fitting plane. Use measured offsets when the fitting area lacks dark pixels. Choose None for previously corrected data.",
         "Fit inside a selected annotation when the calibration region should determine the coefficients. The derived image contains all Z slices and time points. Review it alongside the JSON report.",
         "Use single-label controls when validating an estimated correction and inspect the same regions before and after the operation.",
-        "Keep the original detector baseline or remove it from the output. The JSON report records the offsets and intercepts. Older workflow files keep the original behaviour until you choose a background mode."
+        "Keep the original detector baseline or remove it from the output. The JSON report records the offsets and intercepts. Older workflow files keep the original behaviour until you choose a background mode.",
+        "Review the validation array in the JSON report for offsets, clipping and slopes before and after correction. The workflow Inspector displays the first eight pairs."
       ],
       "needs": [
         "Requires multichannel fluorescence input. The Java extension uses the Bio-Formats writer for stand-alone image output."
@@ -224,7 +227,7 @@
     {
       "slug": "dl-segmentation",
       "name": "CI Deep Learning Segmentation",
-      "tag": "v0.4.16",
+      "tag": "v0.4.17",
       "stage": "objects",
       "icon": "cells",
       "summary": "Detect nuclei, cells or spots using pretrained and custom models.",
@@ -235,7 +238,8 @@
         "Set a positive expansion distance in micrometers to create QuPath cells with nuclei. Automatic uses Python if either original image dimension exceeds 2048 pixels and QuPath otherwise. Advanced settings lets you fix the method and adjust Maximum cell size (× nucleus), which defaults to 3×.",
         "Large Python predictions read overlapping XY tiles up to 2048 pixels per side. The worker retries smaller tiles after recognized allocation errors. Leave Intensity measurement method on Automatic to batch full-resolution measurements for 1,024 or more 8-bit cells. Both methods use QuPath masks and sample variance. Shape features always use QuPath.",
         "Use Model Manager to organize project, personal and shared models and save channel and model settings as presets. Use Compare models to review A/B overlays on the same field.",
-        "Keep training and validation rectangles separate. Use the chevron in the Training header to keep the toolbar, counters, run status and Stop visible while making more room in the viewer."
+        "Keep training and validation rectangles separate. Use the chevron in the Training header to keep the toolbar, counters, run status and Stop visible while making more room in the viewer.",
+        "Open Inspect in CI Workflow 0.1.45 for per-step timing and the number of frames with no detections. See segmentation-metrics.json for per-frame counts."
       ],
       "needs": [
         "Spotiflow reads extracted local models from models/spotiflow in Standalone Full.",
@@ -306,7 +310,7 @@
     {
       "slug": "trackastra",
       "name": "CI Trackastra",
-      "tag": "v0.1.1",
+      "tag": "v0.1.2",
       "stage": "objects",
       "icon": "tracks",
       "summary": "Link cells, nuclei or spots through time and inspect trajectory tables and overlay movies.",
@@ -315,7 +319,8 @@
         "Save a calibrated project image with one Z plane, at least two time points and detections. If needed, use Image Preparation to project a volume before segmentation.",
         "Choose Validate model and Python environment. Select general_2d or ctc and the appropriate device. For spots, disable division. Tracking uses every saved detection on the image and replaces prior Tracking measurements.",
         "Select the intensity channel, starting at 1. Run tracking. Inspect the results folder or open Results in CI Workflow. Unmatched detections can form one-frame tracks. Inspect the movie before interpreting motion.",
-        "The workflow checks the saved channel number, model, movie, device and division settings before execution. Choose Example Groovy script… for a standalone example."
+        "The workflow checks the saved channel number, model, movie, device and division settings before execution. Choose Example Groovy script… for a standalone example.",
+        "Review Track quality in Results for gaps, short tracks, early ends and large jumps. Select the step heading to see totals in CI Workflow 0.1.45."
       ],
       "needs": [
         "QuPath 0.7 with Python 3.12, PyTorch, Trackastra 0.5.6, Dask and Pillow. Use the Standalone Full installer and tools/Install-TrackastraModels.ps1. Other installations can set QUPATH_FULL_PYTHON and CI_TRACKASTRA_MODELS to their interpreter and model directory.",
