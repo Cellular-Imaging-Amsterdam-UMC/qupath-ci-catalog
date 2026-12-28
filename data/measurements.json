@@ -593,5 +593,290 @@
         "Add this vector to the unmixing matrix multiplied by the measured pixel vector before clipping."
       ]
     ]
+  },
+  {
+    "id": "drift",
+    "title": "Image drift",
+    "step": "DRIFT_CORRECTION",
+    "source": "CI Drift Correction",
+    "icon": "drift",
+    "tip": "The CSV beside each output uses observed motion measured relative to frame 1. This describes the specimen image and may include real biological motion. Review the reference channel before interpreting the correction.",
+    "rows": [
+      [
+        "Frame and Reference frame",
+        "one-based indices",
+        "Each row describes one output time point. FIRST compares with frame 1. PREVIOUS compares with the preceding frame and accumulates the translations."
+      ],
+      [
+        "Time s",
+        "seconds",
+        "The time recorded in the source image converted to seconds. Empty when a timestamp is unavailable."
+      ],
+      [
+        "Drift X px, Drift Y px, Drift Z planes",
+        "pixels and planes",
+        "Positive values represent movement right, down and toward higher Z indices. Mean or maximum Z projections are correlated for XY. In XYZ mode, Y projections of laterally aligned stacks are compared for Z. The XY-only mode uses zero Z shift."
+      ],
+      [
+        "Drift X um, Drift Y um, Drift Z um",
+        "µm",
+        "Each drift is multiplied by the corresponding pixel width, height or plane spacing. Missing physical calibration leaves the corresponding value empty."
+      ],
+      [
+        "Correction X px, Correction Y px, Correction Z planes",
+        "pixels and planes",
+        "The negative of the cumulative drift. The same translation is applied to every channel with linear interpolation and zero fill outside the source."
+      ],
+      [
+        "XY correlation and Z correlation",
+        "unitless",
+        "Overlap-normalized cross-correlation at the best integer position. The reference score is 1. Z correlation is empty in XY mode."
+      ],
+      [
+        "XY downsample",
+        "integer factor",
+        "Block averaging bounds the largest XY projection axis at 1024 pixels. Shifts are converted back to original pixels. Z sampling is unchanged."
+      ],
+      [
+        "Review",
+        "flag",
+        "Search limit reached means a best peak is at the search boundary. Low correlation flags a peak below 0.25. A flagged correction is retained for review."
+      ]
+    ]
+  },
+  {
+    "id": "measure-frames",
+    "title": "Frame and volume measurements",
+    "step": "MEASURE_FRAMES",
+    "source": "Measure Frames",
+    "icon": "frames",
+    "tip": "Each result is a locked annotation of class Frame measurements on the first Z plane at the measured time. Annotation mode uses each region’s XY footprint independently across time. Overlapping regions can share pixels.",
+    "rows": [
+      [
+        "Frame index, Time (s), Time (min), Time (h)",
+        "frame, chosen unit",
+        "Frame index starts at one. Explicit frame times use the selected unit and must increase strictly. Otherwise convert valid image times relative to the first frame. Without valid times only the frame index is available."
+      ],
+      [
+        "finite samples, threshold",
+        "count, raw units",
+        "A column per stored channel or supplied alias. Count finite samples inside the region by pixel centre, at original XY resolution. All slices counts each voxel once. First slice reads Z = 1 only. Maximum projection uses one finite maximum per XY position."
+      ],
+      [
+        "mean, peak",
+        "raw intensity",
+        "Arithmetic mean and maximum of all finite samples before thresholding. Both remain missing if no finite samples exist."
+      ],
+      [
+        "above threshold percent",
+        "%",
+        "100 × number of finite samples strictly above the threshold divided by the finite sample count. Equality is below threshold. Empty finite populations have no percentage."
+      ],
+      [
+        "centroid X um, centroid Y um, centroid X px, centroid Y px",
+        "µm or px",
+        "Mean of the selected sample centres (x + 0.5, y + 0.5) from the image origin. Each voxel above threshold contributes once. X and Y use separate pixel calibrations. Missing XY calibration yields pixels. No signal means no centroid."
+      ],
+      [
+        "signal volume um3",
+        "µm³",
+        "Number of voxels above threshold × pixel width × pixel height × Z spacing. Requires all optical sections, more than one Z slice and valid XYZ calibration. First-slice and projection modes omit this value."
+      ]
+    ]
+  },
+  {
+    "id": "compare-segmentations",
+    "title": "Segmentation agreement and disagreement",
+    "step": "COMPARE_SEGMENTATIONS",
+    "source": "Compare Segmentations",
+    "icon": "compare",
+    "tip": "Snapshots isolate newly created area objects for each branch. Matching is one-to-one within the same image, Z and frame. Maximize the number of eligible pairs, then their total IoU. Agreement alone cannot establish biological accuracy.",
+    "rows": [
+      [
+        "IoU, Dice",
+        "fraction",
+        "Intersection over union is the intersection area divided by the union area. Dice is twice the intersection divided by the sum of both areas. Match when IoU is at least the threshold. In nuclei mode use the nucleus outline of each cell."
+      ],
+      [
+        "Matched, A only, B only, Agreement",
+        "counts, fraction",
+        "Unmatched objects are reported separately for A and B. Agreement = 2 × Matched / (A objects + B objects). The score is blank if both sets are empty. Per-image summaries include empty images. Per-plane tables omit planes with no objects on either side."
+      ],
+      [
+        "Mean matched IoU, Mean matched Dice",
+        "fraction",
+        "Arithmetic averages over matched pairs only. No matches leave both means blank."
+      ],
+      [
+        "Possible splits, Possible merges",
+        "objects",
+        "Count A objects with at least two overlapping B fragments or B objects with at least two A fragments, respectively. A fragment qualifies if the intersection covers at least half the area of the smaller object. These are review flags independent of the match threshold."
+      ],
+      [
+        "TP, FP, FN, Precision, Recall, F1",
+        "counts, fraction",
+        "Only when A is a verified reference. Matched pairs are TP, B-only is FP and A-only is FN. Precision = TP / (TP + FP), recall = TP / (TP + FN), F1 = 2 × TP / (2 × TP + FP + FN). Undefined ratios are blank."
+      ],
+      [
+        "Edge A, Edge B, Unmatched fraction near seams, Unmatched fraction away from seams",
+        "counts, fraction",
+        "An object is at a seam if its centroid is within the specified band of an interior vertical or horizontal grid line. Grid spacing uses full-resolution pixels from the image origin. Near and away fractions each divide unmatched objects by the total in that band, counting both sides. Zero spacing disables this diagnostic."
+      ]
+    ]
+  },
+  {
+    "id": "plate-analysis",
+    "title": "Plate responses, controls and hit review",
+    "step": "PLATE_ANALYSIS",
+    "source": "Plate Analysis",
+    "icon": "plateAnalysis",
+    "tip": "Each plate and replicate has separate reference distributions. Select wells known to have the intended control role. A review candidate still needs biological and image-quality checks.",
+    "rows": [
+      [
+        "Objects, Measured, Field count",
+        "counts",
+        "Objects counts the selected object population after class filtering. Measured counts objects with a finite value, or all selected objects for Object count. Field count includes fields with zero eligible objects. All eligible objects are pooled within a well."
+      ],
+      [
+        "Positive, Positive %, Mean, Median, Response",
+        "count, %, measurement units",
+        "Positive counts finite values greater than or equal to the threshold. Positive % = 100 × Positive / Measured. Mean and Median summarize the finite values. Response is the chosen statistic. Percentages, means and medians are blank when no finite measurements exist. A count can be zero."
+      ],
+      [
+        "Assigned, Assigned per object",
+        "count, count per object",
+        "For an optional count measurement, total and mean assigned counts across objects with a valid response and finite count. Use the same assignment rule across all wells."
+      ],
+      [
+        "Median marker, Median nuclear marker, Median cytoplasmic marker",
+        "marker units",
+        "Median finite marker value for the measured population. Optional matching nuclear and cytoplasmic measurements are summarized separately. Inspect marker distributions by threshold status and within-well marker quartile."
+      ],
+      [
+        "Reference delta, Response Z, Count Z, Marker Z",
+        "response units, standard scores",
+        "Reference delta subtracts the median response of reference wells. Standard scores subtract the reference mean and divide by the sample SD. Robust scores subtract the median and divide by 1.4826 × MAD. Use the response, measured count or median marker respectively. Fewer than two finite reference wells or zero spread leaves a score undefined."
+      ],
+      [
+        "Control range %",
+        "%",
+        "100 × (response − reference mean) / (positive control mean − reference mean). Equal control means or missing control values leave it undefined. Values outside 0 to 100 are possible."
+      ],
+      [
+        "Z prime",
+        "unitless",
+        "1 − 3 × (reference SD + positive control SD) / absolute difference between the two means. Uses sample SD across wells and needs two or more finite wells in each control group with distinct means. This describes control separation across the plate."
+      ],
+      [
+        "Area outliers %, Area flag",
+        "%, flag",
+        "Within each well, an area outlier lies more than 3 × 1.4826 × MAD from the median area. Divide by the number with a finite area. No positive spread leaves this percentage missing. Flag values above the chosen maximum."
+      ],
+      [
+        "Count flag, No data, QC, Review",
+        "flags",
+        "Flag a measured count below its minimum or a Count Z below the configured floor. A missing response also needs review. The Review column selects sample wells reaching the chosen Response Z cutoff in the requested direction and passing these quality filters. Raw well values remain available."
+      ]
+    ]
+  },
+  {
+    "id": "track-analysis",
+    "title": "Track summaries and image timelines",
+    "step": "TRACK_ANALYSIS",
+    "source": "Track Analysis",
+    "icon": "trackAnalysis",
+    "tip": "Results are calculated per image. Keep the matching track IDs and frames when connecting object measurements. A minimum duration filter uses observed positions. A review event identifies a link to inspect.",
+    "rows": [
+      [
+        "Objects, Retained objects, Linked, Gap arrivals",
+        "count per frame",
+        "Objects counts every tracked detection. Retained objects keeps tracks meeting Minimum observations. Linked counts retained positions with a finite speed, including arrivals across gaps. Gap arrivals follow a missing frame or a longer interval in frame indices."
+      ],
+      [
+        "Step um, path_um, Net displacement um",
+        "µm",
+        "Step is the Euclidean separation of consecutive observations on a track. The path sums steps including direct endpoint distances across gaps. The net displacement joins the first position to the last. Plotted trajectories break at gaps."
+      ],
+      [
+        "Straightness",
+        "fraction",
+        "Net displacement divided by total path length. A straight route has value 1. No movement leaves the value undefined."
+      ],
+      [
+        "Duration frames, Duration min, frames",
+        "frame intervals, min, observations",
+        "Duration frames is the last frame index minus the first. Duration min uses the difference in timestamps divided by 60 when time is calibrated. The frames column counts observations, including the first and excluding missing positions."
+      ],
+      [
+        "Median speed, Mean speed um per min, Mean speed um per frame",
+        "µm/min or µm/frame",
+        "Per-frame median of retained step speeds. Each step uses its actual time or frame difference. Track mean speed is path length divided by duration. For a singleton the mean is undefined. Uncalibrated time uses frame intervals."
+      ],
+      [
+        "Direction deg, Mean direction deg, Net direction deg",
+        "degrees",
+        "Angles increase counterclockwise from the right, with Y inverted. Motion directions are averaged on the unit circle. Net direction uses the vector from first to last position. Zero-length vectors have no direction."
+      ],
+      [
+        "Aspect ratio, Median measurements",
+        "ratio, original units",
+        "Join object features to retained tracks by image, track and frame. Aspect ratio is maximum diameter divided by minimum diameter if both are available and the minimum is nonzero. Report per-frame and per-track medians of selected measurements."
+      ],
+      [
+        "Retained children, Division parents, Review events",
+        "counts",
+        "Retained children counts child tracks still included. Division parents counts each retained parent link group in the frame where its first retained child appears. Review events counts flags associated with each track."
+      ],
+      [
+        "Pearson r, Spearman rho, Pearson first differences",
+        "correlation",
+        "Pair all tracked object counts with the corresponding CI Confluence percentage per frame. Compute linear correlation, correlation of ranks and linear correlation after taking consecutive changes. Treat these temporal associations as descriptive."
+      ]
+    ]
+  },
+  {
+    "id": "replicate-summary",
+    "title": "SuperPlots and independent replicates",
+    "step": "INTERACTIVE_ANALYSIS",
+    "source": "Interactive Analysis",
+    "icon": "analysis",
+    "tip": "Map condition, Biological replicate and Technical replicate from project metadata or the image design table. Image group is the default condition. A missing technical ID falls back to the plate well or image. Repeated fields are not independent biological replicates.",
+    "rows": [
+      [
+        "Field value, Objects",
+        "measurement units, count, fraction or %",
+        "Each image contributes an object count, mean of finite measurements or fraction meeting the selected threshold. Empty images contribute zero for counts. Object dots may be sampled for display. Summary calculations use the full measured population."
+      ],
+      [
+        "Technical mean, Biological mean, Condition mean",
+        "same units as field values",
+        "First take the arithmetic mean across images sharing a technical ID within a biological replicate and condition. Then average those technical means within each biological replicate. Finally average the biological means per condition. Each contributing unit has equal weight at its level."
+      ],
+      [
+        "N contributing units, n, SD",
+        "count, measurement units",
+        "The table counts images for a technical summary, technical means for a biological summary and biological means for a condition. Plot n counts contributing biological IDs in that condition. The error bars use sample SD across biological means when n ≥ 2. A logarithmic plot omits an error bar that would extend to zero or below."
+      ]
+    ]
+  },
+  {
+    "id": "time-autocorrelation",
+    "title": "Time autocorrelation",
+    "step": "INTERACTIVE_ANALYSIS",
+    "source": "Interactive Analysis",
+    "icon": "analysis",
+    "tip": "Choose Time autocorrelation and set Maximum lag in frames. Select a nonconstant measurement with at least three equally spaced frames and a finite mean in each frame. Analyze images independently.",
+    "rows": [
+      [
+        "Lag (frames), Lag (s), Pairs",
+        "frames, s, count",
+        "With a full calibrated timeline, lag equals the frame shift times the sampling interval in seconds. Otherwise the horizontal axis is in frames. At lag k the table includes N − k pairs for a series of N frames. The largest lag cannot exceed N − 1."
+      ],
+      [
+        "ACF",
+        "unitless",
+        "Within each image, compute one mean per frame and subtract the overall mean of these frame means. For centred values y, divide the sum of y[t] × y[t+k] over valid pairs by the sum of y[t]² over the entire series. ACF is 1 at lag zero. Constant signals have zero power and cannot be scored."
+      ]
+    ]
   }
 ]

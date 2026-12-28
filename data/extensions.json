@@ -18,7 +18,7 @@
     [
       "prepare",
       "Prepare images",
-      "Reduce noise, deconvolve and correct channel overlap."
+      "Align frames, correct channel overlap, reduce noise and deconvolve."
     ],
     [
       "objects",
@@ -40,13 +40,14 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.46",
+      "tag": "v0.1.47",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
       "menu": "Extensions → CI Workflow → Open Workflow…",
       "steps": [
         "Open CI Workflow on the toolbar. The title shows the workflow name. The editor reopens the most recent saved workflow for the project when available.",
+        "To compare two segmentation methods, connect each Objects output to Compare Segmentations on the same images. To follow signal over time without detecting individual cells, connect Images to Measure Frames.",
         "Switch the right panel between Steps, Inspect, Check and Test. Click a heading to inspect a step. Ctrl-click two or more active processing steps to show Group in the bottom bar. Insert is beside the step search. On a grey bypassed card, click the highlighted bypass button to enable the step again.",
         "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
         "Select the check beside the zoom controls. Click a message to locate its card. Review inactive outputs and required settings before running. In Choose images you can opt to remember the selection in the workflow.",
@@ -69,12 +70,17 @@
         "CI Workflow applies saved classifiers and models. Train them in their own workspaces.",
         "Install CI Analysis 0.5.9 or later for image group comparisons in Interactive Analysis.",
         "Install ngff-zarr 0.38.0 in the QUPATH_FULL_PYTHON environment or the default python on PATH to finalize compact image and label stores. HCS branches use up to four resolutions and Blosc Zstandard.",
-        "Extra Measurements uses NumPy, SciPy and scikit-image in the Standalone Full Python environment. For a separate install, set QUPATH_FULL_PYTHON or put python on PATH. Distance and assignment can run in QuPath without Python."
+        "Extra Measurements uses NumPy, SciPy and scikit-image in the Standalone Full Python environment. For a separate install, set QUPATH_FULL_PYTHON or put python on PATH. Distance and assignment can run in QuPath without Python.",
+        "Use CI Analysis 0.5.16 for Plate Analysis, Track Analysis and SuperPlots. For motion correction, install CI Drift Correction 0.1.0. Measure Frames and Compare Segmentations are built in."
       ],
       "links": [
         [
           "Open the workflow guide",
           "workflow.html"
+        ],
+        [
+          "Compare segmentations and measure frames",
+          "workflow.html#compare-and-measure"
         ],
         [
           "Compact OME-Zarr storage",
@@ -112,7 +118,7 @@
         "Enable Import segmentation labels as QuPath objects to add native cells or detections from available OME-Zarr masks.",
         "Run HCS Plate Quality on the entire plate. Connect object input for cell metrics. Results shows heatmaps, gradients and damaged fields that were skipped. A valid empty mask contributes zero cells.",
         "Reopen HCS Plate Quality results to review the well heatmap and CSV links. The report uses the same sans-serif typeface as the extension, including when you view earlier reports in QuPath.",
-        "Use CI Workflow 0.1.46 to estimate volumes for all planned fields and replicates. Supply original plate fields for HCS Plate Quality.",
+        "Use CI Workflow 0.1.47 to estimate volumes for all planned fields and replicates. Supply original plate fields for HCS Plate Quality.",
         "ImageXpress Pico uses bounded plate and well metadata caches. Partial tile rows can share one read. Integrity validation still covers all native resolution levels."
       ],
       "needs": [
@@ -142,6 +148,35 @@
         "Image comparison assumes aligned images and uses their upper-left pixel coordinates. It does not register images."
       ],
       "links": []
+    },
+    {
+      "slug": "drift-correction",
+      "name": "CI Drift Correction",
+      "tag": "v0.1.0",
+      "stage": "prepare",
+      "icon": "drift",
+      "summary": "Align XY or XYZ drift across a time series using one stable reference channel. Save a corrected OME-Zarr image and a frame-by-frame drift table.",
+      "menu": "Extensions → CI Drift Correction → Correct Drift…",
+      "steps": [
+        "Open a time series. Choose XY for lateral drift or XYZ for a moving Z stack. Use a stationary reference structure. Translation of the entire specimen can look like stage drift.",
+        "Compare with the first frame or accumulate changes from each previous frame. Choose a mean or maximum projection. Set search limits per comparison in pixels and Z planes.",
+        "Select an output folder and run correction. Inspect the drift table, review flagged frames and compare borders with the source. Run on Project Images processes multiple movies independently."
+      ],
+      "needs": [
+        "QuPath 0.7 with its bundled OpenCV and OME-Zarr libraries. No extra model, CUDA or Python installation is required for registration.",
+        "At least two time points. XYZ needs at least two Z planes per frame. Spatial calibration enables drift measurements in µm.",
+        "All channels receive the same translation. Output is float32 with zero-filled borders. Existing objects stay on the original image, so segment after correction."
+      ],
+      "links": [
+        [
+          "Drift table",
+          "measurements.html#drift"
+        ],
+        [
+          "Fast4DReg paper",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022679/"
+        ]
+      ]
     },
     {
       "slug": "denoise",
@@ -241,7 +276,7 @@
         "Large Python predictions read overlapping XY tiles up to 2048 pixels per side. The worker retries smaller tiles after recognized allocation errors. Automatic selects Fast histogram from 256 eligible 16-bit objects and NumPy from 1,024 eligible 8-bit cells. All methods use QuPath masks and sample variance. Shape features always use QuPath.",
         "Use Model Manager to organize project, personal and shared models and save channel and model settings as presets. Use Compare models to review A/B overlays on the same field.",
         "Keep training and validation rectangles separate. Use the chevron in the Training header to keep the toolbar, counters, run status and Stop visible while making more room in the viewer.",
-        "Open Inspect in CI Workflow 0.1.46 for per-step timing and the number of frames with no detections. See segmentation-metrics.json for per-frame counts.",
+        "Open Inspect in CI Workflow 0.1.47 for per-step timing and the number of frames with no detections. See segmentation-metrics.json for per-frame counts.",
         "Use Fast histogram for full-resolution 8-bit and 16-bit cells and detections. In eligible multi-image workflows the CPU measures the previous field during prediction. Python StarDist verifies unusual masks with repeated inference."
       ],
       "needs": [
@@ -323,7 +358,7 @@
         "Choose Validate model and Python environment. Select general_2d or ctc and the appropriate device. For spots, disable division. Tracking uses every saved detection on the image and replaces prior Tracking measurements.",
         "Select the intensity channel, starting at 1. Run tracking. Inspect the results folder or open Results in CI Workflow. Unmatched detections can form one-frame tracks. Inspect the movie before interpreting motion.",
         "The workflow checks the saved channel number, model, movie, device and division settings before execution. Choose Example Groovy script… for a standalone example.",
-        "Review Track quality in Results for gaps, short tracks, early ends and large jumps. Select the step heading to see totals in CI Workflow 0.1.46."
+        "Review Track quality in Results for gaps, short tracks, early ends and large jumps. Select the step heading to see totals in CI Workflow 0.1.47."
       ],
       "needs": [
         "QuPath 0.7 with Python 3.12, PyTorch, Trackastra 0.5.6, Dask and Pillow. Use the Standalone Full installer and tools/Install-TrackastraModels.ps1. Other installations can set QUPATH_FULL_PYTHON and CI_TRACKASTRA_MODELS to their interpreter and model directory.",
@@ -347,15 +382,17 @@
     {
       "slug": "analysis",
       "name": "CI Analysis",
-      "tag": "v0.5.15",
+      "tag": "v0.5.16",
       "stage": "results",
       "icon": "analysis",
-      "summary": "Plot measurements in Interactive Analysis or run Python, R and QuPath Groovy scripts.",
-      "menu": "Extensions → CI Analysis → Open Analysis… or Interactive Analysis…",
+      "summary": "Explore measurements, plot biological and technical replicates, review plate and track reports or run a Python, R or QuPath Groovy script.",
+      "menu": "Extensions → CI Analysis → Open Analysis…, Interactive Analysis…, Plate Analysis… or Track Analysis…",
       "steps": [
         "In Settings, check the detected Standalone Full runtime or select an executable. Use Test Python or Test R to check the runtime and Input Preview to confirm the measurement columns.",
         "Choose Python, R or QuPath Groovy under Language. New and Start from Example use that language. Import a .py, .R or .groovy file to select its runtime automatically.",
         "Choose Interactive Analysis to build plots, spatial measurement maps, group percentages and plate heatmaps without scripting. Select image groups and object classifications independently. Group by Image group or Image group and classification to compare conditions. Use Objects meeting threshold for pooled results, or a box plot with per-image observations to compare fields.",
+        "For SuperPlots, select an independent biological replicate per image. Keep the same technical ID for multiple fields of one well. Inspect the summary table before comparing conditions.",
+        "Choose Plate Analysis for a well report or Track Analysis for a CI Trackastra archive. Open Results to drill down into individual wells, trajectories or flagged observations.",
         "Scripts can read the Image group column from annotation and detection tables. Use CI Workflow 0.1.15 or later to assign groups.",
         "Project Scripts remembers the saved script per project and keeps it selected when you change images. Plots opens first when the run produces both a plot and an overlay.",
         "With CI Workflow 0.1.11 or later, connect Confluence Results to CI Analysis to read the field and well tables. Route Analysis Results to Save Results to export tables, plots, logs and images, with an optional PDF.",
@@ -365,9 +402,18 @@
       "needs": [
         "Python examples use NumPy, pandas and Matplotlib. R examples use jsonlite, readr, dplyr, ggplot2, ragg and svglite.",
         "QuPath Groovy uses the built-in script engine. Install ReportLab and resvg_py in Python for optional PDF reports.",
-        "The Interactive Analysis workflow step requires CI Workflow 0.1.12 or later."
+        "The Interactive Analysis workflow step requires CI Workflow 0.1.12 or later.",
+        "The new reports and plots use Python with NumPy, pandas and Matplotlib. Use CI Workflow 0.1.47 or newer for the Plate Analysis and Track Analysis steps."
       ],
       "links": [
+        [
+          "Design a SuperPlot",
+          "workflow.html#superplots"
+        ],
+        [
+          "Explore plates and trajectories",
+          "workflow.html#plate-and-track-reports"
+        ],
         [
           "Interactive Analysis workflow step",
           "workflow.html#step-interactive-analysis"

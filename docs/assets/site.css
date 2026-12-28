@@ -157,7 +157,8 @@ details p:last-child{margin-bottom:.25rem}
 @media(max-width:35rem){
   .top nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
   .top nav a{padding:.28rem .1rem;text-align:center;font-size:clamp(.72rem,3.55vw,.9rem)}
-  html{scroll-padding-top:9rem}
+  .top{position:static}
+  html{scroll-padding-top:1rem}
 }
 
 .gallery-entry{margin:1rem 0;font-weight:650}

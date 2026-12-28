@@ -10,8 +10,8 @@
       "starred": true,
       "releases": [
         {
-          "name": "v0.1.46",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.46/qupath-ci-workflow-0.1.46.jar",
+          "name": "v0.1.47",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.47/qupath-ci-workflow-0.1.47.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -44,6 +44,22 @@
         {
           "name": "v0.4.2",
           "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-tools/releases/download/v0.4.2/qupath-ci-tools-0.4.2.jar",
+          "version_range": {
+            "min": "v0.7.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI Drift Correction",
+      "description": "Align XY or XYZ drift across a time series using one stable reference channel. Save a corrected OME-Zarr image and a frame-by-frame drift table.",
+      "author": "Cellular Imaging Amsterdam UMC",
+      "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-drift-correction",
+      "starred": false,
+      "releases": [
+        {
+          "name": "v0.1.0",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-drift-correction/releases/download/v0.1.0/qupath-ci-drift-correction-0.1.0.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -164,14 +180,14 @@
     },
     {
       "name": "CI Analysis",
-      "description": "Plot measurements in Interactive Analysis or run Python, R and QuPath Groovy scripts.",
+      "description": "Explore measurements, plot biological and technical replicates, review plate and track reports or run a Python, R or QuPath Groovy script.",
       "author": "Cellular Imaging Amsterdam UMC",
       "homepage": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis",
       "starred": false,
       "releases": [
         {
-          "name": "v0.5.15",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/download/v0.5.15/qupath-ci-analysis-0.5.15.jar",
+          "name": "v0.5.16",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-analysis/releases/download/v0.5.16/qupath-ci-analysis-0.5.16.jar",
           "version_range": {
             "min": "v0.7.0"
           }

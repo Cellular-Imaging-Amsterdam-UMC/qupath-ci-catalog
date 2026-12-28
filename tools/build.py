@@ -26,8 +26,9 @@ PAGES = [("index.html", "Overview"), ("install.html", "Install"), ("extensions.h
 e = html.escape
 
 SCREENS = {
+    "drift-correction": ("drift-correction.png", "CI Drift Correction uses a nuclei channel to estimate lateral motion in a ten-frame movie."),
     "trackastra": ("trackastra.png", "CI Trackastra settings for a time series with possible divisions."),
-    "workflow": ("workflow.png", "CI Workflow with live previews of a synthetic image and its selected red channel."),
+    "workflow": ("workflow.png", "CI Workflow compares nuclei from InstanSeg and Cellpose on one field. Open the comparison to review matched and unmatched objects."),
     "hcs-ome-zarr": ("plate-map.png", "The HCS Plate editor showing the plate map and well-selection tools."),
     "tools": ("calibration.png", "CI Tools calibration settings for a workflow."),
     "denoise": ("denoise.png", "CI Denoise settings showing the method and output controls."),
@@ -148,6 +149,9 @@ def home():
       <div class="graph-top"><h2 id="graph-caption">Example workflow</h2><button class="play" type="button" data-play hidden>Trace steps</button></div>
       <ol class="demo-flow">{graph}</ol><p>Trace a path from project images to a saved analysis.</p>
     </aside></section>
+    <section class="homepage-section"><div class="section-heading"><h2>From images to comparisons</h2><p>Choose the unit that answers your question.</p></div>
+      <div class="primary-actions"><a class="secondary" href="workflow.html#compare-and-measure">Compare masks and frames</a><a class="secondary" href="workflow.html#drift-registration">Correct drift</a><a class="secondary" href="workflow.html#plate-and-track-reports">Review wells and tracks</a><a class="secondary" href="workflow.html#superplots">Plot replicates</a></div>
+    </section>
     <section class="homepage-section"><div class="section-heading"><h2>Find the right extension</h2><p>Follow the order of a typical analysis.</p></div><ul class="stage-grid">{cards}</ul></section>
     <section class="homepage-section feature"><div><h2>From the viewer to a workflow</h2><p>Inspect a plate, set a model or train a classifier in its own workspace. When you need to repeat a sequence of steps, open CI Workflow to connect them.</p>
       <div class="primary-actions"><a class="secondary" href="workflow.html#step-reference">Browse all {len(WORKFLOW_STEPS)} workflow steps</a><a class="secondary" href="measurements.html">Explore measurements</a><a class="secondary" href="training.html">Training workspaces</a></div></div>{figure(*SCREENS['workflow'])}</section>
