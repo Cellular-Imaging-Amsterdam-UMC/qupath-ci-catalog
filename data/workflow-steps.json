@@ -5,9 +5,12 @@
     "extension": "workflow",
     "icon": "image",
     "inputs": [],
-    "outputs": ["IMAGES"],
+    "outputs": [
+      "IMAGES"
+    ],
     "description": "Choose project images and assign optional groups such as Control or Treatment. Each group is stored with its project image and passed to derived images and measurement tables. You can clear existing objects at the start of a run.",
-    "usage": "Move the images to Selected. A workflow with an explicit projectImages list restores the selection when every project entry ID and name matches. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Use the eye icon to follow the active step on the same project image. During a verified continuation of parallel segmentations, initial object cleanup is skipped. A fresh run can repeat configured cleanup after reopening. Leave both delete options off to keep existing objects. Enable Remember these images in the saved workflow to restore the ordered selection in this project. Headless and MCP calls retain their explicit inputs. Test mode can copy one selected image, a rectangle or a frame interval into a temporary project. Use Runs → Export animated workflow to present one recorded image. Estimated HTML updates as you adjust resolution, frames and included results. The choice changes the replay only. Analysis results keep their original scope. After changing the image selection or image groups, run the workflow again before using Run analysis only."
+    "usage": "Move the images to Selected. A workflow with an explicit projectImages list restores the selection when every project entry ID and name matches. Assign image groups before saving. Keep the Project images source outside reusable subworkflows. Use the eye icon to follow the active step on the same project image. During a verified continuation of parallel segmentations, initial object cleanup is skipped. A fresh run can repeat configured cleanup after reopening. Leave both delete options off to keep existing objects. Enable Remember these images in the saved workflow to restore the ordered selection in this project. Headless and MCP calls retain their explicit inputs. Test mode can copy one selected image, a rectangle or a frame interval into a temporary project. Use Runs → Export animated workflow to present one recorded image. Estimated HTML updates as you adjust resolution, frames and included results. The choice changes the replay only. Analysis results keep their original scope. After changing the image selection or image groups, run the workflow again before using Run analysis only.",
+    "replay": "Start on the selected image or include a contact sheet with a cap per group. Images switches specimens."
   },
   {
     "kind": "HCS_PLATE",
@@ -15,278 +18,445 @@
     "extension": "hcs-ome-zarr",
     "icon": "plate",
     "inputs": [],
-    "outputs": ["IMAGES","OBJECTS"],
+    "outputs": [
+      "IMAGES",
+      "OBJECTS"
+    ],
     "description": "Choose wells and fields from OME-Zarr, Incucyte, PICO or OMERO plates. In a plate-only workflow the fields can be kept outside the main image list. Even with reuse enabled, the plate source rechecks the selection. Read packed fields on demand. Connected image outputs use HCS overview levels. For compatible masks, import segmentation labels as QuPath objects.",
-    "usage": "In CI Workflow 0.1.38 new HCS Plate steps start with Keep fields in project off. This uses a separate field project. Enable the option on every plate when combining plate and project sources. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step. In Test mode choose one selected well. Its fields from the selected replicates are routed to processing. Enable Plate overview and template for one field per recorded well. For more, set Fields per well to a limit or All. Extra fields (px) applies to all fields except the starting field. Choose Automatic or a separate longest side and check Estimated HTML. Choose a thumbnail, use Field to switch within a well, or use Plate to return. The run-wide results stay unchanged. Check inputs estimates full plate volumes using planned fields per well and replicate. Local Pico fields in a well share their tile index. Only metadata is cached."
+    "usage": "In CI Workflow 0.1.38 new HCS Plate steps start with Keep fields in project off. This uses a separate field project. Enable the option on every plate when combining plate and project sources. Click a well in Plate overview or Plate map. Use Select acquired to select all acquired wells on the displayed plate, then review the shared selection in Well list. Use Run workflow in QuPath for plate selections. Send Images to HCS Plate Quality or to an image processing step. In Test mode choose one selected well. Its fields from the selected replicates are routed to processing. Enable Plate overview and template for one field per recorded well. For more, set Fields per well to a limit or All. Extra fields (px) applies to all fields except the starting field. Choose Automatic or a separate longest side and check Estimated HTML. Choose a thumbnail, use Field to switch within a well, or use Plate to return. The run-wide results stay unchanged. Check inputs estimates full plate volumes using planned fields per well and replicate. Local Pico fields in a well share their tile index. Only metadata is cached.",
+    "replay": "Choose a well in the overview or template and then a field. Each field can carry its own overlays and trajectories."
   },
   {
     "kind": "CALIBRATION",
     "name": "Calibration",
     "extension": "tools",
     "icon": "ruler",
-    "inputs": ["IMAGES"],
-    "outputs": ["IMAGES"],
+    "inputs": [
+      "IMAGES"
+    ],
+    "outputs": [
+      "IMAGES"
+    ],
     "description": "Set XY pixel size in µm and optionally Z spacing and time interval before size- or distance-based analysis.",
-    "usage": "Enter the actual X and Y pixel sizes from acquisition. Check units before using cell expansion or reporting areas."
+    "usage": "Enter the actual X and Y pixel sizes from acquisition. Check units before using cell expansion or reporting areas.",
+    "replay": "Read the saved physical scale beside the image and compare it with the scale bar."
   },
   {
     "kind": "IMAGE_CHECK",
     "name": "Image Quality Check",
     "extension": "workflow",
     "icon": "lens",
-    "inputs": ["IMAGES"],
-    "outputs": ["IMAGES"],
+    "inputs": [
+      "IMAGES"
+    ],
+    "outputs": [
+      "IMAGES"
+    ],
     "description": "Check calibration, required channel names and saturation across the full image or a quick sample. A failed check can continue, skip the image or stop the run.",
-    "usage": "Pick the required channels and decide how to handle a failed image. Try the skip policy on a small batch first. Full scan reads all planes by tile. Quick sample may miss clipped regions. See image-check.json for coverage and the worst frame."
+    "usage": "Pick the required channels and decide how to handle a failed image. Try the skip policy on a small batch first. Full scan reads all planes by tile. Quick sample may miss clipped regions. See image-check.json for coverage and the worst frame.",
+    "replay": "See the recorded decision and issue count for the selected image when the report is available."
   },
   {
     "kind": "HCS_PLATE_QUALITY",
     "name": "HCS Plate Quality",
     "extension": "hcs-ome-zarr",
     "icon": "lens",
-    "inputs": ["IMAGES","OBJECTS"],
-    "outputs": ["IMAGES"],
+    "inputs": [
+      "IMAGES",
+      "OBJECTS"
+    ],
+    "outputs": [
+      "IMAGES"
+    ],
     "description": "Review time points, coverage and optional cell counts by well. Open Results for heatmaps and skipped-field details.",
-    "usage": "Connect the HCS source and inspect Results for missing coverage before processing an entire plate. Reopen the saved heatmap from the step and use the field and well CSV links for numerical values. A plate integrity check can still read fields outside the test well. An input with no readable original HCS fields now reports an error."
+    "usage": "Connect the HCS source and inspect Results for missing coverage before processing an entire plate. Reopen the saved heatmap from the step and use the field and well CSV links for numerical values. A plate integrity check can still read fields outside the test well. An input with no readable original HCS fields now reports an error.",
+    "replay": "Read the per-well quality table and explore available cell coverage or intensity measures on the well map."
   },
   {
     "kind": "IMAGE_PREPARATION",
     "name": "Image Preparation",
     "extension": "workflow",
     "icon": "image",
-    "inputs": ["IMAGES","OBJECTS"],
-    "outputs": ["IMAGES"],
+    "inputs": [
+      "IMAGES",
+      "OBJECTS"
+    ],
+    "outputs": [
+      "IMAGES"
+    ],
     "description": "Select or reorder channels, project Z or crop to annotations. Wavelengths and pinhole values follow the selected channels in the new compact OME-Zarr image.",
-    "usage": "Choose the retained channels in output order. Click Run until here to inspect the prepared image without running downstream steps. Confirm that downstream steps use their new names and check crop coordinates before reusing annotations. New steps start with Keep images in project off. After a successful run the image files remain in the run folder. Check inputs looks for missing crop annotations and checks required downstream channels."
+    "usage": "Choose the retained channels in output order. Click Run until here to inspect the prepared image without running downstream steps. Confirm that downstream steps use their new names and check crop coordinates before reusing annotations. New steps start with Keep images in project off. After a successful run the image files remain in the run folder. Check inputs looks for missing crop annotations and checks required downstream channels.",
+    "replay": "Follow the selected channels, crop or projection. A compatible time sequence can be compared with its input."
   },
   {
     "kind": "DRIFT_CORRECTION",
     "name": "CI Drift Correction",
     "extension": "drift-correction",
     "icon": "drift",
-    "inputs": ["IMAGES"],
-    "outputs": ["IMAGES"],
+    "inputs": [
+      "IMAGES"
+    ],
+    "outputs": [
+      "IMAGES"
+    ],
     "description": "Align an XY or XYZ time series using a stable reference channel. The Fast4DReg-inspired estimator uses intensity projections and applies one translation per time point to every channel. It writes a new OME-Zarr image and a drift CSV.",
-    "usage": "Choose a stable channel by its one-based index and compare each frame to the first or the previous frame. Select a mean or maximum projection. Set search limits in native XY pixels and Z planes, then inspect correlation scores and review flags. Use XYZ before projecting Z. XYZ requires at least two Z slices per time point. Correct drift before segmentation and tracking. Check that real collective motion survives correction. Uncovered borders are filled with zeros. Keep images in project starts off."
+    "usage": "Choose a stable channel by its one-based index and compare each frame to the first or the previous frame. Select a mean or maximum projection. Set search limits in native XY pixels and Z planes, then inspect correlation scores and review flags. Use XYZ before projecting Z. XYZ requires at least two Z slices per time point. Correct drift before segmentation and tracking. Check that real collective motion survives correction. Uncovered borders are filled with zeros. Keep images in project starts off.",
+    "replay": "Use Split view to inspect a registered frame alongside its input. The saved drift table drives the XY traces, Z offsets and review flags."
   },
   {
     "kind": "UNMIX",
     "name": "CI Spectral Unmixing",
     "extension": "spectral-unmixing",
     "icon": "channels",
-    "inputs": ["IMAGES"],
-    "outputs": ["IMAGES"],
+    "inputs": [
+      "IMAGES"
+    ],
+    "outputs": [
+      "IMAGES"
+    ],
     "description": "Correct channel overlap with a manual matrix, bounded linear estimates or PICASSO-style unmixing. The workflow groups channel and Z chunks and retains available optical fields. Check the correction with single-label controls.",
-    "usage": "Use single-stain controls to check the matrix. Inspect the corrected channels for residual signal before segmenting. Detector offsets are optional. The first Z and T plane supplies a single background estimate per selected channel. Manual values use raw intensity units. Verify the matrix and output intercept in the adjacent report. New steps start with Keep images in project off. After a successful run the image files remain in the run folder. Inspect a channel pair for its before and after fit-plane slopes, offsets and clipped target fraction."
+    "usage": "Use single-stain controls to check the matrix. Inspect the corrected channels for residual signal before segmenting. Detector offsets are optional. The first Z and T plane supplies a single background estimate per selected channel. Manual values use raw intensity units. Verify the matrix and output intercept in the adjacent report. New steps start with Keep images in project off. After a successful run the image files remain in the run folder. Inspect a channel pair for its before and after fit-plane slopes, offsets and clipped target fraction.",
+    "replay": "Compare the original and separated signals using the divider on aligned images."
   },
   {
     "kind": "DENOISE",
     "name": "CI Denoise",
     "extension": "denoise",
     "icon": "waves",
-    "inputs": ["IMAGES"],
-    "outputs": ["IMAGES"],
+    "inputs": [
+      "IMAGES"
+    ],
+    "outputs": [
+      "IMAGES"
+    ],
     "description": "Choose channels, a model and strength. Small standalone images use one resolution. HCS fields use up to four. Both retain available optical metadata. Workflow storage chunks are independent of inference tiles.",
-    "usage": "Use Preview on a representative field. Compare the output against the input in CI Tools before applying the same strength to the full batch. New steps start with Keep images in project off. After a successful run the image files remain in the run folder."
+    "usage": "Use Preview on a representative field. Compare the output against the input in CI Tools before applying the same strength to the full batch. New steps start with Keep images in project off. After a successful run the image files remain in the run folder.",
+    "replay": "Drag the divider while paused to inspect noise and preserved detail."
   },
   {
     "kind": "DECONVOLVE",
     "name": "CI Deconvolve",
     "extension": "deconvolve",
     "icon": "lens",
-    "inputs": ["IMAGES"],
-    "outputs": ["IMAGES"],
+    "inputs": [
+      "IMAGES"
+    ],
+    "outputs": [
+      "IMAGES"
+    ],
     "description": "Preview source metadata in Settings, including before denoising. Review independent X and Y spacing for PSF calculation. At run time missing metadata uses fallback settings and the step writes OME-Zarr and a metadata report.",
-    "usage": "Use ci-deconvolve 3.1.4 to stream large single-timepoint TIFFs and Zarr images. Review X and Y calibration and the wavelength for each channel. Override a value only when acquisition settings justify it. New steps start with Keep images in project off. After a successful run the image files remain in the run folder."
+    "usage": "Use ci-deconvolve 3.1.4 to stream large single-timepoint TIFFs and Zarr images. Review X and Y calibration and the wavelength for each channel. Override a value only when acquisition settings justify it. New steps start with Keep images in project off. After a successful run the image files remain in the run folder.",
+    "replay": "Compare matched input and restored frames and follow the optical sections of a static stack."
   },
   {
     "kind": "PIXELS",
     "name": "CI Pixel Classifier",
     "extension": "pixel-classifier",
     "icon": "pixels",
-    "inputs": ["IMAGES"],
-    "outputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "inputs": [
+      "IMAGES"
+    ],
+    "outputs": [
+      "IMAGES",
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
     "description": "Apply a saved project pixel classifier and create annotations or detections. Choose the parent region and native object options and optionally add shape and intensity measurements.",
-    "usage": "Choose a project model and select Annotations or Detections. Check the area units and the effect of Split objects on touching regions."
+    "usage": "Choose a project model and select Annotations or Detections. Check the area units and the effect of Split objects on touching regions.",
+    "replay": "Reveal classified regions and toggle the object layer to check boundaries."
   },
   {
     "kind": "SEGMENTATION",
     "name": "CI DL Segmentation",
     "extension": "dl-segmentation",
     "icon": "cells",
-    "inputs": ["IMAGES"],
-    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "inputs": [
+      "IMAGES"
+    ],
+    "outputs": [
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
     "description": "Create nuclei, cells or spots. Each multi-image Python step reuses its model across images. Automatic expansion uses Python above 2048 pixels on either image axis. Automatic uses Fast histogram for at least 256 eligible full-resolution 16-bit objects and NumPy for at least 1,024 eligible 8-bit cells. Shape features use QuPath.",
-    "usage": "Check the model and channel order on a small field. Set the optional second Cellpose channel to None when it is unused. Check inputs will skip that channel. Large Python predictions tile automatically with context and merge instances before expansion. Enable scoped replacement to rerun a saved workflow. With Reuse unchanged enabled, Run until here can keep the verified detections of a parallel segmentation on the same images. Connect the original image branch separately when an analysis needs both images and segmentation measurements. Dense previews draw small markers across the first Z and T plane. Zoom into the image in QuPath to inspect exact boundaries. Inspect separates prediction, measurement and save times and reports frames without detections. Use Fast histogram for in-memory statistics. On eligible multi-image runs, Inspect reports overlap with the next image. Python StarDist repeats suspicious predictions before accepting a mask."
+    "usage": "Check the model and channel order on a small field. Set the optional second Cellpose channel to None when it is unused. Check inputs will skip that channel. Large Python predictions tile automatically with context and merge instances before expansion. Enable scoped replacement to rerun a saved workflow. With Reuse unchanged enabled, Run until here can keep the verified detections of a parallel segmentation on the same images. Connect the original image branch separately when an analysis needs both images and segmentation measurements. Dense previews draw small markers across the first Z and T plane. Zoom into the image in QuPath to inspect exact boundaries. Inspect separates prediction, measurement and save times and reports frames without detections. Use Fast histogram for in-memory statistics. On eligible multi-image runs, Inspect reports overlap with the next image. Python StarDist repeats suspicious predictions before accepting a mask.",
+    "replay": "Show the model and channel with the recorded detections. In a branch view, compare each method on the same input."
   },
   {
     "kind": "WATERSHED",
     "name": "Watershed Cell Detection",
     "extension": "workflow",
     "icon": "cells",
-    "inputs": ["IMAGES"],
-    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "inputs": [
+      "IMAGES"
+    ],
+    "outputs": [
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
     "description": "Use the native QuPath detector to create a whole-image annotation and cell objects on the first Z plane at the first time point. This built-in CI Workflow step requires neither Python nor an external model.",
-    "usage": "Set the image type and calibration first. In Settings choose the stain or fluorescence channel. Check resolution, background, nucleus area, threshold and expansion. Keep Make measurements on to connect Measurements. Existing objects are preserved unless the image source clears them. Repeated runs can create duplicates."
+    "usage": "Set the image type and calibration first. In Settings choose the stain or fluorescence channel. Check resolution, background, nucleus area, threshold and expansion. Keep Make measurements on to connect Measurements. Existing objects are preserved unless the image source clears them. Repeated runs can create duplicates.",
+    "replay": "Inspect the first-plane cell detections against the source pixels."
   },
   {
     "kind": "OBJECT_CLASSIFIER",
     "name": "CI Object Classifier",
     "extension": "object-classifier",
     "icon": "objects",
-    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
-    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "inputs": [
+      "IMAGES",
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
+    "outputs": [
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
     "description": "Apply a saved native QuPath object classifier. Check which measurements it requires and decide whether to reset existing classes.",
-    "usage": "Verify that the target objects already have the features used in training. Inspect their class assignments after running."
+    "usage": "Verify that the target objects already have the features used in training. Inspect their class assignments after running.",
+    "replay": "Follow the classification colours and counts, then hide objects to inspect the underlying image."
   },
   {
     "kind": "FILTER_OBJECTS",
     "name": "Filter and Label Objects",
     "extension": "workflow",
     "icon": "objects",
-    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
-    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "inputs": [
+      "IMAGES",
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
+    "outputs": [
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
     "description": "Select objects by class, measurement, area or location. Label or remove the matching objects.",
-    "usage": "Check the matching count on a test image. Save the original data before using a removal option. Bypass passes through entries separately on matching ports. Entries from an Images branch never become Objects on a bypassed filter."
+    "usage": "Check the matching count on a test image. Save the original data before using a removal option. Bypass passes through entries separately on matching ports. Entries from an Images branch never become Objects on a bypassed filter.",
+    "replay": "Review the retained or relabelled population on the output layer."
   },
   {
     "kind": "TRACKASTRA",
     "name": "CI Trackastra",
     "extension": "trackastra",
     "icon": "tracks",
-    "inputs": ["OBJECTS"],
-    "outputs": ["OBJECTS","MEASUREMENTS","RESULTS"],
+    "inputs": [
+      "OBJECTS"
+    ],
+    "outputs": [
+      "OBJECTS",
+      "MEASUREMENTS",
+      "RESULTS"
+    ],
     "description": "Link detections across a calibrated 2D time series. Each image has independent track IDs. Outputs include per-object tracking measurements, CSV files and optional animated overlays.",
-    "usage": "Project stacks before segmentation. Connect the Objects output of a detector that processes each time point. Use greedy linking for binary divisions and disable division for spots. Send Measurements to Interactive Analysis or Results to CI Analysis. The step uses all saved detections in each input entry. Verify saved tracking settings before starting the first step. Use Validate model and Python environment for a separate offline runtime check. An animated workflow can replay the archived tracking movie and calibrated XY trajectories. Open Track quality in Results to locate unusual steps by frame and track ID."
+    "usage": "Project stacks before segmentation. Connect the Objects output of a detector that processes each time point. Use greedy linking for binary divisions and disable division for spots. Send Measurements to Interactive Analysis or Results to CI Analysis. The step uses all saved detections in each input entry. Verify saved tracking settings before starting the first step. Use Validate model and Python environment for a separate offline runtime check. An animated workflow can replay the archived tracking movie and calibrated XY trajectories. Open Track quality in Results to locate unusual steps by frame and track ID.",
+    "replay": "Watch trails end at measured centroids. A trail shows up to ten previous positions. Review frame counts where available."
   },
   {
     "kind": "MEASURE_FRAMES",
     "name": "Measure Frames",
     "extension": "workflow",
     "icon": "frames",
-    "inputs": ["IMAGES"],
-    "outputs": ["MEASUREMENTS"],
+    "inputs": [
+      "IMAGES"
+    ],
+    "outputs": [
+      "MEASUREMENTS"
+    ],
     "description": "Measure every frame and channel at full resolution. Use all Z slices, the first slice or a maximum projection. Get mean, peak, fraction above a threshold, signal centroid and calibrated volume where applicable.",
-    "usage": "Name a series, choose the optical sections and enter raw thresholds. Optionally measure each annotation footprint across time. Supply explicit times only when needed. Rerunning the same series replaces its previous frame rows. In Interactive Analysis choose Annotations, filter to Frame measurements, choose Time series and use the mean of a channel measurement. Use different series names for different settings."
+    "usage": "Name a series, choose the optical sections and enter raw thresholds. Optionally measure each annotation footprint across time. Supply explicit times only when needed. Rerunning the same series replaces its previous frame rows. In Interactive Analysis choose Annotations, filter to Frame measurements, choose Time series and use the mean of a channel measurement. Use different series names for different settings.",
+    "replay": "Follow mean, peak and threshold measurements with a moving frame marker. Some earlier runs can use the connected time-series table."
   },
   {
     "kind": "MEASURE_OBJECTS",
     "name": "Measurements",
     "extension": "workflow",
     "icon": "ruler",
-    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
-    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "inputs": [
+      "IMAGES",
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
+    "outputs": [
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
     "description": "Add shape features, intensity features or both to existing annotations, detections and cells. Intensity uses every channel at full resolution.",
-    "usage": "Choose shape, intensity or both. Verified values can be reused across restarts. Use the eye icon for per-image counts and means. Inspect the resulting object table. Intensity uses all channels. The status reports the measured object count and the number of images without objects."
+    "usage": "Choose shape, intensity or both. Verified values can be reused across restarts. Use the eye icon for per-image counts and means. Inspect the resulting object table. Intensity uses all channels. The status reports the measured object count and the number of images without objects.",
+    "replay": "Check shapes and saved feature means with the sample size and object layer."
   },
   {
     "kind": "EXTRA_MEASUREMENTS",
     "name": "Extra Measurements",
     "extension": "workflow",
     "icon": "link",
-    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
-    "outputs": ["OBJECTS","MEASUREMENTS"],
+    "inputs": [
+      "IMAGES",
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
+    "outputs": [
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
     "description": "Assign detections to cells, nuclei, cytoplasm, annotations or detections. Measure shape, intensity, overlap, neighbors, colocalization or distances. QuPath saves the measurements on the objects.",
-    "usage": "Choose an assignment rule and minimum count. Reuse unchanged checks upstream segmentation settings and saved image data after restart. The preview table shows the number of finite measurements and their mean on the selected field. Positive and Assigned are percentages with separate denominators. Connect Measurements to Interactive Analysis for pooled percentages by well or group, or to compare counts and percentages per field. Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances. Open Settings even before connecting a source. Connect the relevant segmentation branches to select them for assignment. Check inputs verifies that colocalization has at least two channels and spatial measurements have calibrated XY. Candidate search uses the object bounds. The requested centroid or overlap rule determines the final match."
+    "usage": "Choose an assignment rule and minimum count. Reuse unchanged checks upstream segmentation settings and saved image data after restart. The preview table shows the number of finite measurements and their mean on the selected field. Positive and Assigned are percentages with separate denominators. Connect Measurements to Interactive Analysis for pooled percentages by well or group, or to compare counts and percentages per field. Choose only the additional features you need. For spatial comparisons, check the reference class and units before interpreting distances. Open Settings even before connecting a source. Connect the relevant segmentation branches to select them for assignment. Check inputs verifies that colocalization has at least two channels and spatial measurements have calibrated XY. Candidate search uses the object bounds. The requested centroid or overlap rule determines the final match.",
+    "replay": "Trace the branches supplying cells and child objects. Compare measured targets, positive fraction and available feature means."
   },
   {
     "kind": "GROOVY",
     "name": "QuPath Script",
     "extension": "workflow",
     "icon": "workflow",
-    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
-    "outputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "inputs": [
+      "IMAGES",
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
+    "outputs": [
+      "IMAGES",
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
     "description": "Run a QuPath Groovy script for each routed image. Use script.log to inspect output and errors.",
-    "usage": "Use a small test selection and check that the script acts only on the current routed image. Review scripts before running them. Test mode skips this step and its dependents unless you enable trusted scripts. For animated exports review the editable pseudocode. Playback never runs the script."
+    "usage": "Use a small test selection and check that the script acts only on the current routed image. Review scripts before running them. Test mode skips this step and its dependents unless you enable trusted scripts. For animated exports review the editable pseudocode. Playback never runs the script.",
+    "replay": "Review the editable pseudocode, then inspect the recorded objects."
   },
   {
     "kind": "CONFLUENCE",
     "name": "CI Confluence",
     "extension": "confluence",
     "icon": "plate",
-    "inputs": ["IMAGES","OBJECTS"],
-    "outputs": ["IMAGES","RESULTS"],
+    "inputs": [
+      "IMAGES",
+      "OBJECTS"
+    ],
+    "outputs": [
+      "IMAGES",
+      "RESULTS"
+    ],
     "description": "Estimate cell coverage from phase-contrast texture, a foreground classifier or object masks. Inspect well curves and pass field and well tables to CI Analysis or Save Results.",
-    "usage": "Preview a sparse and a dense region. Inspect field and well summaries in Results before comparing conditions. Large grids are measured in tiles at the requested downsample. Use the saved PNG mask to inspect the full grid."
+    "usage": "Preview a sparse and a dense region. Inspect field and well summaries in Results before comparing conditions. Large grids are measured in tiles at the requested downsample. Use the saved PNG mask to inspect the full grid.",
+    "replay": "Follow the coverage trace and compare it with the saved plots or movie."
   },
   {
     "kind": "INTERACTIVE_ANALYSIS",
     "name": "Interactive Analysis",
     "extension": "analysis",
     "icon": "analysis",
-    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
-    "outputs": ["RESULTS"],
+    "inputs": [
+      "IMAGES",
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
+    "outputs": [
+      "RESULTS"
+    ],
     "description": "Build histograms, box and violin plots, SuperPlots, time series, time autocorrelations, scatter and density plots, bar charts, spatial maps, group percentages or plate heatmaps. Filter image groups and classes and inspect the last results in Settings.",
-    "usage": "Run once to collect measurements. Choose observations per object or per image. Set the threshold and Y axis where available. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Runs shows the size of each stored run including its analysis archive. Images appears only for separate image output. Choose Time series for counts or a measurement average or median over time. Spatial maps use the selected time point. You can leave this step unconfigured for the first pass. Add plots once measurements exist. Run analysis only requires matching upstream settings and source selection. A change to plots alone leaves previous measurements available. For SuperPlot · replicates, map Condition, Biological replicate and Technical replicate from image metadata or enter them by image. Use IDs that reflect actual independent samples. Several fields from one well share a technical ID. For Time autocorrelation, choose a measurement and a maximum lag in frames. At least three evenly spaced frames with finite frame means and a varying signal are required."
+    "usage": "Run once to collect measurements. Choose observations per object or per image. Set the threshold and Y axis where available. Choose groups and classes, then use Add to Plots. Find figures and spatial maps under Plots and underlying values under Tables. Runs shows the size of each stored run including its analysis archive. Images appears only for separate image output. Choose Time series for counts or a measurement average or median over time. Spatial maps use the selected time point. You can leave this step unconfigured for the first pass. Add plots once measurements exist. Run analysis only requires matching upstream settings and source selection. A change to plots alone leaves previous measurements available. For SuperPlot · replicates, map Condition, Biological replicate and Technical replicate from image metadata or enter them by image. Use IDs that reflect actual independent samples. Several fields from one well share a technical ID. For Time autocorrelation, choose a measurement and a maximum lag in frames. At least three evenly spaced frames with finite frame means and a varying signal are required.",
+    "replay": "Explore group counts, histograms, time profiles, autocorrelation, plate positivity and SuperPlot aggregation. The original figures remain available."
   },
   {
     "kind": "COMPARE_SEGMENTATIONS",
     "name": "Compare Segmentations",
     "extension": "workflow",
     "icon": "compare",
-    "inputs": ["OBJECTS"],
-    "outputs": ["RESULTS"],
+    "inputs": [
+      "OBJECTS"
+    ],
+    "outputs": [
+      "RESULTS"
+    ],
     "description": "Compare two independently captured sets of area objects from the same images. Inspect unmatched objects, possible splits and merges, overlap scores and optional tile-seam diagnostics.",
-    "usage": "Connect exactly two Objects outputs from active CI DL Segmentation, CI Pixel Classifier or Watershed Cell Detection steps. Both branches must use the same project entries. Keep the two producers separate. Set the minimum IoU and optionally swap A and B. Use nuclei for cells only when nuclei exist. Mark A as a verified reference only if independently justified. Results include summary, plane and match tables plus up to six overlays. Connect Results to Save Results or CI Analysis."
+    "usage": "Connect exactly two Objects outputs from active CI DL Segmentation, CI Pixel Classifier or Watershed Cell Detection steps. Both branches must use the same project entries. Keep the two producers separate. Set the minimum IoU and optionally swap A and B. Use nuclei for cells only when nuclei exist. Mark A as a verified reference only if independently justified. Results include summary, plane and match tables plus up to six overlays. Connect Results to Save Results or CI Analysis.",
+    "replay": "Select input A or B, compare matched and unmatched counts, then inspect the saved overlap image."
   },
   {
     "kind": "PLATE_ANALYSIS",
     "name": "Plate Analysis",
     "extension": "analysis",
     "icon": "plateAnalysis",
-    "inputs": ["MEASUREMENTS"],
-    "outputs": ["RESULTS"],
+    "inputs": [
+      "MEASUREMENTS"
+    ],
+    "outputs": [
+      "RESULTS"
+    ],
     "description": "Pool measured objects per field and well, compare responses with reference wells and review high or low scores alongside count and area quality flags. Explore marker intensities and export plate results.",
-    "usage": "Connect Measurements from a step processing images with well metadata. Select an object population and a response such as Positive percentage, Object count, Mean or Median. For binary values 0 and 1, use a threshold of 0.5. Enter reference wells separately from positive controls. Choose standard or robust normalization. Check quality flags, field variation and the individual images before interpreting candidate wells. Send Results to Save Results or CI Analysis."
+    "usage": "Connect Measurements from a step processing images with well metadata. Select an object population and a response such as Positive percentage, Object count, Mean or Median. For binary values 0 and 1, use a threshold of 0.5. Enter reference wells separately from positive controls. Choose standard or robust normalization. Check quality flags, field variation and the individual images before interpreting candidate wells. Send Results to Save Results or CI Analysis.",
+    "replay": "Change the metric on the recorded well map. Select a well to read its value. Use Plate to replay a different field."
   },
   {
     "kind": "TRACK_ANALYSIS",
     "name": "Track Analysis",
     "extension": "analysis",
     "icon": "trackAnalysis",
-    "inputs": ["RESULTS","MEASUREMENTS"],
-    "outputs": ["RESULTS"],
+    "inputs": [
+      "RESULTS",
+      "MEASUREMENTS"
+    ],
+    "outputs": [
+      "RESULTS"
+    ],
     "description": "Inspect trajectories, changes in speed and direction, parent links, gaps and quality flags for each tracked image. Optionally include shape, a signal measurement or an association with confluence.",
-    "usage": "Connect Results from exactly one CI Trackastra step. For shape or signal, also connect the corresponding Measurements. Optionally include one CI Confluence Results output on the same images. Set Minimum observations, open Results and review flagged frames. Check time and pixel calibration before comparing images. Send Results to Save Results or another CI Analysis."
+    "usage": "Connect Results from exactly one CI Trackastra step. For shape or signal, also connect the corresponding Measurements. Optionally include one CI Confluence Results output on the same images. Set Minimum observations, open Results and review flagged frames. Check time and pixel calibration before comparing images. Send Results to Save Results or another CI Analysis.",
+    "replay": "Compare frames, median speeds and connected confluence values. Review the saved tracks, event tables and movies."
   },
   {
     "kind": "ANALYSIS",
     "name": "CI Analysis",
     "extension": "analysis",
     "icon": "analysis",
-    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS","RESULTS"],
-    "outputs": ["RESULTS"],
+    "inputs": [
+      "IMAGES",
+      "OBJECTS",
+      "MEASUREMENTS",
+      "RESULTS"
+    ],
+    "outputs": [
+      "RESULTS"
+    ],
     "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Use the Image group column to compare conditions. Results can include text, tables, plots, images and GIF movies.",
-    "usage": "Choose Python, R or QuPath Groovy and check your column names. Use Results to inspect output, then connect Results to Save Results. After edits, Results still opens the previous archive. Run the edited workflow to replace the displayed results. Write animated GIF files into output for a Movies tab. Connected GIFs appear in request.movies. Enable trusted scripts explicitly in Test mode. Animated workflow exports can include selected results and a reviewed outline of the script."
+    "usage": "Choose Python, R or QuPath Groovy and check your column names. Use Results to inspect output, then connect Results to Save Results. After edits, Results still opens the previous archive. Run the edited workflow to replace the displayed results. Write animated GIF files into output for a Movies tab. Connected GIFs appear in request.movies. Enable trusted scripts explicitly in Test mode. Animated workflow exports can include selected results and a reviewed outline of the script.",
+    "replay": "Follow the reviewed script outline. Inspect the archived plots, images, movies and table excerpts."
   },
   {
     "kind": "EXPORT",
     "name": "Export",
     "extension": "analysis",
     "icon": "report",
-    "inputs": ["IMAGES","OBJECTS","MEASUREMENTS"],
+    "inputs": [
+      "IMAGES",
+      "OBJECTS",
+      "MEASUREMENTS"
+    ],
     "outputs": [],
     "description": "Write OME-Zarr intensity images, full-resolution instance labels and CSV measurements. The compact layout groups channels and Z within each time point and adds HCS image overviews.",
-    "usage": "Choose a destination and the data to include. Check the exported image, label IDs and CSV rows for one image before exporting the full batch. Use Inspect → Estimate export to check expected image stores, label layers, tables and approximate uncompressed volume."
+    "usage": "Choose a destination and the data to include. Check the exported image, label IDs and CSV rows for one image before exporting the full batch. Use Inspect → Estimate export to check expected image stores, label layers, tables and approximate uncompressed volume.",
+    "replay": "See the selected output types in sequence. Playback creates no files."
   },
   {
     "kind": "SAVE_RESULTS",
     "name": "Save Results",
     "extension": "analysis",
     "icon": "report",
-    "inputs": ["RESULTS"],
+    "inputs": [
+      "RESULTS"
+    ],
     "outputs": [],
     "description": "Write selected text, tables, plots, images and GIF movies to the workflow run folder. Choose the contents of an optional PDF separately.",
-    "usage": "Connect Results from an analysis. Select file outputs and PDF contents independently. Check the dated run folder inside the project. The images option includes GIF movies as loose files. A PDF cannot play an animation."
+    "usage": "Connect Results from an analysis. Select file outputs and PDF contents independently. Check the dated run folder inside the project. The images option includes GIF movies as loose files. A PDF cannot play an animation.",
+    "replay": "Review the chosen result types and PDF option without writing a new report."
   },
   {
     "kind": "OMERO_RESULTS",
     "name": "Send to OMERO",
     "extension": "omero",
     "icon": "server",
-    "inputs": ["RESULTS"],
+    "inputs": [
+      "RESULTS"
+    ],
     "outputs": [],
     "description": "Attach selected CI Analysis plots, tables or console logs to an OMERO plate or dataset. Review the attachment IDs in the step report.",
-    "usage": "Sign in to OMERO and connect Results from CI Analysis. Verify the destination plate or dataset and selected files before publishing. Bypass this step to keep all outputs local without configuring a server. Recent servers is available from the CI OMERO menu. Bypassing this final step skips publication. Test mode always excludes this step."
+    "usage": "Sign in to OMERO and connect Results from CI Analysis. Verify the destination plate or dataset and selected files before publishing. Bypass this step to keep all outputs local without configuring a server. Recent servers is available from the CI OMERO menu. Bypassing this final step skips publication. Test mode always excludes this step.",
+    "replay": "See the chosen output types or bypass state. Playback never contacts OMERO."
   }
 ]

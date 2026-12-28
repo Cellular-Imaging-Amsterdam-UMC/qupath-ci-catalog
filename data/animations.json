@@ -5,11 +5,11 @@
     "title": "H&E tissue compartments",
     "description": "Compare a pixel classification with the area of each tissue compartment.",
     "poster": 0,
-    "seconds": 41,
+    "seconds": 43,
     "steps": 4,
     "scenes": 7,
-    "size": 8330388,
-    "sha256": "e9fc86143573db11126b872ee6a4d707e9e0e2a87558c82a484f691e77db02b1"
+    "size": 8363165,
+    "sha256": "70b982c780c72457671e66263e3452f26cbbc093f403a9813a735fd54b4f3062"
   },
   {
     "slug": "demo-02",
@@ -20,8 +20,8 @@
     "seconds": 41,
     "steps": 5,
     "scenes": 7,
-    "size": 1454073,
-    "sha256": "19124064764016889a8f6808d89590c7eac15dc64da012f31a77f6c67d273e51"
+    "size": 1087365,
+    "sha256": "0a2f266fa063695cde42b5eae1a6f56cf64ffad558c18dd6c8eb2c81e212a519"
   },
   {
     "slug": "demo-03",
@@ -29,11 +29,11 @@
     "title": "Ki-67 optical density",
     "description": "Inspect nuclear boundaries and compare DAB intensity with nuclear area.",
     "poster": 1,
-    "seconds": 52,
+    "seconds": 63,
     "steps": 4,
-    "scenes": 9,
-    "size": 775247,
-    "sha256": "f3974178d9eca10382e95856328946e6d461a5957c652c3fdbff995a457fb746"
+    "scenes": 10,
+    "size": 588151,
+    "sha256": "8d3f6b9e2010ad05e127684f3413b8a5805689c79ecc1df52f5672d750844789"
   },
   {
     "slug": "demo-04",
@@ -41,11 +41,11 @@
     "title": "HeLa cell coverage",
     "description": "Watch the field change and follow the confluence curve over time.",
     "poster": 0,
-    "seconds": 50,
+    "seconds": 59,
     "steps": 3,
-    "scenes": 8,
-    "size": 1110178,
-    "sha256": "ee2e6c614b3a5b90616cf8bdbd08878c336608359dbec6210f19ac3d0e6785af"
+    "scenes": 9,
+    "size": 1144376,
+    "sha256": "fcef683f820cb55d35e5444f639dfe6c1d0bc88dfbe20f613c348fdda8e9c172"
   },
   {
     "slug": "demo-05",
@@ -53,11 +53,11 @@
     "title": "Restoring paxillin signal",
     "description": "Compare a noisy fluorescence image with its denoised output.",
     "poster": 2,
-    "seconds": 22,
+    "seconds": 24,
     "steps": 4,
     "scenes": 4,
-    "size": 217081,
-    "sha256": "237960a38fbab7866c7e7edcc8c56b665aec867ecdf354ef144bf2c400d42d0c"
+    "size": 249856,
+    "sha256": "1e898d5b74f39b4a1e3927f2b7cda8fdf13e3f604e2d78b7d3ea85caeed447b8"
   },
   {
     "slug": "demo-06",
@@ -65,11 +65,11 @@
     "title": "Neighbours in DCIS",
     "description": "Count neighbours within 45 µm and compare neighbourhoods by object area.",
     "poster": 1,
-    "seconds": 48,
+    "seconds": 57,
     "steps": 5,
-    "scenes": 8,
-    "size": 1476519,
-    "sha256": "5849c9e2482f34a728ff7bdb009374cb9087b26ceb67ffcf61a774fa6a0150d4"
+    "scenes": 9,
+    "size": 1511833,
+    "sha256": "ffff0c0996a98d20f7839b854cfe7976e0a77e49c17d675079f619da116910ae"
   },
   {
     "slug": "demo-07",
@@ -77,11 +77,11 @@
     "title": "Kidney organoid channels",
     "description": "Project an optical stack and inspect spectral unmixing.",
     "poster": 1,
-    "seconds": 23,
+    "seconds": 25,
     "steps": 4,
     "scenes": 4,
-    "size": 1332717,
-    "sha256": "48bd080ac39b4c09bbb602935d4fe93a97514166462f5909e688acfdf87cfd27"
+    "size": 1365459,
+    "sha256": "30b14ea90bf5c50cc4ae699730b62a88456be321f5cd0a6ef8239a2d432f7f94"
   },
   {
     "slug": "demo-08",
@@ -89,11 +89,11 @@
     "title": "Signals in pancreatic islets",
     "description": "Explore insulin, glucagon and CD45 measurements in segmented cells.",
     "poster": 1,
-    "seconds": 52,
+    "seconds": 63,
     "steps": 4,
-    "scenes": 9,
-    "size": 1238733,
-    "sha256": "526caaaf07283682b51dd6b1af9529edf4b6446d525b542f290ef60fd30c6d62"
+    "scenes": 10,
+    "size": 1274435,
+    "sha256": "7dd3c6dd54d568720aa45cf36523a2ec767f2636a6a25daf99782535afe7d83f"
   },
   {
     "slug": "demo-09",
@@ -101,11 +101,11 @@
     "title": "PC3 confocal volume",
     "description": "Step through Z, review deconvolution and inspect the projected image.",
     "poster": 3,
-    "seconds": 31,
+    "seconds": 33,
     "steps": 5,
     "scenes": 5,
-    "size": 941058,
-    "sha256": "9b66e554b8423949e8956bc7dc6d9d3323cd0f8e4069941ae6447874f2c987dc"
+    "size": 973961,
+    "sha256": "16589b745b79bd2ef2840a7ad97dc34d9bff6e75a4b186bbd753cb38fefc78eb"
   },
   {
     "slug": "demo-10",
@@ -113,11 +113,11 @@
     "title": "Nuclear size classes",
     "description": "Group objects by area and check the number of nuclei in each class.",
     "poster": 2,
-    "seconds": 42,
+    "seconds": 51,
     "steps": 4,
-    "scenes": 7,
-    "size": 1312588,
-    "sha256": "4b622b11b0a92d5f6caaa999b7e53a8d3c3bfc6d6f3d01341556661be84e2d7d"
+    "scenes": 8,
+    "size": 1351236,
+    "sha256": "f3c4fd22fa369788f90de7870d09e889b033ee091bb38c1c3771a9190839e59f"
   },
   {
     "slug": "demo-11",
@@ -125,11 +125,11 @@
     "title": "HeLa nuclei and coverage",
     "description": "Compare nuclear counts, motion and confluence through the same time series.",
     "poster": 2,
-    "seconds": 202,
+    "seconds": 246,
     "steps": 6,
-    "scenes": 29,
-    "size": 8306524,
-    "sha256": "6a7710560c428023cee0a1e2ee5e8a8f1dd1ccbdff7f021ad9f492e7205cb6f4"
+    "scenes": 35,
+    "size": 8605957,
+    "sha256": "767fef20bc324f0dced59b1fd1a73f6980deb93896e9a9854af9d90f45e42c4f"
   },
   {
     "slug": "demo-12",
@@ -137,11 +137,11 @@
     "title": "From a 3D embryo to 2D tracks",
     "description": "Follow ten volumes through deconvolution, projection, denoising and tracking. Inspect 498 nuclear measurements across 136 trajectories.",
     "poster": 5,
-    "seconds": 153,
+    "seconds": 184,
     "steps": 8,
-    "scenes": 23,
-    "size": 4678831,
-    "sha256": "a6bfead603e97eb67d2f3eb2d45bbd8953b3a090f965e3f1213a842bf522c1b7"
+    "scenes": 28,
+    "size": 4680693,
+    "sha256": "f89c1f72d9a204a424ea513cce8f312bb0631062fdd3e009a09d56625133c8e4"
   },
   {
     "slug": "demo-13",
@@ -149,11 +149,11 @@
     "title": "Intestinal organoid layers",
     "description": "See how a script measures signal across optical sections over time.",
     "poster": 0,
-    "seconds": 42,
+    "seconds": 47,
     "steps": 3,
-    "scenes": 6,
-    "size": 168689,
-    "sha256": "4a5ebbdc1cc2410826b0df9f8bd785aa4f48e8623101b35788aadeeeb7b512b5"
+    "scenes": 7,
+    "size": 291558,
+    "sha256": "9393f2dde85ff227618f8efad8fdbba00cbb2adca057c39566be78e44f94996f"
   },
   {
     "slug": "demo-14",
@@ -161,11 +161,11 @@
     "title": "MDCK growth",
     "description": "Follow membrane and nuclear signals over a sequence of seven images.",
     "poster": 0,
-    "seconds": 42,
+    "seconds": 47,
     "steps": 3,
-    "scenes": 6,
-    "size": 216870,
-    "sha256": "4fcb0484218373dfe8db1f918c8f77e84d76bcef6531bef2d04506c0b1367270"
+    "scenes": 7,
+    "size": 331855,
+    "sha256": "4f2c83d5c50fc496ee9843847ae091568aebf4469abac356b7e46629c3fd5d9b"
   },
   {
     "slug": "demo-15",
@@ -173,11 +173,11 @@
     "title": "FUCCI reporters",
     "description": "Trace changes in fluorescence through a live-cell recording.",
     "poster": 0,
-    "seconds": 43,
+    "seconds": 48,
     "steps": 3,
-    "scenes": 6,
-    "size": 2168601,
-    "sha256": "0eba9b627e1dd1157f4283fe516876a8682edf315069d93af5cbfc0efa080a37"
+    "scenes": 7,
+    "size": 2266287,
+    "sha256": "de82f872039915601cc2fcdc43d1afbab7d142175328505a6de47de62de5ebca"
   },
   {
     "slug": "demo-16",
@@ -185,23 +185,23 @@
     "title": "Migration in a cell field",
     "description": "Track moving nuclei and compare cell counts with coverage.",
     "poster": 3,
-    "seconds": 214,
+    "seconds": 249,
     "steps": 7,
-    "scenes": 30,
-    "size": 8034662,
-    "sha256": "d047f9465a3c4344d0557ebc345baa3c42e406d8f7d74a3de63a60570b1438d4"
+    "scenes": 35,
+    "size": 7585743,
+    "sha256": "e4f0f05dabc49dff493953b86e861048d740938da6f3f071d9f0e6fba8ae9c64"
   },
   {
     "slug": "demo-17",
     "category": "Time series",
     "title": "UTag fluorescence",
-    "description": "Follow recorded fluorescence over time and inspect the correlation table.",
+    "description": "Watch the fluorescence peak follow each sampled frame. Explore the complete time trace and its autocorrelation.",
     "poster": 0,
-    "seconds": 58,
+    "seconds": 57,
     "steps": 3,
     "scenes": 7,
-    "size": 2058557,
-    "sha256": "ec9ccd0790e466bdc4f79d2bdbb484b7ce67d93c854e41ad6b19e114de4186a5"
+    "size": 2225964,
+    "sha256": "f706948b5b5d2814097e8623000baf8f0cb2423a6671597b66054859f881dc4e"
   },
   {
     "slug": "demo-18",
@@ -209,11 +209,11 @@
     "title": "SunTag spot dynamics",
     "description": "Denoise the image, find spots and follow their trajectories.",
     "poster": 3,
-    "seconds": 140,
+    "seconds": 171,
     "steps": 6,
-    "scenes": 17,
-    "size": 7564134,
-    "sha256": "0b7cc50abe7329df94f253f5e019f5e2a2fe62a1e0a01652c0250f02d74c8dad"
+    "scenes": 22,
+    "size": 7735892,
+    "sha256": "a89540b97941e0a879114421d47fd6fee28f6e6991b4b7ab63550671ed0d9aaf"
   },
   {
     "slug": "demo-19",
@@ -221,11 +221,11 @@
     "title": "HT1080 texture control",
     "description": "Inspect a negative control and check which texture features trigger detections.",
     "poster": 1,
-    "seconds": 144,
+    "seconds": 175,
     "steps": 5,
-    "scenes": 22,
-    "size": 1703550,
-    "sha256": "bc8088e142a9ce66ca962174a637ceac6b30dc1f442874dc024634efae59d12a"
+    "scenes": 27,
+    "size": 1736564,
+    "sha256": "d59b438050ce5cf178d2b64f8d46ded4f8ba5ddc9a3c78ed9e3d53c02e0b924c"
   },
   {
     "slug": "demo-19b",
@@ -233,11 +233,11 @@
     "title": "HT1080 cell movement",
     "description": "Inspect tracks in an annotated field and compare shape with speed.",
     "poster": 2,
-    "seconds": 164,
+    "seconds": 195,
     "steps": 5,
-    "scenes": 22,
-    "size": 40423413,
-    "sha256": "c24cc74c9550ba2a1e93cb6d8255decb9c8fe7dac12fd4bd1f91d6edf5e7ee96"
+    "scenes": 27,
+    "size": 40330209,
+    "sha256": "38a0c6e2c2588b04ce7aa82d3e1a89a5344569bfe9ac39301169e12021f6374d"
   },
   {
     "slug": "demo-20",
@@ -245,71 +245,71 @@
     "title": "RPE1 shape and motion",
     "description": "Filter partial cells, then compare speed, circularity and direction.",
     "poster": 3,
-    "seconds": 254,
+    "seconds": 279,
     "steps": 6,
-    "scenes": 36,
-    "size": 4587936,
-    "sha256": "a7a6da7cb8eb9b6aba6c3c33a58ff2d149e3c370ff7e5897a29954d2903503e2"
+    "scenes": 40,
+    "size": 4801456,
+    "sha256": "692e73cb935e3abe6e01f2dc8d8a86a407ff2eeb19c1282ef539b04ebf8e316e"
   },
   {
     "slug": "groups-01",
     "category": "Groups",
     "title": "BI-2536 and danusertib",
-    "description": "Compare nuclear counts and areas with DMSO across six fields from three conditions.",
-    "poster": 1,
-    "seconds": 48,
+    "description": "Select any of six fields and compare nuclear counts and area across both treatments and DMSO.",
+    "poster": 2,
+    "seconds": 65,
     "steps": 3,
-    "scenes": 8,
-    "size": 232738,
-    "sha256": "094bcb34317e95a53ef4aeb1dd862e61051fb9a55ba5322d1966efcff067c543"
+    "scenes": 10,
+    "size": 508855,
+    "sha256": "6c82049d463a1536ebaaec47f4828656c1763bf7989fc6d22b2a9103c1db4f85"
   },
   {
     "slug": "groups-02",
     "category": "Groups",
     "title": "AZD7762 and PHA-793887",
-    "description": "Compare nuclear counts and areas with DMSO across six fields from three conditions.",
-    "poster": 1,
-    "seconds": 48,
+    "description": "Select any of six fields and compare nuclear counts and area across both treatments and DMSO.",
+    "poster": 2,
+    "seconds": 65,
     "steps": 3,
-    "scenes": 8,
-    "size": 235334,
-    "sha256": "802b65b935d214842a59789248eed1508d9665b66370e56e555ecf755a3969f4"
+    "scenes": 10,
+    "size": 499900,
+    "sha256": "0dfc24b00ea92e7e3814ea81b4fa9e0bc284328b168c923188209e2342ae7700"
   },
   {
     "slug": "groups-03",
     "category": "Groups",
     "title": "GSK2110183 and buparlisib",
-    "description": "Compare nuclear counts and areas with DMSO across six fields from three conditions.",
-    "poster": 1,
-    "seconds": 48,
+    "description": "Select any of six fields and compare nuclear counts and area across both treatments and DMSO.",
+    "poster": 2,
+    "seconds": 65,
     "steps": 3,
-    "scenes": 8,
-    "size": 207460,
-    "sha256": "f6704455c86d429cd0c38e02bb34bb63b1ebd2ccfd67bd18a43b654951dd238f"
+    "scenes": 10,
+    "size": 481675,
+    "sha256": "62382a21ce8d384eca58febecfbdaa46bc02f92a8e9021353035bbe96c79b0b3"
   },
   {
     "slug": "groups-04",
     "category": "Groups",
     "title": "FK-866 and ganetespib",
-    "description": "Compare nuclear counts and areas with DMSO across six fields from three conditions.",
-    "poster": 1,
-    "seconds": 48,
+    "description": "Select any of six fields and compare nuclear counts and area across both treatments and DMSO.",
+    "poster": 2,
+    "seconds": 65,
     "steps": 3,
-    "scenes": 8,
-    "size": 247065,
-    "sha256": "960fbac07cefe179802ccc5f2169f798047f463f13a1ba4715329f66af004305"
+    "scenes": 10,
+    "size": 555228,
+    "sha256": "8bf38fa46f1f52d41d1a57de1906c33bd9e2ee392c14398de577fd0c9b08328f"
   },
   {
     "slug": "groups-05",
     "category": "Groups",
     "title": "dexamethasone and azacitidine",
-    "description": "Compare nuclear counts and areas with DMSO across six fields from three conditions.",
-    "poster": 1,
-    "seconds": 48,
+    "description": "Select any of six fields and compare nuclear counts and area across both treatments and DMSO.",
+    "poster": 2,
+    "seconds": 65,
     "steps": 3,
-    "scenes": 8,
-    "size": 260956,
-    "sha256": "e16a88550624306aab8c65bbf5d66f890119198dd994ad6ecf16e9fd020decae"
+    "scenes": 10,
+    "size": 527785,
+    "sha256": "1e8262f064a46307a7ae0d608d5e13b240cc234d73050026594df2c4cd6dd92a"
   },
   {
     "slug": "jump-plate",
@@ -317,11 +317,11 @@
     "title": "Explore a JUMP plate",
     "description": "Play any of 30 recorded wells. Compare its nuclear outlines with the same plate-wide area analysis.",
     "poster": 0,
-    "seconds": 36,
+    "seconds": 45,
     "steps": 3,
-    "scenes": 6,
-    "size": 1843670,
-    "sha256": "17e0ac7ca2ab922125bb25ddc0c784a3bfb9384a8fa270e08f6f325ef8acb59f"
+    "scenes": 7,
+    "size": 1876526,
+    "sha256": "0f089b86f2f61749f5b26a0f29991110b4e5caff5a0a910164d5227d3a7dd677"
   },
   {
     "slug": "jump-fields",
@@ -329,10 +329,46 @@
     "title": "Choose a field in a well",
     "description": "Choose one of three fields in each of six wells. Follow the nuclear outlines and compare the same heatmap across all 18 fields.",
     "poster": 0,
-    "seconds": 36,
+    "seconds": 45,
     "steps": 3,
-    "scenes": 6,
-    "size": 1242472,
-    "sha256": "bb12388bf52baa5b93d392a8a59c1d4e46290e6e8e7623d23a466ee8d4a12fb5"
+    "scenes": 7,
+    "size": 1261530,
+    "sha256": "d5e4f822b5235a59c169019ddfb2b9a80227b34efe6b53d81abbca5d50f3f9b4"
+  },
+  {
+    "slug": "demo-08b",
+    "category": "Tissue",
+    "title": "Two methods, one islet",
+    "description": "Follow the same field through InstanSeg and Cellpose, then check one-to-one matches and unmatched nuclei.",
+    "poster": 3,
+    "size": 3595901,
+    "sha256": "2cf14de9ca19f98b4346ba39b43c1e61e0dfc2f0019062846fb965aef0f660d7",
+    "steps": 4,
+    "scenes": 9,
+    "seconds": 57
+  },
+  {
+    "slug": "demo-12b",
+    "category": "Restoration",
+    "title": "Drift correction in XYZ",
+    "description": "Inspect the measured displacement of a 3D embryo. Move the divider between the original and registered time series.",
+    "poster": 1,
+    "size": 2073622,
+    "sha256": "a91830ef7c2721c1941fae7a3358998da374c0f782f5c2104ddb96ced1ccbfd5",
+    "steps": 3,
+    "scenes": 3,
+    "seconds": 21
+  },
+  {
+    "slug": "replicates",
+    "category": "Groups",
+    "title": "From fields to biological replicates",
+    "description": "Choose from 24 fields. Follow the SuperPlot from fields to technical means, two independent replicates and the condition mean.",
+    "poster": 3,
+    "size": 3869409,
+    "sha256": "a804cf6f71c9fc368f21a8192385992e3622d59726158976604a9ee9bd92dd7f",
+    "steps": 3,
+    "scenes": 10,
+    "seconds": 64
   }
 ]

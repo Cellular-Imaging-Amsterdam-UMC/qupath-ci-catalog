@@ -299,6 +299,10 @@ def file_content(name):
             ("analysis.png", "CI Analysis step settings show the routed inputs and Python script."),
             ("save-results.png", "Save Results lets you select files and PDF contents independently."),
             ("export.png", "Export can write images, label masks and measurements.")))
+    if "{{REPLAY_ROWS}}" in content:
+        rows = (f'<tr><td><a href="#{step_anchor(step)}">{e(step["name"])}</a></td><td>{e(step["replay"])}</td></tr>'
+                for step in WORKFLOW_STEPS)
+        content = content.replace("{{REPLAY_ROWS}}", "".join(rows))
     if "{{" in content:
         raise ValueError(f"Unresolved placeholder in {name}")
     return content
@@ -350,8 +354,8 @@ def animations():
 
     kinds = ["All", "Tracking", "Tissue", "Time series", "Restoration", "Groups", "Plate"]
     filters = "".join(f'<button type="button" data-choice="{kind}" aria-pressed="{str(kind=="All").lower()}">{kind}</button>' for kind in kinds)
-    order = ["demo-12", "jump-fields", "jump-plate", "demo-16", "demo-03"]
-    cards = "".join(card(by_slug[s], s=="demo-12") for s in order + [s for s in by_slug if s not in order])
+    order = ["replicates", "demo-12b", "demo-08b", "jump-fields", "demo-12", "jump-plate", "demo-16", "demo-17"]
+    cards = "".join(card(by_slug[s], s=="replicates") for s in order + [s for s in by_slug if s not in order])
     return f'''<section class="replay-gallery" aria-label="Animated workflows">
       <div class="replay-tools" hidden><div class="replay-filters" role="group" aria-label="Filter by topic">{filters}</div>
         <input type="search" placeholder="Search demos…" aria-label="Search animations" id="replay-search"></div>
@@ -366,7 +370,7 @@ def animations():
         </div><div id="replay-host"></div>
       </dialog>
       <section class="panel prose"><h2>About the demonstrations</h2>
-        <p>These are teaching examples. A replay follows one input. A group or plate result may include all images in the recorded run. Use <strong>About this run</strong> in the player for image credits and the processing notes. Playback never runs the original scripts.</p>
+        <p>Select Images in a group demonstration or Plate in a plate demonstration to switch the example. Recorded analyses keep their original scope. Select Inputs to inspect a branch, or Explore to change the displayed metric. Use <strong>About this run</strong> in the player for image credits and the processing notes. Playback never runs the original scripts.</p>
         <p>The two plate examples use different selections from BR00116991 in the <a href="https://broadinstitute.github.io/cellpainting-gallery/complete_datasets.html">JUMP Pilot dataset</a> (Broad Institute, Cell Painting Gallery, CC0). One shows 30 wells. The other shows six wells with three fields each. Use Field to switch between recordings and Plate to return. The area threshold is illustrative. The five group examples compare pairs of compounds with DMSO.</p>
         <p>The microscopy images and their derived previews retain their individual terms. See the credits in each file for the source and licence. To make your own, follow the <a href="workflow.html#animated-export">animated export guide</a>.</p>
       </section>
