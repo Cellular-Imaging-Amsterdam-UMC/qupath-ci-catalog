@@ -83,3 +83,9 @@
   <p>The public QuPath Standalone Full repository provides a manual checklist and a prompt for Codex or Claude Code. Its Windows setup uses QuPath 0.7.1 and prepares the selected CPU or CUDA packages and local models. The bundled builds include Interactive Analysis and load Spotiflow models from extracted folders.</p>
   <p><a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full">Standalone Full repository</a> · <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full/blob/main/INSTALL_WITH_AI.md">Copy the AI installation prompt</a></p>
 </section>
+
+<section class="panel prose" id="bilayers-runtime">
+  <h2>Run CI Workflow without a desktop</h2>
+  <p>Install CI Workflow 0.1.52 or later to export a workflow package. The <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/QuPath7-StandAlone-Full/tree/main/docker">Standalone Docker Compose guide</a> builds a Linux CPU runtime from the release manifest. Check it with <code>docker compose run --rm qupath --smoke</code>. Supply your own model directory read-only.</p>
+  <p>Use the <a href="https://github.com/Cellular-Imaging-Amsterdam-UMC/bilayers_QuPath_CI_Workflow">Bilayers launcher</a> for Docker or a native Windows Standalone installation. For a cluster, have an operator provision the same image as an Apptainer SIF and enable the BIOMERO workflow. The tested Linux runtime supports CPU inference and Python analysis. It excludes CUDA-only models and R. See <a href="workflow.html#bilayers-export">how to package and submit a workflow</a>.</p>
+</section>

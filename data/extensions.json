@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.51",
+      "tag": "v0.1.52",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -48,6 +48,7 @@
       "steps": [
         "Open CI Workflow on the toolbar. The title shows the workflow name. The editor reopens the most recent saved workflow for the project when available.",
         "To compare two segmentation methods, connect each Objects output to Compare Segmentations on the same images. To follow signal over time without detecting individual cells, connect Images to Measure Frames.",
+        "Choose Bilayers… beside Save As to run a graph on OMERO images or one HCS plate. Export a checked ZIP with the model assets, or use matching worker models. BIOMERO returns only final outputs and the optional HTML replay.",
         "Use Runs → Export animated workflow… to make a local HTML presentation. Opt in to additional images by group, select a resolution, and check the estimate and credits before saving. Changing the replay image keeps the original analysis population.",
         "Check recorded overlays under Saved run. New runs reuse identical outlines in each field and save colours and statistics separately for each step. Use CI Workflow 0.1.50 or newer for these archives.",
         "Offline exports now keep recorded contours for additional fields and grouped images. Automatic resolution reduces the preview size or displayed frame count when needed.",
@@ -74,7 +75,8 @@
         "Install ngff-zarr 0.38.0 in the QUPATH_FULL_PYTHON environment or the default python on PATH to finalize compact image and label stores. HCS branches use up to four resolutions and Blosc Zstandard.",
         "Extra Measurements uses NumPy, SciPy and scikit-image in the Standalone Full Python environment. For a separate install, set QUPATH_FULL_PYTHON or put python on PATH. Distance and assignment can run in QuPath without Python.",
         "Use CI Analysis 0.5.16 for Plate Analysis, Track Analysis and SuperPlots. For motion correction, install CI Drift Correction 0.1.0. Measure Frames and Compare Segmentations are built in.",
-        "Use CI Analysis 0.5.17 with CI Workflow 0.1.49 or later to identify the originating step in saved results windows."
+        "Use CI Analysis 0.5.17 with CI Workflow 0.1.49 or later to identify the originating step in saved results windows.",
+        "Bilayers export requires CI Workflow 0.1.52 or later. Remote execution needs the QuPath CI Workflow runner and BIOMERO file attachment support. The local Docker option uses the same Linux CPU runtime."
       ],
       "links": [
         [
@@ -92,6 +94,10 @@
         [
           "Inspect and test a workflow",
           "workflow.html#test-mode"
+        ],
+        [
+          "Run on OMERO with Bilayers",
+          "workflow.html#bilayers-export"
         ],
         [
           "Export animated workflow",
