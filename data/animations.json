@@ -260,8 +260,8 @@
     "seconds": 65,
     "steps": 3,
     "scenes": 10,
-    "size": 508855,
-    "sha256": "6c82049d463a1536ebaaec47f4828656c1763bf7989fc6d22b2a9103c1db4f85"
+    "size": 488481,
+    "sha256": "d3fb5e7443df6ddb626a7f8470be642098e288d138dd73e0ff0b76e45831830e"
   },
   {
     "slug": "groups-02",
@@ -272,8 +272,8 @@
     "seconds": 65,
     "steps": 3,
     "scenes": 10,
-    "size": 499900,
-    "sha256": "0dfc24b00ea92e7e3814ea81b4fa9e0bc284328b168c923188209e2342ae7700"
+    "size": 481995,
+    "sha256": "808999f5cd378df7a848f93496d2caa334e876d45586740195ee3d54fd1d3662"
   },
   {
     "slug": "groups-03",
@@ -284,8 +284,8 @@
     "seconds": 65,
     "steps": 3,
     "scenes": 10,
-    "size": 481675,
-    "sha256": "62382a21ce8d384eca58febecfbdaa46bc02f92a8e9021353035bbe96c79b0b3"
+    "size": 463396,
+    "sha256": "f2e4357b149f07612147236125c9e7793c484ed566da9f90da6468c659d0d12a"
   },
   {
     "slug": "groups-04",
@@ -296,8 +296,8 @@
     "seconds": 65,
     "steps": 3,
     "scenes": 10,
-    "size": 555228,
-    "sha256": "8bf38fa46f1f52d41d1a57de1906c33bd9e2ee392c14398de577fd0c9b08328f"
+    "size": 534154,
+    "sha256": "93e12da3decccde25cd3ca2017508ddedb580d56780dc2b26d33f62c6ad8cc19"
   },
   {
     "slug": "groups-05",
@@ -308,8 +308,8 @@
     "seconds": 65,
     "steps": 3,
     "scenes": 10,
-    "size": 527785,
-    "sha256": "1e8262f064a46307a7ae0d608d5e13b240cc234d73050026594df2c4cd6dd92a"
+    "size": 513061,
+    "sha256": "d7799394cc92d05f6b3dd14bcc33ce0143bf35a16810681bd53669dd57f6b034"
   },
   {
     "slug": "jump-plate",
@@ -320,8 +320,8 @@
     "seconds": 45,
     "steps": 3,
     "scenes": 7,
-    "size": 1876526,
-    "sha256": "0f089b86f2f61749f5b26a0f29991110b4e5caff5a0a910164d5227d3a7dd677"
+    "size": 1791624,
+    "sha256": "0d8cdad7414cba71b4dab65c79fd609839ca04e2f44c0374710bdc23571563c8"
   },
   {
     "slug": "jump-fields",
@@ -332,8 +332,8 @@
     "seconds": 45,
     "steps": 3,
     "scenes": 7,
-    "size": 1261530,
-    "sha256": "d5e4f822b5235a59c169019ddfb2b9a80227b34efe6b53d81abbca5d50f3f9b4"
+    "size": 1186600,
+    "sha256": "5a6e1c2de17b2516aee90178d5bed26b5e6632bdec90b51691285de802169ff5"
   },
   {
     "slug": "demo-08b",
@@ -365,8 +365,8 @@
     "title": "From fields to biological replicates",
     "description": "Choose from 24 fields. Follow the SuperPlot from fields to technical means, two independent replicates and the condition mean.",
     "poster": 3,
-    "size": 3869409,
-    "sha256": "a804cf6f71c9fc368f21a8192385992e3622d59726158976604a9ee9bd92dd7f",
+    "size": 3408279,
+    "sha256": "43a222763fd39640f0ff4ab2d429164ba23a3f6b5bd55774078411001ee24972",
     "steps": 3,
     "scenes": 10,
     "seconds": 64
