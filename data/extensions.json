@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.49",
+      "tag": "v0.1.50",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -49,13 +49,13 @@
         "Open CI Workflow on the toolbar. The title shows the workflow name. The editor reopens the most recent saved workflow for the project when available.",
         "To compare two segmentation methods, connect each Objects output to Compare Segmentations on the same images. To follow signal over time without detecting individual cells, connect Images to Measure Frames.",
         "Use Runs → Export animated workflow… to make a local HTML presentation. Opt in to additional images by group, select a resolution, and check the estimate and credits before saving. Changing the replay image keeps the original analysis population.",
+        "Check recorded overlays under Saved run. New runs reuse identical outlines in each field and save colours and statistics separately for each step. Use CI Workflow 0.1.50 or newer for these archives.",
         "Switch the right panel between Steps, Inspect, Check and Test. Click a heading to inspect a step. Ctrl-click two or more active processing steps to show Group in the bottom bar. Insert is beside the step search. On a grey bypassed card, click the highlighted bypass button to enable the step again.",
         "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
         "Select the check beside the zoom controls. Click a message to locate its card. Review inactive outputs and required settings before running. In Choose images you can opt to remember the selection in the workflow.",
         "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",
         "Open Settings on each step. New steps start with Keep images in project and Keep fields in project off. Select the corresponding option to retain images or fields in the main project. Mixed plate and project sources require this for every plate. Open stored quality reports via Results. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
         "Use the eye icon for previews. Zoom with the mouse wheel or the footer controls. Drag a connection diamond to empty canvas to disconnect. Fit shows the full workflow. Drag the canvas to pan. The two-column palette groups steps by color in processing order, with each category starting on a new row.",
-        "Choose Runs → Export animated workflow… for a completed run. Select one image or field, then review the pseudocode, credits and run-wide results. Plate replays use one field per well by default. Choose Fields per well to include more. Click a well, then choose a field thumbnail. The run-wide results stay unchanged. The default longest side is 1440 pixels. Use Extra fields (px) to set a separate resolution for the other fields. Check Estimated HTML before saving the offline presentation.",
         "Enable Reuse unchanged to keep verified local intermediate results across QuPath restarts. The setting is remembered per saved workflow in your user profile. To count foci per cell, connect two segmentation Objects outputs to Extra Measurements. Select Assign detections, choose cells and foci by step and connect Measurements to Interactive Analysis for percentages and charts.",
         "Use Measurements for native shape and full-resolution intensity features across all channels. Extra Measurements adds shape descriptors, intensity distributions, overlaps, spatial statistics and colocalization to QuPath tables.",
         "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Use Runs to open saved versions and their own results. Manage runs shows the combined file size of checked runs. Review all affected project images before confirming deletion.",
@@ -103,6 +103,10 @@
         [
           "Open the right results window",
           "workflow.html#step-results"
+        ],
+        [
+          "Check saved overlays",
+          "workflow.html#recorded-overlays"
         ]
       ]
     },
