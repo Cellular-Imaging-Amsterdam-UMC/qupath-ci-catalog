@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.48",
+      "tag": "v0.1.49",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -72,7 +72,8 @@
         "Install CI Analysis 0.5.9 or later for image group comparisons in Interactive Analysis.",
         "Install ngff-zarr 0.38.0 in the QUPATH_FULL_PYTHON environment or the default python on PATH to finalize compact image and label stores. HCS branches use up to four resolutions and Blosc Zstandard.",
         "Extra Measurements uses NumPy, SciPy and scikit-image in the Standalone Full Python environment. For a separate install, set QUPATH_FULL_PYTHON or put python on PATH. Distance and assignment can run in QuPath without Python.",
-        "Use CI Analysis 0.5.16 for Plate Analysis, Track Analysis and SuperPlots. For motion correction, install CI Drift Correction 0.1.0. Measure Frames and Compare Segmentations are built in."
+        "Use CI Analysis 0.5.16 for Plate Analysis, Track Analysis and SuperPlots. For motion correction, install CI Drift Correction 0.1.0. Measure Frames and Compare Segmentations are built in.",
+        "Use CI Analysis 0.5.17 with CI Workflow 0.1.49 or later to identify the originating step in saved results windows."
       ],
       "links": [
         [
@@ -98,6 +99,10 @@
         [
           "Watch animated workflows",
           "animations.html"
+        ],
+        [
+          "Open the right results window",
+          "workflow.html#step-results"
         ]
       ]
     },
@@ -383,7 +388,7 @@
     {
       "slug": "analysis",
       "name": "CI Analysis",
-      "tag": "v0.5.16",
+      "tag": "v0.5.17",
       "stage": "results",
       "icon": "analysis",
       "summary": "Explore measurements, plot biological and technical replicates, review plate and track reports or run a Python, R or QuPath Groovy script.",
@@ -404,7 +409,8 @@
         "Python examples use NumPy, pandas and Matplotlib. R examples use jsonlite, readr, dplyr, ggplot2, ragg and svglite.",
         "QuPath Groovy uses the built-in script engine. Install ReportLab and resvg_py in Python for optional PDF reports.",
         "The Interactive Analysis workflow step requires CI Workflow 0.1.12 or later.",
-        "The new reports and plots use Python with NumPy, pandas and Matplotlib. Use CI Workflow 0.1.48 or newer for the Plate Analysis and Track Analysis steps."
+        "The new reports and plots use Python with NumPy, pandas and Matplotlib. Use CI Workflow 0.1.48 or newer for the Plate Analysis and Track Analysis steps.",
+        "Use CI Analysis 0.5.17 with CI Workflow 0.1.49 or later to identify the originating step in saved results windows."
       ],
       "links": [
         [
@@ -422,6 +428,10 @@
         [
           "Compact OME-Zarr storage",
           "workflow.html#compact-storage"
+        ],
+        [
+          "Open the right results window",
+          "workflow.html#step-results"
         ]
       ]
     },
