@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.57",
+      "tag": "v0.1.58",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -55,13 +55,13 @@
         "Check recorded overlays under Saved run. New runs reuse identical outlines in each field and save colours and statistics separately for each step. Use CI Workflow 0.1.50 or newer for these archives.",
         "Offline exports now keep recorded contours for additional fields and grouped images. Automatic resolution reduces the preview size or displayed frame count when needed.",
         "Switch the right panel between Steps, Inspect, Check and Test. Click a heading to inspect a step. Ctrl-click two or more active processing steps to show Group in the bottom bar. Insert is beside the step search. On a grey bypassed card, click the highlighted bypass button to enable the step again.",
-        "Start with Project images or HCS Plate. In CI Workflow 0.1.57, connect Data once per source. Green indicates images, purple indicates objects and blue indicates measurements. Hover over the wire or dots for the recorded counts. Connect gold Results separately for reports.",
+        "Start with Project images or HCS Plate. In CI Workflow 0.1.58, connect Data once per source. Green indicates images, purple indicates objects and blue indicates measurements. Hover over the wire or dots for the recorded counts. Connect gold Results separately for reports.",
         "Select the check beside the zoom controls. Click a message to locate its card. Review inactive outputs and required settings before running. In Choose images you can opt to remember the selection in the workflow.",
         "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",
         "Open Settings on each step. New steps start with Keep images in project and Keep fields in project off. Select the corresponding option to retain images or fields in the main project. Mixed plate and project sources require this for every plate. Open stored quality reports via Results. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
-        "Use the eye icon for previews. In CI Workflow 0.1.56, Snap to grid starts off beside the connection status. Turn it on to align cards on a 20-unit grid. Zoom up to 300% with the wheel or plus button. Click the percentage to reset to 100%. Drag a connection diamond to empty canvas to disconnect. Fit shows the full workflow. Drag the canvas to pan. The two-column palette groups steps by color in processing order, with each category starting on a new row.",
+        "Use the eye icon for previews. Snap to grid starts off beside the connection status. Turn it on to align cards and snap each dragged edge or corner to the 20-unit grid. Zoom up to 300% with the wheel or plus button. Click the percentage to reset to 100%. Drag a connection diamond to empty canvas to disconnect. Fit shows the full workflow. Drag the canvas to pan. The two-column palette groups steps by color in processing order, with each category starting on a new row.",
         "Run workflow processes the selected inputs afresh. Check the deletion options on Project images before starting. Use Inspect → Test to here for a limited test on a copy.",
-        "In Auto Arrange, choose Route connections only to redraw the visible connections without moving or resizing cards. For a new layout, choose Compact columns or Rows to fit the window. Group related steps is optional. Undo restores the previous layout.",
+        "In Auto Arrange, choose Route connections only to draw clear paths around steps without moving or resizing cards. If a port is covered, the editor flags the endpoints and leaves the layout unchanged. For a new layout, choose Compact columns or Rows to fit the window. Group related steps is optional. Undo restores the previous layout.",
         "To count foci per cell, connect Data from both segmentations to Extra Measurements. Select Assign detections, choose cells and foci by step and connect Data to Interactive Analysis for percentages and charts.",
         "Use Measurements for native shape and full-resolution intensity features across all channels. Extra Measurements adds shape descriptors, intensity distributions, overlaps, spatial statistics and colocalization to QuPath tables. In 0.1.55, use Add distance for several named rules in one step.",
         "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Use Runs to open saved versions and their own results. Manage runs shows the combined file size of checked runs. Review all affected project images before confirming deletion.",
@@ -501,7 +501,7 @@
     {
       "slug": "mcp-server",
       "name": "CI MCP Server",
-      "tag": "v0.1.4",
+      "tag": "v0.1.5",
       "stage": "connect",
       "icon": "link",
       "summary": "Connect a local AI client to QuPath tools and workflows.",
@@ -510,7 +510,7 @@
         "With a QuPath project open, start the shared Local MCP server. Open AI Help in CI Workflow or CI Analysis and copy the displayed setup command to your client.",
         "Use workflow_context and the installed step skills to confirm available steps, ports, workflow IDs and image IDs before editing or running a workflow. The skill list includes CI HCS and CI Confluence when installed.",
         "Start multi-image workflows from QuPath after reviewing the selection.",
-        "Use ci_list_skills and ci_read_skill to inspect qupath-ci-trackastra settings when installed."
+        "Use ci_list_skills and ci_read_skill to inspect the installed settings. CI MCP Server 0.1.5 includes qupath-ci-drift-correction when CI Drift Correction is installed. Read that skill before aligning frames and qupath-ci-trackastra before linking objects. The same instructions are available through MCP resources."
       ],
       "needs": [
         "The adapter uses the Python standard library and a local loopback connection. Reuse the current Local MCP setup after a project switch when appropriate."
