@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.56",
+      "tag": "v0.1.57",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -49,24 +49,24 @@
         "Open CI Workflow on the toolbar. The title shows the workflow name. The editor reopens the most recent saved workflow for the project when available.",
         "Use the eye on Save Results or Export in CI Workflow 0.1.54 or later. Save Results shows the saved PNGs or a summary. Export previews the input image. For a dated run, check Runs for the recorded output.",
         "CI Workflow 0.1.53 keeps icons visible in the toolbar, step palette and graph when the window is resized or restored. In compact mode, hover over a button for its name. The clock opens Recent and the sparkles open AI Help.",
-        "To compare two segmentation methods, connect each Objects output to Compare Segmentations on the same images. To follow signal over time without detecting individual cells, connect Images to Measure Frames.",
+        "To compare two segmentation methods, connect Data from each detector to Compare Segmentations on the same images. To follow signal over time without detecting individual cells, connect Data to Measure Frames.",
         "Choose Bilayers… beside Save As to run a graph on OMERO images or one HCS plate. Export a checked ZIP with the model assets, or use matching worker models. BIOMERO returns only final outputs and the optional HTML replay.",
         "Use Runs → Export animated workflow… to make a local HTML presentation. Opt in to additional images by group, select a resolution, and check the estimate and credits before saving. Changing the replay image keeps the original analysis population.",
         "Check recorded overlays under Saved run. New runs reuse identical outlines in each field and save colours and statistics separately for each step. Use CI Workflow 0.1.50 or newer for these archives.",
         "Offline exports now keep recorded contours for additional fields and grouped images. Automatic resolution reduces the preview size or displayed frame count when needed.",
         "Switch the right panel between Steps, Inspect, Check and Test. Click a heading to inspect a step. Ctrl-click two or more active processing steps to show Group in the bottom bar. Insert is beside the step search. On a grey bypassed card, click the highlighted bypass button to enable the step again.",
-        "Start with Project images or HCS Plate. Add steps and connect matching ports for Images, Annotations & detections, Measurements or Results.",
+        "Start with Project images or HCS Plate. In CI Workflow 0.1.57, connect Data once per source. Green indicates images, purple indicates objects and blue indicates measurements. Hover over the wire or dots for the recorded counts. Connect gold Results separately for reports.",
         "Select the check beside the zoom controls. Click a message to locate its card. Review inactive outputs and required settings before running. In Choose images you can opt to remember the selection in the workflow.",
         "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",
         "Open Settings on each step. New steps start with Keep images in project and Keep fields in project off. Select the corresponding option to retain images or fields in the main project. Mixed plate and project sources require this for every plate. Open stored quality reports via Results. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
         "Use the eye icon for previews. In CI Workflow 0.1.56, Snap to grid starts off beside the connection status. Turn it on to align cards on a 20-unit grid. Zoom up to 300% with the wheel or plus button. Click the percentage to reset to 100%. Drag a connection diamond to empty canvas to disconnect. Fit shows the full workflow. Drag the canvas to pan. The two-column palette groups steps by color in processing order, with each category starting on a new row.",
         "Run workflow processes the selected inputs afresh. Check the deletion options on Project images before starting. Use Inspect → Test to here for a limited test on a copy.",
         "In Auto Arrange, choose Route connections only to redraw the visible connections without moving or resizing cards. For a new layout, choose Compact columns or Rows to fit the window. Group related steps is optional. Undo restores the previous layout.",
-        "To count foci per cell, connect two segmentation Objects outputs to Extra Measurements. Select Assign detections, choose cells and foci by step and connect Measurements to Interactive Analysis for percentages and charts.",
+        "To count foci per cell, connect Data from both segmentations to Extra Measurements. Select Assign detections, choose cells and foci by step and connect Data to Interactive Analysis for percentages and charts.",
         "Use Measurements for native shape and full-resolution intensity features across all channels. Extra Measurements adds shape descriptors, intensity distributions, overlaps, spatial statistics and colocalization to QuPath tables. In 0.1.55, use Add distance for several named rules in one step.",
         "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Use Runs to open saved versions and their own results. Manage runs shows the combined file size of checked runs. Review all affected project images before confirming deletion.",
         "Choose Open to select a project workflow or Save As to name a copy. Drag a card border to preview its dimensions and release to resize. Use the chevron in the header to collapse the window and return to the image. Expand it to restore your layout. Results can show the last saved run while you edit.",
-        "Add Watershed Cell Detection to run the native QuPath detector. Connect Images, choose the stain or channel, and send Measurements to Interactive Analysis. No Python environment or model is required for this step.",
+        "Add Watershed Cell Detection to run the native QuPath detector. Connect Data, choose the stain or channel, enable measurements and connect Data to Interactive Analysis. No Python environment or model is required for this step.",
         "Route segmented Objects to CI Trackastra, Measurements to Interactive Analysis and Results to CI Analysis to combine motion with coverage.",
         "Use Check inputs to review metadata and resources. Use Test on a copy for a saved image, crop, frame range or HCS well. Trusted scripts are opt-in. Test never calls Send to OMERO.",
         "Select a card heading for counts, timings and connection information in Inspect. Select Export and choose Estimate export for a storage estimate.",
@@ -236,7 +236,7 @@
         "Review source metadata before running any upstream workflow steps. Choose Automatic or Manual overrides. Workflows use recorded fallback settings for missing metadata. Strict validation is available for individual standalone runs.",
         "Select the whole image, selected annotations or an annotation class. Confirm channels and acquisition metadata, then choose the signal-to-noise mode and output format.",
         "Open the derived image in QuPath and compare the result with the source at the same display range.",
-        "Use batch processing for project images or connect CI Deconvolve to an Images port in CI Workflow. The step writes OME-Zarr and passes on the derived images."
+        "Use batch processing for project images or connect CI Deconvolve to a Data port carrying images in CI Workflow. The step writes OME-Zarr and passes on the derived images."
       ],
       "needs": [
         "Use Python 3.12 with PyTorch, ci-deconvolve 3.1.4 from the GitHub Python CLI release, tifffile and zarr. The bundled header inspector uses this environment. Choose the CPU or CUDA build that matches the workstation."
@@ -464,7 +464,7 @@
         "Select saved project images and preview representative frames. Choose Local texture on a phase-contrast channel, a saved foreground pixel classifier or existing cell masks.",
         "Choose the measurement resolution with Downsample. Large fields use tiles at that resolution. The optional PNG mask covers the full measurement grid, while the overlay is a smaller preview.",
         "Review well curves, plate coverage, representative overlays and skipped frames. Well percentages are weighted by eligible field area, and time points and replicates are kept separate.",
-        "In CI Workflow connect Images to Confluence. Connect Annotations & detections when using object masks from an earlier step. Connect Results to Save Results or CI Analysis."
+        "In CI Workflow connect Data from an image source or from the step supplying the object masks to Confluence. Connect Results to Save Results or CI Analysis."
       ],
       "needs": [
         "Use CI HCS for Incucyte or other plate inputs, CI Workflow 0.1.11 or later for the workflow step, and CI Analysis 0.5.7 or later to read its Results tables."

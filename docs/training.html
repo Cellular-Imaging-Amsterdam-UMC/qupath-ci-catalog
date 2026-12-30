@@ -45,12 +45,12 @@
 <section class="panel prose" id="object">
   <h2>Object Classifier</h2>
   <p>Generate detections or annotations first and calculate the measurements the classifier needs. Use the extension menu to open QuPath's native train, single-measurement or composite classifier editors. Save the classifier and test it on a separate image before applying it to many project entries.</p>
-  <details><summary>Apply a trained classifier in a workflow</summary><p>Connect objects from segmentation or Measurements to the CI Object Classifier step. Choose the saved classifier and the handling of missing measurements or existing classes. Inspect the resulting class overlay on a few images before the full run.</p></details>
+  <details><summary>Apply a trained classifier in a workflow</summary><p>Connect Data from segmentation or Measurements to the CI Object Classifier step. Choose the saved classifier and the handling of missing measurements or existing classes. Inspect the resulting class overlay on a few images before the full run.</p></details>
 </section>
 <section class="panel prose" id="check-training">
   <h2>Check two segmentation methods</h2>
-  <p>Choose an image held out from training. Run two saved models on that image, then connect both Objects outputs to <a href="workflow.html#compare-and-measure">Compare Segmentations</a>. Inspect missed nuclei and split or merge candidates before changing settings. Keep the original annotations and report agreement separately from accuracy against a curated reference.</p>
-  <figure class="screenshot"><a href="assets/screens/inspector-compare.png"><img loading="lazy" src="assets/screens/inspector-compare.png" alt="The Inspector shows the two segmentation inputs, the comparison output and elapsed time."></a><figcaption>The Inspector shows the two segmentation inputs, the comparison output and elapsed time.</figcaption></figure>
+  <p>Choose an image held out from training. Run two saved models on that image, then connect both Data outputs to <a href="workflow.html#compare-and-measure">Compare Segmentations</a>. Inspect missed nuclei and split or merge candidates before changing settings. Keep the original annotations and report agreement separately from accuracy against a curated reference.</p>
+  <figure class="screenshot"><a href="assets/screens/inspector-compare.png"><img loading="lazy" src="assets/screens/inspector-compare.png" alt="Inspect shows two Data inputs, the measurement counts, the Results output and elapsed time."></a><figcaption>Inspect shows two Data inputs, the measurement counts, the Results output and elapsed time.</figcaption></figure>
 </section>
 </main>
   <footer class="foot"><div class="wrap foot-inner">

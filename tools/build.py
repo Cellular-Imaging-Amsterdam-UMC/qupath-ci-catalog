@@ -28,7 +28,7 @@ e = html.escape
 SCREENS = {
     "drift-correction": ("drift-correction.png", "CI Drift Correction uses a nuclei channel to estimate lateral motion in a ten-frame movie."),
     "trackastra": ("trackastra.png", "CI Trackastra settings for a time series with possible divisions."),
-    "workflow": ("workflow.png", "CI Workflow compares nuclei from InstanSeg and Cellpose. Snap to grid sits beside the connection status and zoom controls below the graph."),
+    "workflow": ("workflow.png", "CI Workflow compares nuclei from InstanSeg and Cellpose. Each branch has one Data connection. The coloured dots identify images, objects and measurements."),
     "hcs-ome-zarr": ("plate-map.png", "The HCS Plate editor showing the plate map and well-selection tools."),
     "tools": ("calibration.png", "CI Tools calibration settings for a workflow."),
     "denoise": ("denoise.png", "CI Denoise settings showing the method and output controls."),
@@ -206,12 +206,14 @@ def extensions():
 def ports(values, development=()):
     if not values:
         return '<span class="no-ports">None</span>'
-    return "".join(
-        f'<span class="port {PORTS[value][0]}">{e(PORTS[value][1])}'
-        + (' <span class="port-development">Development</span>' if value in development else "")
-        + '</span>'
-        for value in values
-    )
+    parts = []
+    data = [v for v in values if v != "RESULTS"]
+    if data:
+        types = " · ".join(e(PORTS[v][1]) + (" (development)" if v in development else "") for v in data)
+        parts.append(f'<span class="port data-port">Data</span><small class="data-types">{types}</small>')
+    if "RESULTS" in values:
+        parts.append('<span class="port result-port">Results</span>')
+    return "".join(parts)
 
 
 def workflow_step(step):

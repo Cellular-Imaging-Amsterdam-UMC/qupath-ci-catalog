@@ -69,7 +69,7 @@
 </section>
 <section class="panel prose" id="sources">
   <h2>Where a measurement comes from</h2>
-  <p>Follow the image and the objects as they move through the workflow. A measurements connection makes existing values available. It does not by itself recalculate them on a new image.</p>
+  <p>Follow the image and the objects as they move through the workflow. A <a href="workflow.html#data-connections">Data connection</a> carries the routed image entry with existing measurements. The blue indicator identifies measurement columns. Hover for recorded counts. A connection alone does not recalculate values on a new image.</p>
   <table><thead><tr><th>Tool or workflow step</th><th>What happens to your numbers</th></tr></thead><tbody>
     <tr><td><a href="workflow.html#step-input">Project images</a> · <a href="workflow.html#step-hcs-plate">HCS Plate</a></td><td>Choose images and optional image groups, or import wells, fields and masks. Check whether a workflow is configured to delete prior detections or annotations. HCS label IDs and optional cytoplasm area come from the source masks.</td></tr>
     <tr><td><a href="extensions.html#tools">CI Tools</a> · <a href="workflow.html#step-calibration">Calibration</a></td><td>Compare is a visual aid. Calibration sets physical X and Y sizes and optionally Z and time. After correcting calibration, run measurements again to update stored numbers.</td></tr>
