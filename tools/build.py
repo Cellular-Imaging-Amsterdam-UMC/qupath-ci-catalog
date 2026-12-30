@@ -28,7 +28,7 @@ e = html.escape
 SCREENS = {
     "drift-correction": ("drift-correction.png", "CI Drift Correction uses a nuclei channel to estimate lateral motion in a ten-frame movie."),
     "trackastra": ("trackastra.png", "CI Trackastra settings for a time series with possible divisions."),
-    "workflow": ("workflow.png", "CI Workflow compares nuclei from InstanSeg and Cellpose on one field. Open the comparison to review matched and unmatched objects."),
+    "workflow": ("workflow.png", "CI Workflow shows file and help icons above the graph and the Steps palette on the right. Open Compare Segmentations to review matched and unmatched nuclei from InstanSeg and Cellpose."),
     "hcs-ome-zarr": ("plate-map.png", "The HCS Plate editor showing the plate map and well-selection tools."),
     "tools": ("calibration.png", "CI Tools calibration settings for a workflow."),
     "denoise": ("denoise.png", "CI Denoise settings showing the method and output controls."),
@@ -294,8 +294,8 @@ def file_content(name):
             ("image-groups.png", "Control and Treated groups assigned to two selected project images."),
             ("analysis-groups.png", "Interactive Analysis compares two image groups and two classifications with a box plot.")))
         content = content.replace("{{WORKFLOW_SCREENSHOTS}}", screenshots(
-            ("image-quality.png", "Image Quality Check with full tiled saturation scanning and the optional Quick sample control."),
-            ("image-preparation.png", "Image Preparation offers channel, projection and crop controls."),
+            ("image-quality.png", "Image Quality Check uses a full tiled scan when Quick sample is clear. Save step stores the saturation limit and failure action."),
+            ("image-preparation.png", "Image Preparation shows channel order, Z projection and crop settings. Use Save step to keep your choices."),
             ("analysis.png", "CI Analysis step settings show the routed inputs and Python script."),
             ("save-results.png", "Save Results lets you select files and PDF contents independently."),
             ("export.png", "Export can write images, label masks and measurements.")))
