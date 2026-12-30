@@ -1,5 +1,40 @@
 [
   {
+    "id": "threshold-regions",
+    "title": "Single-channel regions",
+    "step": "CHANNEL_THRESHOLD",
+    "source": "Single Channel Threshold",
+    "icon": "pixels",
+    "tip": "Use a single intensity channel on one 2D plane. Automatic methods compute a cutoff per image. The report uses the original channel units at the chosen downsample.",
+    "rows": [
+      [
+        "Threshold cutoff",
+        "intensity",
+        "The manual value or the automatic threshold after the optional lower bound. Seed pixels must be strictly brighter."
+      ],
+      [
+        "Threshold growth cutoff",
+        "intensity",
+        "Cutoff multiplied by the growth fraction. This equals the main cutoff when the fraction is 1."
+      ],
+      [
+        "Threshold seed (%) and Threshold support (%)",
+        "percent",
+        "Percentage of the post-morphology component above the main cutoff and above the growth cutoff, respectively. Both use the component before hole filling."
+      ],
+      [
+        "Native pixels",
+        "px²",
+        "Area of the final ROI in original pixel coordinates, including holes if filling is enabled. Multiply by the calibrated X and Y pixel sizes for µm²."
+      ],
+      [
+        "Threshold outline px",
+        "coordinates",
+        "Optional outline coordinates at the original resolution. These are for display and export. Use the original ROI to retain exact topology."
+      ]
+    ]
+  },
+  {
     "id": "motion",
     "title": "Motion and time",
     "step": "TRACKASTRA",

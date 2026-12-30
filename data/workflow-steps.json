@@ -149,6 +149,22 @@
     "replay": "Compare matched input and restored frames and follow the optical sections of a static stack."
   },
   {
+    "kind": "CHANNEL_THRESHOLD",
+    "name": "Single Channel Threshold",
+    "extension": "workflow",
+    "icon": "pixels",
+    "inputs": [
+      "IMAGES"
+    ],
+    "outputs": [
+      "IMAGES",
+      "OBJECTS"
+    ],
+    "description": "Detect connected regions in a single 2D intensity channel and create annotations. Use a fixed raw value or estimate a threshold separately for every image.",
+    "usage": "Choose an exact channel name. For Manual, set the raw cutoff. Automatic methods include Otsu, Triangle, Li, Yen, MaxEntropy, IsoData and Mean. The 256-bin histogram can exclude faint background below Histogram minimum. Minimum auto threshold prevents lower computed cutoffs. Set Growth fraction to 1 for strict thresholding or use a fraction below 1 to grow into connected weaker pixels. Set mask closing and opening radii in analysis pixels. The two area limits use µm² when calibrated and original px² otherwise. For region-limited detection, enable both stop checks. Replace earlier annotations only replaces output from the same workflow and step. See threshold.json for each cutoff. Connect Measurements to measure intensities at native resolution.",
+    "replay": "Display the selected channel and check whether the outlines cover each intended region. Use the channel name, downsample and thresholds to interpret the overlay."
+  },
+  {
     "kind": "PIXELS",
     "name": "CI Pixel Classifier",
     "extension": "pixel-classifier",
@@ -366,7 +382,7 @@
       "RESULTS"
     ],
     "description": "Compare two independently captured sets of area objects from the same images. Inspect unmatched objects, possible splits and merges, overlap scores and optional tile-seam diagnostics.",
-    "usage": "Connect Data from exactly two active CI DL Segmentation, CI Pixel Classifier or Watershed Cell Detection steps. Both branches must use the same project entries. Keep the two producers separate. Set the minimum IoU and optionally swap A and B. Use nuclei for cells only when nuclei exist. Mark A as a verified reference only if independently justified. Results include summary, plane and match tables plus up to six overlays. Connect Results to Save Results or CI Analysis. Compare Segmentations · Results contains the matching tables and saved overlays.",
+    "usage": "Connect Data from exactly two active CI DL Segmentation, CI Pixel Classifier, Single Channel Threshold or Watershed Cell Detection steps. Both branches must use the same project entries. Keep the two producers separate. Set the minimum IoU and optionally swap A and B. Use nuclei for cells only when nuclei exist. Mark A as a verified reference only if independently justified. Results include summary, plane and match tables plus up to six overlays. Connect Results to Save Results or CI Analysis. Compare Segmentations · Results contains the matching tables and saved overlays.",
     "replay": "Select input A or B, compare matched and unmatched counts, then inspect the saved overlap image."
   },
   {
