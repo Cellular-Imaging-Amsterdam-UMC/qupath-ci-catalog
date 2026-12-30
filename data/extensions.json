@@ -40,13 +40,14 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.53",
+      "tag": "v0.1.54",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
       "menu": "Extensions → CI Workflow → Open Workflow…",
       "steps": [
         "Open CI Workflow on the toolbar. The title shows the workflow name. The editor reopens the most recent saved workflow for the project when available.",
+        "Use the eye on Save Results or Export in CI Workflow 0.1.54 or later. Save Results shows the saved PNGs or a summary. Export previews the input image. For a dated run, check Runs for the recorded output.",
         "CI Workflow 0.1.53 keeps icons visible in the toolbar, step palette and graph when the window is resized or restored. In compact mode, hover over a button for its name. The clock opens Recent and the sparkles open AI Help.",
         "To compare two segmentation methods, connect each Objects output to Compare Segmentations on the same images. To follow signal over time without detecting individual cells, connect Images to Measure Frames.",
         "Choose Bilayers… beside Save As to run a graph on OMERO images or one HCS plate. Export a checked ZIP with the model assets, or use matching worker models. BIOMERO returns only final outputs and the optional HTML replay.",
