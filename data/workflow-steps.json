@@ -230,7 +230,7 @@
       "MEASUREMENTS"
     ],
     "description": "Select objects by class, measurement, area or location. Label or remove the matching objects.",
-    "usage": "Check the matching count on a test image. Save the original data before using a removal option. Bypass passes through entries separately on matching ports. Entries from an Images branch never become Objects on a bypassed filter.",
+    "usage": "For a threshold such as maximum channel intensity, enable measurements on the producer and connect Measurements. This routes the image entry with its measured objects. You do not need a second Objects or Images link from the same source. For a class or location rule, connect Objects. Check the matching count on a test image. Save the original data before using a removal option. Bypass passes through entries separately on matching ports. Entries from an Images branch never become Objects on a bypassed filter.",
     "replay": "Review the retained or relabelled population on the output layer."
   },
   {

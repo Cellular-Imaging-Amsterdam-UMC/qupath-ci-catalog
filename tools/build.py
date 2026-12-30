@@ -28,7 +28,7 @@ e = html.escape
 SCREENS = {
     "drift-correction": ("drift-correction.png", "CI Drift Correction uses a nuclei channel to estimate lateral motion in a ten-frame movie."),
     "trackastra": ("trackastra.png", "CI Trackastra settings for a time series with possible divisions."),
-    "workflow": ("workflow.png", "CI Workflow shows file and help icons above the graph and the Steps palette on the right. Open Compare Segmentations to review matched and unmatched nuclei from InstanSeg and Cellpose."),
+    "workflow": ("workflow.png", "CI Workflow compares nuclei from InstanSeg and Cellpose. Snap to grid sits beside the connection status and zoom controls below the graph."),
     "hcs-ome-zarr": ("plate-map.png", "The HCS Plate editor showing the plate map and well-selection tools."),
     "tools": ("calibration.png", "CI Tools calibration settings for a workflow."),
     "denoise": ("denoise.png", "CI Denoise settings showing the method and output controls."),
