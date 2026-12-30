@@ -10,8 +10,8 @@
       "starred": true,
       "releases": [
         {
-          "name": "v0.1.54",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.54/qupath-ci-workflow-0.1.54.jar",
+          "name": "v0.1.55",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-workflow/releases/download/v0.1.55/qupath-ci-workflow-0.1.55.jar",
           "version_range": {
             "min": "v0.7.0"
           }
@@ -138,8 +138,8 @@
       "starred": false,
       "releases": [
         {
-          "name": "v0.3.5",
-          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-pixel-classifier/releases/download/v0.3.5/qupath-ci-pixel-classifier-0.3.5.jar",
+          "name": "v0.3.6",
+          "main_url": "https://github.com/Cellular-Imaging-Amsterdam-UMC/qupath-ci-pixel-classifier/releases/download/v0.3.6/qupath-ci-pixel-classifier-0.3.6.jar",
           "version_range": {
             "min": "v0.7.0"
           }

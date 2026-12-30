@@ -55,7 +55,7 @@
     "step": "MEASURE_OBJECTS",
     "source": "Measurements",
     "icon": "channels",
-    "tip": "On each measured channel, n is the pixel count in the chosen mask. Cell objects can have Nucleus, Cytoplasm and Cell values. Plain objects have one set per channel.",
+    "tip": "On each measured channel, n is the pixel count in the chosen mask. In CI Pixel Classifier 0.3.6, the sampling grid is the classifier grid by default. Choose full resolution for the native input grid. Cell objects can have Nucleus, Cytoplasm and Cell values. Plain objects have one set per channel.",
     "rows": [
       [
         "Mean",
@@ -395,7 +395,7 @@
     "step": "EXTRA_MEASUREMENTS",
     "source": "Extra Measurements",
     "icon": "ruler",
-    "tip": "Choose source objects, optional exact source and target classes, and a column name. Default output is Workflow distance with a unit suffix. Missing targets leave the value absent. Distances stay in the same Z/T plane.",
+    "tip": "Choose source objects, optional exact source and target classes, and a column name. In CI Workflow 0.1.55 or later, Add distance creates another independent rule in the same step. Give each rule a unique name without units. Default output is Workflow distance with a unit suffix. Missing targets leave the value absent. Distances stay in the same Z/T plane.",
     "rows": [
       [
         "Distance to annotation boundary",

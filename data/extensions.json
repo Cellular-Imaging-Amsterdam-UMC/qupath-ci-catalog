@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.54",
+      "tag": "v0.1.55",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -60,14 +60,16 @@
         "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",
         "Open Settings on each step. New steps start with Keep images in project and Keep fields in project off. Select the corresponding option to retain images or fields in the main project. Mixed plate and project sources require this for every plate. Open stored quality reports via Results. Click Save step, then save the workflow. Use Auto Arrange to organize the graph and Run workflow to process the selected images.",
         "Use the eye icon for previews. Zoom with the mouse wheel or the footer controls. Drag a connection diamond to empty canvas to disconnect. Fit shows the full workflow. Drag the canvas to pan. The two-column palette groups steps by color in processing order, with each category starting on a new row.",
-        "Enable Reuse unchanged to keep verified local intermediate results across QuPath restarts. The setting is remembered per saved workflow in your user profile. To count foci per cell, connect two segmentation Objects outputs to Extra Measurements. Select Assign detections, choose cells and foci by step and connect Measurements to Interactive Analysis for percentages and charts.",
-        "Use Measurements for native shape and full-resolution intensity features across all channels. Extra Measurements adds shape descriptors, intensity distributions, overlaps, spatial statistics and colocalization to QuPath tables.",
+        "Run workflow processes the selected inputs afresh. Check the deletion options on Project images before starting. Use Inspect → Test to here for a limited test on a copy.",
+        "In Auto Arrange choose Compact columns or Rows to fit the window. Set the spacing and preview sizing. Group related steps is optional. Undo restores the previous card sizes and routing points.",
+        "To count foci per cell, connect two segmentation Objects outputs to Extra Measurements. Select Assign detections, choose cells and foci by step and connect Measurements to Interactive Analysis for percentages and charts.",
+        "Use Measurements for native shape and full-resolution intensity features across all channels. Extra Measurements adds shape descriptors, intensity distributions, overlaps, spatial statistics and colocalization to QuPath tables. In 0.1.55, use Add distance for several named rules in one step.",
         "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Use Runs to open saved versions and their own results. Manage runs shows the combined file size of checked runs. Review all affected project images before confirming deletion.",
         "Choose Open to select a project workflow or Save As to name a copy. Drag a card border to preview its dimensions and release to resize. Use the chevron in the header to collapse the window and return to the image. Expand it to restore your layout. Results can show the last saved run while you edit.",
         "Add Watershed Cell Detection to run the native QuPath detector. Connect Images, choose the stain or channel, and send Measurements to Interactive Analysis. No Python environment or model is required for this step.",
         "Route segmented Objects to CI Trackastra, Measurements to Interactive Analysis and Results to CI Analysis to combine motion with coverage.",
         "Use Check inputs to review metadata and resources. Use Test on a copy for a saved image, crop, frame range or HCS well. Trusted scripts are opt-in. Test never calls Send to OMERO.",
-        "Select a card heading for counts, timings, cache details and connection information in Inspect. Select Export and choose Estimate export for a storage estimate.",
+        "Select a card heading for counts, timings and connection information in Inspect. Select Export and choose Estimate export for a storage estimate.",
         "Select the segmentation card and open Inspect. The phase bar counts work shared between prediction and measurement only once. Extra Measurements looks up assignment candidates using ROI bounds."
       ],
       "needs": [
@@ -321,7 +323,7 @@
     {
       "slug": "pixel-classifier",
       "name": "CI Pixel Classifier",
-      "tag": "v0.3.5",
+      "tag": "v0.3.6",
       "stage": "objects",
       "icon": "pixels",
       "summary": "Train, preview and apply a native QuPath pixel classifier.",
@@ -330,7 +332,8 @@
         "Draw unlocked training annotations for at least two classes. Use Choose project images if the model should train across images. Confirm the named channels, resolution and feature scales.",
         "Click Train, inspect the Live Prediction overlay, then save a project classifier or use Export JSON. Hold out images with Validate and keep examples of each class on at least two images for that validation.",
         "Use the title-area arrow to collapse the controls while annotating. Live Prediction moves to the header. Use Expand to return to the full workspace.",
-        "In CI Workflow choose Annotations or Detections, select the parent region and set the native creation options. New steps enable shape and intensity measurements by default."
+        "In CI Workflow choose Annotations or Detections, select the parent region and set the native creation options. New steps enable shape and intensity measurements by default.",
+        "In CI Pixel Classifier 0.3.6, choose whether to measure the new objects at classifier resolution or full input resolution. The option that includes all annotations also updates existing area annotations across the image. Keep the default to measure only new objects at classifier resolution."
       ],
       "needs": [
         "Uses QuPath’s native classifier engine. Keep the saved classifier and the channel names it expects with the project."

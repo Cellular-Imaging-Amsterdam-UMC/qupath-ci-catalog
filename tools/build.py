@@ -35,7 +35,7 @@ SCREENS = {
     "deconvolve": ("deconvolve.png", "CI Deconvolve step settings with signal-to-noise and processing options."),
     "spectral-unmixing": ("unmixing.png", "CI Spectral Unmixing settings for selecting a correction method."),
     "dl-segmentation": ("segmentation.png", "CI DL Segmentation with engine tabs and model settings."),
-    "pixel-classifier": ("pixel-classifier.png", "Applying a saved pixel classifier inside CI Workflow."),
+    "pixel-classifier": ("pixel-classifier.png", "The pixel classifier measures new objects and all area annotations at full resolution. Use the menu to change the measurement scope."),
     "object-classifier": ("object-classifier.png", "Applying a saved object classifier inside CI Workflow."),
     "analysis": ("analysis-workspace.png", "CI Analysis showing the Counts by classification example and a table of results."),
     "omero": ("omero-results.png", "Send to OMERO settings for analysis plots, CSV tables and console logs."),
