@@ -332,7 +332,7 @@
       "OBJECTS",
       "MEASUREMENTS"
     ],
-    "description": "Run a QuPath Groovy script for each routed image. Use script.log to inspect output and errors.",
+    "description": "Run a QuPath Groovy script for each routed image. Read errors on the card in CI Workflow 0.1.62 and open script.log for the recorded output.",
     "usage": "Use a small test selection and check that the script acts only on the current routed image. Review scripts before running them. Test mode skips this step and its dependents unless you enable trusted scripts. For animated exports review the editable pseudocode. Playback never runs the script.",
     "replay": "Review the editable pseudocode, then inspect the recorded objects."
   },
@@ -431,7 +431,7 @@
       "RESULTS"
     ],
     "description": "Run a Python, R or QuPath Groovy analysis across the routed inputs. Use the Image group column to compare conditions. Results can include text, tables, plots, images and GIF movies.",
-    "usage": "Choose Python, R or QuPath Groovy and check your column names. For a Groovy report, install CI Analysis 0.5.18 or newer, import qupath.ext.cianalysis.GroovyResults and pass args[0] to its constructor. This also works on a workflow worker started by local MCP. Use Results to inspect output, then connect Results to Save Results. After edits, Results still opens the previous archive. Run the edited workflow to replace the displayed results. Write animated GIF files into output for a Movies tab. Connected GIFs appear in request.movies. Enable trusted scripts explicitly in Test mode. Animated workflow exports can include selected results and a reviewed outline of the script. The Results button opens Script Results for this step’s Python, R or QuPath Groovy output.",
+    "usage": "Choose Python, R or QuPath Groovy and check your column names. With CI Analysis 0.5.19 and CI Workflow 0.1.62, print a line such as CI_PROGRESS 35 Measuring regions to show a phase and percentage. Use increasing whole percentages up to 100 and flush the output. Check failures on the step card. For a Groovy report, install CI Analysis 0.5.18 or newer, import qupath.ext.cianalysis.GroovyResults and pass args[0] to its constructor. This also works on a workflow worker started by local MCP. Use Results to inspect output, then connect Results to Save Results. After edits, Results can open the saved archive. A new run clears the preview until new output arrives. Find earlier archives under Runs. Write animated GIF files into output for a Movies tab. Connected GIFs appear in request.movies. Enable trusted scripts explicitly in Test mode. Animated workflow exports can include selected results and a reviewed outline of the script. The Results button opens Script Results for this step’s Python, R or QuPath Groovy output.",
     "replay": "Follow the reviewed script outline. Inspect the archived plots, images, movies and table excerpts."
   },
   {
