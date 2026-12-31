@@ -293,7 +293,7 @@ def file_content(name):
             ("metadata-sources.png", "Two workflow source images with different XY spacing. Expand a row to compare the values.")))
         content = content.replace("{{WORKFLOW_STEP_GROUPS}}", workflow_step_groups())
         content = content.replace("{{IMAGE_GROUPS_PAIR}}", screenshots(
-            ("image-groups.png", "Control and Treated groups assigned to two selected project images."),
+            ("image-groups.png", "Workflow images shows Control and Treated groups and the automatic save notice above both deletion options."),
             ("analysis-groups.png", "Interactive Analysis compares two image groups and two classifications with a box plot.")))
         content = content.replace("{{WORKFLOW_SCREENSHOTS}}", screenshots(
             ("image-quality.png", "Image Quality Check uses a full tiled scan when Quick sample is clear. Save step stores the saturation limit and failure action."),
