@@ -174,6 +174,17 @@
   <h3 id="saved-runs">Revisit a saved run</h3>
   <p>Open the saved workflow and choose <strong>Runs</strong>. Select a timestamp to see the graph stored in that run’s <code>workflow.json</code>. An earlier graph can have different steps. <strong>Results</strong> on an analysis card reads that run’s archive. Live project thumbnails are omitted because the project may have changed. Choose <strong>Current workflow</strong> to return or <strong>Save As</strong> to create an editable copy before running.</p>
   <p>Each directory below <code>ci-workflows/&lt;workflow&gt;/runs/&lt;timestamp&gt;</code> is one execution. Subfolders use step IDs. The analysis folder contains <code>analysis.zip</code>, which can include a measurement snapshot, settings, code, text, tables and plots. Treat it as project data when sharing. Segmentation stores objects in the project and may leave an empty folder in earlier runs.</p>
+  <h4 id="delete-workflow">Delete a workflow and all its runs</h4>
+  <ol class="instructions">
+    <li>In CI Workflow 0.1.67 or later, open the saved workflow in its project. If you are reviewing a dated run, choose <strong>Current workflow</strong>. Finish any run and resolve unsaved changes first.</li>
+    <li>Choose <strong>Runs → Delete workflow…</strong>. Check the workflow filename, all run dates, total run size and any project images that depend on the files. In CI Workflow 0.1.68 you can resize the confirmation. A workflow with no runs can also be removed.</li>
+    <li>Choose <strong>Cancel</strong> to keep everything. Confirm only if you intend to permanently remove the saved workflow, all its dated run folders and any listed image entries with their annotations, detections and measurements. The editor clears the workflow from Recent and opens an untitled graph.</li>
+  </ol>
+  <p>Source files outside the run folders stay in place. Copy results you need elsewhere and check whether other projects use these files before deleting. Undo cannot restore them. If two names share an output directory or the run list is incomplete, the editor stops for review. To keep the workflow definition, use <strong>Manage runs…</strong> instead.</p>
+  <div class="screenshot-grid">
+    <figure class="screenshot"><a href="assets/screens/delete-workflow-menu.png"><img alt="Runs menu with Delete workflow below three dated runs and Manage runs above them" loading="lazy" src="assets/screens/delete-workflow-menu.png"></a><figcaption>Delete workflow applies to the complete history of the open workflow.</figcaption></figure>
+    <figure class="screenshot"><a href="assets/screens/delete-workflow.png"><img alt="Confirmation lists three runs and a dependent processed image, with Cancel selected by default" loading="lazy" src="assets/screens/delete-workflow.png"></a><figcaption>The processed image is stored inside a run. The separate source image stays in the project.</figcaption></figure>
+  </div>
   <h4>Check storage and delete multiple runs</h4>
   <ol class="instructions">
     <li>Open <strong>Runs</strong> to see each timestamp and size. The editor adds up file lengths in the background, including subfolders and analysis archives. A MiB is 1,048,576 bytes. Data outside the run folder is excluded. Disk allocation and compression can affect the actual space reclaimed.</li>
