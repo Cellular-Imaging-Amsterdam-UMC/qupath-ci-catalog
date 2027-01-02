@@ -211,7 +211,7 @@
       "MEASUREMENTS"
     ],
     "description": "Find bright local peaks in a single Z plane over time and save a circular detection on each observed frame.",
-    "usage": "CI Workflow 0.1.69 uses a difference of Gaussians and a local signal screen. Choose the channel, frame range and a distinct spot set. In CI Workflow 0.1.70, select a movie on the card. Open Settings and choose Preview. Use Play, Pause and the time slider to inspect peak selection. Change a threshold and choose Preview again to compare the same frame. A rerun replaces the matching spot set, including its trails. Connect Measure Frames first and specify its prefix to add frame counts.",
+    "usage": "CI Workflow 0.1.69 uses a difference of Gaussians and a local signal screen. Choose the channel, frame range and a distinct spot set. In CI Workflow 0.1.71, select a movie on the card. The directly connected Spot Tracking preview follows the same time slider. Open Settings and choose Preview. Use Play, Pause and the time slider to inspect peak selection. Change a threshold and choose Preview again to compare the same frame. A rerun replaces the matching spot set, including its trails. Connect Measure Frames first and specify its prefix to add frame counts.",
     "replay": "Review peak locations for each displayed frame. The dots mark spot centres."
   },
   {
@@ -279,7 +279,7 @@
       "MEASUREMENTS"
     ],
     "description": "Link the detections of one Spot Detection step with a motion-dependent gate. Save track IDs, square-aperture signal, local SNR, fitted width and moving trails.",
-    "usage": "Connect directly after Spot Detection. Match the spot set, channel, frame range and optional Measure Frames prefix. Set minimum observations, step limits in pixels and the number of missed frames to allow. In CI Workflow 0.1.70, the preview frame sets the starting position. Play the saved links on the card or choose Preview in Settings to try new parameters on a copy. Drag the time slider to inspect individual links. Width and coverage flag long tracks. Exclude trail objects when counting spots. CI Workflow 0.1.69 requires square calibrated pixels.",
+    "usage": "Connect directly after Spot Detection. Match the spot set, channel, frame range and optional Measure Frames prefix. Set minimum observations, step limits in pixels and the number of missed frames to allow. In CI Workflow 0.1.71, the tracker shares playback with its detector for the same movie and frame range. Control both from either step. Play the saved links on the card or choose Preview in Settings to try new parameters on a copy. Drag the time slider to inspect individual links. Width and coverage flag long tracks. Exclude trail objects when counting spots. CI Workflow 0.1.69 requires square calibrated pixels.",
     "replay": "Dots identify linked positions. Trails use measured positions from up to ten preceding frames. The export warns if its marker budget is reached."
   },
   {
