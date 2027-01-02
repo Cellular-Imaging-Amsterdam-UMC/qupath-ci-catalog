@@ -40,7 +40,7 @@
     {
       "slug": "workflow",
       "name": "CI Workflow",
-      "tag": "v0.1.68",
+      "tag": "v0.1.69",
       "stage": "plan",
       "icon": "workflow",
       "summary": "Connect steps, reuse subworkflows and preview intermediate images before running a full analysis.",
@@ -60,7 +60,7 @@
         "Check recorded overlays under Saved run. New runs reuse identical outlines in each field and save colours and statistics separately for each step. Use CI Workflow 0.1.50 or newer for these archives.",
         "Offline exports now keep recorded contours for additional fields and grouped images. Automatic resolution reduces the preview size or displayed frame count when needed.",
         "Switch the right panel between Steps, Inspect, Check and Test. Click a heading to inspect a step. Ctrl-click steps or drag a rectangle from empty canvas. Drag a selected heading to move the selection together. Choose Group or press Ctrl+G to group selected processing steps. Right-click a selected step to open its menu. Ctrl+C and Ctrl+V copy and paste steps with their settings and internal connections. Ctrl+D duplicates the selection. Delete removes it after one confirmation. Insert is beside the step search. On a grey bypassed card, click the highlighted bypass button to enable the step again.",
-        "Start with Project images or HCS Plate. In CI Workflow 0.1.68, connect Data once per source. Green indicates images, purple indicates objects and blue indicates measurements. Hover over the wire or dots for the recorded counts. Connect gold Results separately for reports.",
+        "Start with Project images or HCS Plate. In CI Workflow 0.1.69, connect Data once per source. Green indicates images, purple indicates objects and blue indicates measurements. Hover over the wire or dots for the recorded counts. Connect gold Results separately for reports.",
         "To outline bright regions on a single 2D channel, choose Single Channel Threshold. Enter a manual intensity or select an automatic method such as Otsu. Review the contours and threshold.json before using them to limit segmentation.",
         "Select the check beside the zoom controls. Click a message to locate its card. Review inactive outputs and required settings before running. In Choose images you can opt to remember the selection in the workflow.",
         "In Choose images, select entries on the right, type a condition and click Assign group. Save step stores the group with each project image. Derived images inherit it.",
@@ -73,6 +73,7 @@
         "To remove the open saved workflow and all its runs, choose Runs → Delete workflow… in CI Workflow 0.1.67 or later. Check the name, dates and dependent images. CI Workflow 0.1.68 lets you resize the confirmation. This action is permanent. Use Manage runs to keep the definition.",
         "Open Results on steps such as CI Analysis, CI Confluence and HCS Plate Quality to inspect the output. Use Runs to open saved versions and their own results. Manage runs shows the combined file size of checked runs. Review all affected project images before confirming deletion.",
         "Choose Open to select a project workflow or Save As to name a copy. Drag a card border to preview its dimensions and release to resize. Use the chevron in the header to collapse the window and return to the image. Expand it to restore your layout. Results can show the last saved run while you edit.",
+        "For spots in a single-Z movie, connect Project images to Spot Detection and then to Spot Tracking. Choose Preview in each settings window. The tracker needs saved candidates. Link the Measurements output to CI Analysis to study trajectories.",
         "Add Watershed Cell Detection to run the native QuPath detector. Connect Data, choose the stain or channel, enable measurements and connect Data to Interactive Analysis. No Python environment or model is required for this step.",
         "Route segmented Objects to CI Trackastra, Measurements to Interactive Analysis and Results to CI Analysis to combine motion with coverage.",
         "Use Check inputs to review metadata and resources. Use Test on a copy for a saved image, crop, frame range or HCS well. Trusted scripts are opt-in. Test never calls Send to OMERO.",
@@ -84,12 +85,17 @@
         "CI Workflow applies saved classifiers and models. Train them in their own workspaces.",
         "Install CI Analysis 0.5.9 or later for image group comparisons in Interactive Analysis.",
         "Install ngff-zarr 0.38.0 in the QUPATH_FULL_PYTHON environment or the default python on PATH to finalize compact image and label stores. HCS branches use up to four resolutions and Blosc Zstandard.",
+        "Spot Detection and Spot Tracking need NumPy, OpenCV and SciPy in the isolated Python environment. Set QUPATH_FULL_PYTHON to the executable. Use square pixels calibrated in µm for tracking.",
         "Extra Measurements uses NumPy, SciPy and scikit-image in the Standalone Full Python environment. For a separate install, set QUPATH_FULL_PYTHON or put python on PATH. Distance and assignment can run in QuPath without Python.",
         "Use CI Analysis 0.5.16 for Plate Analysis, Track Analysis and SuperPlots. For motion correction, install CI Drift Correction 0.1.0. Measure Frames and Compare Segmentations are built in.",
         "Use CI Analysis 0.5.17 with CI Workflow 0.1.49 or later to identify the originating step in saved results windows.",
         "Bilayers export requires CI Workflow 0.1.52 or later. Remote execution needs the QuPath CI Workflow runner and BIOMERO file attachment support. The local Docker option uses the same Linux CPU runtime."
       ],
       "links": [
+        [
+          "Detect and track spots",
+          "workflow.html#spot-movies"
+        ],
         [
           "Open the workflow guide",
           "workflow.html"

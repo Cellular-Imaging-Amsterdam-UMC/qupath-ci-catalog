@@ -680,6 +680,71 @@
     ]
   },
   {
+    "id": "spot-detection",
+    "title": "Spot candidates",
+    "step": "SPOT_DETECTION",
+    "source": "Spot Detection",
+    "icon": "lens",
+    "tip": "The detector samples one channel on the original pixel grid. The displayed circle is five pixels wide. Its diameter is fixed and is independent of the fitted width.",
+    "rows": [
+      [
+        "Spot: signal",
+        "intensity",
+        "Mean over 13 pixels within radius 2 px minus the mean of pixels with squared radius 10 to 25 px² around the local peak."
+      ],
+      [
+        "Spot: local SNR",
+        "ratio",
+        "Signal divided by the sample SD of the background ring, with a floor of one intensity unit. Candidates with zero ring variation are discarded."
+      ],
+      [
+        "Spot: channel and Spot: frames",
+        "index and count",
+        "One-based channel number and total frames processed. Each detection has its own time plane."
+      ],
+      [
+        "<set> spot count",
+        "count",
+        "Candidate detections on the matching whole-field Measure Frames annotation. Available when a frame prefix is specified."
+      ]
+    ]
+  },
+  {
+    "id": "spot-tracking",
+    "title": "Spot trajectories",
+    "step": "SPOT_TRACKING",
+    "source": "Spot Tracking",
+    "icon": "tracks",
+    "tip": "Identify a trajectory by image, spot set and track ID. The CI Spot type metadata distinguishes a spot from its optional trail. Short trajectories keep their original detections without track measurements.",
+    "rows": [
+      [
+        "Tracking: Track ID",
+        "integer",
+        "A movie-local identifier on every linked detection and its display trail. Gaps contain no invented spot detections."
+      ],
+      [
+        "Track: signal",
+        "intensity",
+        "Mean over the central 5 × 5 pixels minus the mean of the outer border of a 7 × 7 square at each observation."
+      ],
+      [
+        "Track: local SNR",
+        "ratio",
+        "Track signal divided by the population SD of that border, with a floor of one intensity unit."
+      ],
+      [
+        "Track: FWHM um",
+        "µm",
+        "2.354820045 times the mean of the two fitted Gaussian standard deviations in the aligned mean patch, converted using the square pixel size. A failed fit leaves the measurement absent and flags the track."
+      ],
+      [
+        "<set> linked count",
+        "count",
+        "Number of long-track observations on the corresponding Measure Frames annotation, including flagged tracks. The <set> observations text column contains the per-frame JSON records."
+      ]
+    ]
+  },
+  {
     "id": "measure-frames",
     "title": "Frame and volume measurements",
     "step": "MEASURE_FRAMES",

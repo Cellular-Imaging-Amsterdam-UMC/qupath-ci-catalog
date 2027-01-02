@@ -28,7 +28,7 @@ e = html.escape
 SCREENS = {
     "drift-correction": ("drift-correction.png", "CI Drift Correction uses a nuclei channel to estimate lateral motion in a ten-frame movie."),
     "trackastra": ("trackastra.png", "CI Trackastra settings for a time series with possible divisions."),
-    "workflow": ("workflow.png", "CI Workflow compares nuclei from InstanSeg and Cellpose. Each branch has one Data connection. Use Reload editor beside Open results to refresh the canvas."),
+    "workflow": ("spot-workflow.png", "Spot Detection finds peaks in a synthetic movie. Spot Tracking adds the amber paths. Both steps have independent previews in CI Workflow 0.1.69."),
     "hcs-ome-zarr": ("plate-map.png", "The HCS Plate editor showing the plate map and well-selection tools."),
     "tools": ("calibration.png", "CI Tools calibration settings for a workflow."),
     "denoise": ("denoise.png", "CI Denoise settings showing the method and output controls."),
